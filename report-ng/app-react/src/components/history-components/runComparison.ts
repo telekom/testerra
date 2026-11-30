@@ -50,7 +50,7 @@ const indexMethods = (classes: Iterable<{identifier: string; methods: Historical
     const methods = new Map<string, {method: HistoricalMethod; classIdentifier: string}>();
     for (const cls of classes) {
         for (const method of cls.methods) {
-            if (method.context.resultStatus !== ResultStatusType.FAILED_RETRIED) {
+            if (method.isRelevantForHistory()) {
                 methods.set(buildMethodKey(cls.identifier, method), {method, classIdentifier: cls.identifier});
             }
         }
@@ -75,7 +75,7 @@ const buildExecutionClasses = (executionStatistics: ExecutionStatistics) => {
         (method.context.relatedMethodContextIds ?? []).forEach(relatedId => {
             const related = methodsById.get(relatedId);
             if (related) {
-                method.addRelatedMethods(related.identifier);
+                method.addRelatedMethod(related);
             }
         });
     });

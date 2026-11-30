@@ -43,8 +43,8 @@ Include the following dependency in your project.
 Gradle:
 ```groovy
 dependencies {
-    implementation 'io.testerra:driver-ui-desktop:2.12.1'
-    implementation 'io.testerra:report-ng:2.12.1'
+    implementation 'io.testerra:driver-ui-desktop:2.13'
+    implementation 'io.testerra:report-ng:2.13'
 }
 ```
 

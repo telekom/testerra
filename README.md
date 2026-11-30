@@ -54,12 +54,12 @@ Maven:
     <dependency>
         <groupId>io.testerra</groupId>
         <artifactId>driver-ui-desktop</artifactId>
-        <version>2.12.1</version>
+        <version>2.13</version>
     </dependency>
     <dependency>
         <groupId>io.testerra</groupId>
         <artifactId>report-ng</artifactId>
-        <version>2.12.1</version>
+        <version>2.13</version>
     </dependency>
 </dependencies>
 ```

@@ -19,12 +19,12 @@
  * under the License.
  */
 
-import type {MethodContext} from "./report-model/framework_pb.ts";
+import {MethodType, ResultStatusType, type MethodContext} from "./report-model/framework_pb.ts";
 
 export class HistoricalMethod {
     private readonly _methodContext: MethodContext;
     private readonly _methodIdentifier: string;
-    private _relatedMethodIdentifiers: string[] = [];
+    private _relatedMethods: HistoricalMethod[] = [];
 
     constructor(methodContext: MethodContext) {
         this._methodContext = methodContext;
@@ -78,8 +78,21 @@ export class HistoricalMethod {
         return combinedErrorMessage;
     }
 
-    addRelatedMethods(relatedMethod: string) {
-        this._relatedMethodIdentifiers.push(relatedMethod);
+    addRelatedMethod(relatedMethod: HistoricalMethod) {
+        this._relatedMethods.push(relatedMethod);
+    }
+
+    isRelevantForHistory(): boolean {
+        if (this.context.resultStatus === ResultStatusType.FAILED_RETRIED) {
+            return false;
+        }
+        if (this.context.methodType !== MethodType.CONFIGURATION_METHOD) {
+            return true;
+        }
+        const relatedTests = this._relatedMethods.filter(method => method.context.methodType === MethodType.TEST_METHOD);
+        const hasUnresolvedRelations = this._relatedMethods.length < (this.context.relatedMethodContextIds?.length ?? 0);
+        return hasUnresolvedRelations || relatedTests.length === 0
+            || relatedTests.some(method => method.context.resultStatus !== ResultStatusType.FAILED_RETRIED);
     }
 
     get context() {
@@ -91,6 +104,9 @@ export class HistoricalMethod {
     }
 
     get relatedMethods() {
-        return this._relatedMethodIdentifiers;
+        return this._relatedMethods
+            .filter(method => method.context.methodType === MethodType.TEST_METHOD
+                && method.context.resultStatus !== ResultStatusType.FAILED_RETRIED)
+            .map(method => method.identifier);
     }
 }

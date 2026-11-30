@@ -66,7 +66,7 @@ export class HistoryAggregateStatistics extends Statistics {
             (method.context.relatedMethodContextIds ?? []).forEach(relatedMethod => {
                 const related = this._methodMap.get(relatedMethod);
                 if (related) {
-                    method.addRelatedMethods(related.identifier);
+                    method.addRelatedMethod(related);
                 }
             });
 

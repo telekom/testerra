@@ -23,7 +23,7 @@ import {HistoryAggregateStatistics} from "./HistoryAggregateStatistics.ts";
 import {ClassHistory} from "./ClassHistory.ts";
 import { History } from "./report-model/report_pb.ts";
 import {MethodHistoryStatistics} from "./MethodHistoryStatistics.ts";
-import {MethodType, ResultStatusType} from "./report-model/framework_pb.ts";
+import {MethodType} from "./report-model/framework_pb.ts";
 
 export class HistoryStatistics {
     private _historyAggregateStatistics: HistoryAggregateStatistics[] = [];
@@ -59,7 +59,7 @@ export class HistoryStatistics {
                 // Retried attempts are intermediate results; only the final attempt belongs in method history.
                 // Filter before grouping and counting so all method-history charts and statistics use final results.
                 clsStat.methods
-                    .filter(method => method.context.resultStatus !== ResultStatusType.FAILED_RETRIED)
+                    .filter(method => method.isRelevantForHistory())
                     .forEach((method) => {
                         let methodHistory = classHistory.methods.find(
                             methodHistoryStatistics => {

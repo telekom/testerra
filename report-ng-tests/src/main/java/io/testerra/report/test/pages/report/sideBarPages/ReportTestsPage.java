@@ -138,37 +138,15 @@ public class ReportTestsPage extends AbstractReportPage {
     }
 
     public void assertClassColumnHeadlineContainsCorrectText() {
-        int amountOfDifferentClasses = getColumnWithoutHead(TestsTableEntry.CLASS)
-                .stream()
-                .map(uiElement -> uiElement.expect().text().getActual())
-                .collect(Collectors.toSet())
-                .size();
-        final UiElement headerRowClass = getHeaderRow(TestsTableEntry.CLASS);
-        String tableHeadClassColumn = headerRowClass.expect().text().getActual();
-        Assert.assertTrue(tableHeadClassColumn.startsWith("Class ("), "Headline should contain class counter.");
-        Assert.assertTrue(parseCountFromHeader(tableHeadClassColumn) >= amountOfDifferentClasses,
-                "Headline class counter should be equal or greater than currently rendered rows.");
+        assertColumnHeadlineContainsCorrectText(TestsTableEntry.CLASS, "Class", true);
     }
 
     public void assertStatusColumnHeadlineContainsCorrectText() {
-        int amountOfDifferentStates = getColumnWithoutHead(TestsTableEntry.STATUS)
-                .stream()
-                .map(uiElement -> uiElement.expect().text().getActual())
-                .collect(Collectors.toSet())
-                .size();
-        final UiElement headerRowStatus = getHeaderRow(TestsTableEntry.STATUS);
-        String tableHeadClassColumn = headerRowStatus.expect().text().getActual();
-        Assert.assertTrue(tableHeadClassColumn.startsWith("Status ("), "Headline should contain status counter.");
-        Assert.assertTrue(parseCountFromHeader(tableHeadClassColumn) >= amountOfDifferentStates,
-                "Headline status counter should be equal or greater than currently rendered rows.");
+        assertColumnHeadlineContainsCorrectText(TestsTableEntry.STATUS, "Status", true);
     }
 
     public void assertMethodeColumnHeadlineContainsCorrectText() {
-        final UiElement headerRowMethod = getHeaderRow(TestsTableEntry.METHOD);
-        String tableHeadClassColumn = headerRowMethod.expect().text().getActual();
-        Assert.assertTrue(tableHeadClassColumn.startsWith("Method ("), "Headline should contain method counter.");
-        Assert.assertTrue(parseCountFromHeader(tableHeadClassColumn) >= getAmountOfTableRows(),
-                "Headline method counter should be equal or greater than currently rendered rows.");
+        assertColumnHeadlineContainsCorrectText(TestsTableEntry.METHOD, "Method", false);
     }
 
     public void assertTestMethodIndicDoesNotAppearTwice() {
@@ -241,10 +219,6 @@ public class ReportTestsPage extends AbstractReportPage {
         return createPage(ReportTestsPage.class);
     }
 
-    public int getAmountOfTableRows() {
-        return (int) tableRows.list().stream().count();
-    }
-
     public ReportTestsPage search(String query) {
         testSearchInput.type(query);
         testSearchInput.sendKeys(Keys.ENTER);
@@ -278,5 +252,30 @@ public class ReportTestsPage extends AbstractReportPage {
     private int parseCountFromHeader(String text) {
         String digits = text.replaceAll("\\D+", "");
         return Integer.parseInt(digits);
+    }
+
+    private void assertColumnHeadlineContainsCorrectText(TestsTableEntry tableEntry, String headlinePrefix, boolean countDistinctColumnValues) {
+        int expectedCount = countDistinctColumnValues
+                ? getDistinctColumnValuesCount(tableEntry)
+                : getAmountOfTableRows();
+
+        final UiElement headerRow = getHeaderRow(tableEntry);
+        String headerText = headerRow.expect().text().getActual();
+
+        Assert.assertTrue(headerText.startsWith(headlinePrefix + " ("), "Headline should contain " + headlinePrefix.toLowerCase() + " counter.");
+        Assert.assertTrue(parseCountFromHeader(headerText) >= expectedCount,
+                "Headline counter should be equal or greater than currently rendered rows.");
+    }
+
+    private int getAmountOfTableRows() {
+        return tableRows.list().size();
+    }
+
+    private int getDistinctColumnValuesCount(TestsTableEntry tableEntry) {
+        return getColumnWithoutHead(tableEntry)
+                .stream()
+                .map(uiElement -> uiElement.expect().text().getActual())
+                .collect(Collectors.toSet())
+                .size();
     }
 }

@@ -86,7 +86,7 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForDifferentTestClasses() {
         return new Object[][]{
                 {"GeneratePassedStatusInTesterraReportTest"},

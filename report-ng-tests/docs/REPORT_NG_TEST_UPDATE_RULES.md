@@ -1,0 +1,69 @@
+# Report-NG E2E Test Update Rules (React Report)
+
+These rules define how to create/update E2E tests in `report-ng-tests` while migrating from the legacy report UI to `report-ng/app-react`.
+
+## Scope and baseline
+
+1. Treat `DashBoardPageTest` and its updated page objects as the current baseline/pattern.
+2. Keep changes focused on test adaptation for the new React report UI; avoid unrelated refactoring.
+3. Use the existing **Page Object Model** consistently (no direct test-level locator logic when a page object method should own it).
+
+## Locator strategy
+
+1. Prefer `data-testid` selectors for stable element detection.
+2. Add/consume semantic `data-testid` values in page objects (not in test methods) whenever legacy selectors are brittle.
+3. Use text/CSS/XPath fallback selectors only when no reliable `data-testid` exists.
+4. Keep selector naming explicit and feature-oriented to reduce coupling to layout/styling changes.
+
+## Test design rules
+
+1. Preserve original test intent (functional expectation) while adapting interactions to the new UI implementation.
+2. Keep assertions behavior-oriented (visible state, filter result, navigation result), not implementation-oriented.
+3. Prefer deterministic waits and page-object-level synchronization; avoid fragile timing assumptions.
+4. Keep disabled tests explicitly documented with the exact technical reason.
+
+## Report target and runtime
+
+1. For current migration work, run against **GeneralReport** unless a test explicitly targets another report type.
+2. Current local target: React report dev server at `http://localhost:5173/` (started via `npm run dev`).
+3. If a test depends on non-GeneralReport data (e.g., history), make that dependency explicit in test naming and docs.
+
+## Page object ownership
+
+1. Encapsulate UI interactions in page objects under `io.testerra.report.test.pages...`.
+2. Expose domain-level actions/assertions (e.g., `selectLogLevel`, `assertMethodColumnMatchesFilter`) instead of raw element operations.
+3. Reuse shared helpers/utilities already used by the updated dashboard tests.
+
+## Page-object design baseline (observed from `DashBoardPageTest` flow)
+
+1. Keep the existing inheritance model:
+   - `ReportDashBoardPage` / `ReportFailureAspectsPage` → `AbstractReportPage` → `ReportSideBar` → framework `Page`.
+2. Keep page readiness checks in page objects using `@Check` on stable root elements (cards, main areas, menu blocks).
+3. Keep navigation through typed sidebar API:
+   - `gotoToReportPage(ReportSidebarPageType, Class<T>)`
+   - return the target page via `createPage(...)`.
+4. Keep card-centric composition on dashboard pages:
+   - root card lookup via `cardboxLocator` (`data-testid`-based card IDs),
+   - nested element lookup from the card root.
+5. After state-changing actions (click/filter/search/toggle), return a fresh page object instance (`createPage(CurrentPage.class)`) to reflect React re-rendering.
+6. Keep typed, domain-level APIs in page objects:
+   - use domain enums/objects in signatures (`Status`, `FailureAspectType`, `ReportSidebarPageType`),
+   - keep tests free from locator details.
+7. Prefer scoped locators from parent elements (e.g., `row.find(.//...)`) over global XPath from nested contexts to avoid cross-row/cross-card collisions in React DOM updates.
+8. Keep assertions close to the domain behavior already used by dashboard tests (status mapping, list ordering, visible chips/cards), and avoid asserting implementation-only details.
+
+## Documentation and traceability
+
+1. Update test docs whenever test behavior, scope, or report type assumptions change.
+2. Keep one table-based overview per package and ensure every test class is represented.
+3. Reference docs from here:
+   - Existing sidebarpages overview: `docs/SIDEBARPAGES_TEST_OVERVIEW.md`
+   - Upcoming package-level test docs: `docs/*_TEST_OVERVIEW.md` *(to be added)*
+   - Upcoming migration notes/changelog: `docs/REPORT_NG_MIGRATION_NOTES.md` *(to be added)*
+
+## Definition of done for each updated test class
+
+1. All migrated selectors are stable in React UI (preferably `data-testid` based).
+2. Page object API remains readable and consistent with existing style.
+3. Test objective is unchanged and still verifiable from assertions.
+4. Class-level overview documentation is updated in the relevant test docs.

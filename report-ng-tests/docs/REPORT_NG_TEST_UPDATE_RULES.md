@@ -18,6 +18,7 @@ These rules define how to create/update E2E tests in `report-ng-tests` while mig
    - use a short descriptive word/phrase for the element purpose,
    - if multiple words are needed, separate them with `-` (kebab-case style),
    - usually define one `data-testid` for the card and add nested element `data-testid`s only where needed.
+6. For dynamic locators in page objects, prefer `PreparedLocator` over building XPath strings via concatenation.
 
 ## Test design rules
 

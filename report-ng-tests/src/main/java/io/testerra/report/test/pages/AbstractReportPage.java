@@ -32,6 +32,7 @@ public abstract class AbstractReportPage extends ReportSideBar {
     @Check
     protected final UiElement pageContent = find(By.tagName("main"));
     protected PreparedLocator cardboxLocator = LOCATE.prepare("//div[contains(@class, 'MuiCard-root') and @data-testid='%s']");
+    private final PreparedLocator dropBoxOptionByLabelLocator = LOCATE.prepare("//li[@role='option' and normalize-space(.)='%s']");
 
     /**
      * Constructor for existing sessions.
@@ -52,7 +53,7 @@ public abstract class AbstractReportPage extends ReportSideBar {
         dropbox.click();
 
         // select element
-        final UiElement statusItem = dropbox.find(By.xpath(".//mdc-list-item[.//span[contains(text(), '" + label + "')]]"));
+        final UiElement statusItem = find(dropBoxOptionByLabelLocator.with(label));
         statusItem.click();
 
         return createPage(clazz);

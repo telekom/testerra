@@ -51,11 +51,11 @@
 
 | Test method | Test objective | Report type | Migration status |
 |---|---|---|---|
-| `testT01_filterForTestStates` | Verifies status filtering on tests page including correct table content and headline. | `GeneralReport` | ⏳ |
-| `testT02_filterForClasses` | Verifies class filtering for correct class entries and headline. | `GeneralReport` | ⏳ |
-| `testT03_SearchForTestMethods` | Verifies searching test methods, including matching results and headline text. | `GeneralReport` | ⏳ |
-| `testT04_SearchForFailureAspect` | Verifies failure-aspect searching (including config methods) with correct method matches. | `GeneralReport` | ⏳ |
-| `testT05_showConfigurationMethods` | Verifies “Show configuration methods” toggle for increased entry count and correct rendering. | `GeneralReport` | ⏳ |
+| `testT01_filterForTestStates` | Verifies status filtering on tests page including correct table content and headline. | `GeneralReport` | ✅ |
+| `testT02_filterForClasses` | Verifies class filtering for correct class entries and headline. | `GeneralReport` | ✅ |
+| `testT03_SearchForTestMethods` | Verifies searching test methods, including matching results and headline text. | `GeneralReport` | ✅ |
+| `testT04_SearchForFailureAspect` | Verifies failure-aspect searching (including config methods) with correct method matches. | `GeneralReport` | ✅ |
+| `testT05_showConfigurationMethods` | Verifies “Show configuration methods” toggle for increased entry count and correct rendering. | `GeneralReport` | ✅ |
 
 ## ReportThreadsPageTest
 

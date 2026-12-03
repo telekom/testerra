@@ -14,6 +14,10 @@ These rules define how to create/update E2E tests in `report-ng-tests` while mig
 2. Add/consume semantic `data-testid` values in page objects (not in test methods) whenever legacy selectors are brittle.
 3. Use text/CSS/XPath fallback selectors only when no reliable `data-testid` exists.
 4. Keep selector naming explicit and feature-oriented to reduce coupling to layout/styling changes.
+5. `data-testid` naming convention:
+   - use a short descriptive word/phrase for the element purpose,
+   - if multiple words are needed, separate them with `-` (kebab-case style),
+   - usually define one `data-testid` for the card and add nested element `data-testid`s only where needed.
 
 ## Test design rules
 
@@ -21,12 +25,22 @@ These rules define how to create/update E2E tests in `report-ng-tests` while mig
 2. Keep assertions behavior-oriented (visible state, filter result, navigation result), not implementation-oriented.
 3. Prefer deterministic waits and page-object-level synchronization; avoid fragile timing assumptions.
 4. Keep disabled tests explicitly documented with the exact technical reason.
+5. If a currently disabled test might become feasible again during migration, explicitly ask whether it should be re-enabled, replaced, or kept disabled before changing its state.
 
 ## Report target and runtime
 
 1. For current migration work, run against **GeneralReport** unless a test explicitly targets another report type.
 2. Current local target: React report dev server at `http://localhost:5173/` (started via `npm run dev`).
 3. If a test depends on non-GeneralReport data (e.g., history), make that dependency explicit in test naming and docs.
+
+## Dashboard chart validation (ECharts constraints)
+
+1. Do not rely on direct Selenium interaction/assertion against ECharts-rendered internals when those elements are not stable/accessible.
+2. Prefer validating chart outcomes via dedicated data attributes exposed on stable wrapper elements.
+3. Use current dashboard attribute-based checks as baseline:
+   - **Class chart** (`test-classes-chart`): verify filtered class result via `data-visible-classes`.
+   - **Status pie chart** (`test-run-pie-chart`): verify selected status state via `data-selected-statuses`.
+4. If chart behavior needs to be testable and no stable attribute exists yet, add a semantic `data-*` attribute to the React component and consume it in the page object.
 
 ## Page object ownership
 
@@ -56,7 +70,11 @@ These rules define how to create/update E2E tests in `report-ng-tests` while mig
 
 1. Update test docs whenever test behavior, scope, or report type assumptions change.
 2. Keep one table-based overview per package and ensure every test class is represented.
-3. Reference docs from here:
+3. Keep migration tracking status up to date in every test overview table:
+   - use `✅` for adapted tests,
+   - use `⏳` for not-yet-adapted tests,
+   - update status immediately when a test is migrated or reworked.
+4. Reference docs from here:
    - Existing sidebarpages overview: `docs/SIDEBARPAGES_TEST_OVERVIEW.md`
    - Upcoming package-level test docs: `docs/*_TEST_OVERVIEW.md` *(to be added)*
    - Upcoming migration notes/changelog: `docs/REPORT_NG_MIGRATION_NOTES.md` *(to be added)*
@@ -67,3 +85,4 @@ These rules define how to create/update E2E tests in `report-ng-tests` while mig
 2. Page object API remains readable and consistent with existing style.
 3. Test objective is unchanged and still verifiable from assertions.
 4. Class-level overview documentation is updated in the relevant test docs.
+5. Validation runs via `TestReport.xml`, and all previously touched report tests must remain passing.

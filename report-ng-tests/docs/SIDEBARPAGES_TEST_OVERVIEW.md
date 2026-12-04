@@ -16,7 +16,7 @@
 | `testT06_topFailureAspectsMajorLink` | Verifies navigation via the “Major failure aspects” link and expected target content (FAILED present). | `GeneralReport` | ✅ |
 | `testT07_topFailureAspectsMinorLink` | Verifies navigation via the “Minor failure aspects” link and expected target content (FAILED not present). | `GeneralReport` | ✅ |
 | `testT08_topFailureAspectsOrderedList` | Verifies that top failure aspects order is consistent between dashboard and failure aspects page. | `GeneralReport` | ✅ |
-| `testT13_historyChartLayout` | Verifies the history chart layout via screenshot comparison. | `HistoryReport` | ⏳ |
+| `testT09_historyChartLayout` | Verifies the history chart layout via screenshot comparison. | `HistoryReport` | ✅ |
 
 ## ReportFailureAspectsPageTest
 
@@ -47,7 +47,7 @@
 |---|---|---|---|
 | `testT01_openPreviewTest` | Verifies that “Print report” opens print preview and iframe title is correct. | `GeneralReport` | ⏳ |
 
-## ReportTestsPageTest
+## TestsPageTest
 
 | Test method | Test objective | Report type | Migration status |
 |---|---|---|---|

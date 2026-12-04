@@ -45,7 +45,7 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = false)
+    @DataProvider(parallel = true)
     public static Object[][] dataProviderForDashBoardTestStates() {
         return new Object[][]{
                 {Status.PASSED},

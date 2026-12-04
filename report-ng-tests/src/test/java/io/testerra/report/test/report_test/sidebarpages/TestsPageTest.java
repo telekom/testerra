@@ -34,7 +34,7 @@ import io.testerra.report.test.pages.ReportSidebarPageType;
 import io.testerra.report.test.pages.report.sideBarPages.ReportDashBoardPage;
 import io.testerra.report.test.pages.report.sideBarPages.ReportTestsPage;
 
-public class ReportTestsPageTest extends AbstractReportTest {
+public class TestsPageTest extends AbstractReportTest {
 
     @Test(dataProviderClass = TestDataProvider.class, dataProvider = "dataProviderForTestStates")
     public void testT01_filterForTestStates(Status status) {

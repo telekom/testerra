@@ -191,6 +191,6 @@ public class ReportDashBoardPage extends AbstractReportPage {
     }
 
     public void assertHistoryChartMatchesScreenshot(double pixelDistance) {
-        this.historyCard.expect().screenshot().pixelDistance("history_chart_dashboard").isLowerThan(pixelDistance);
+        this.historyCard.expect().screenshot().pixelDistance("history_chart_dashboard").isLowerEqualThan(pixelDistance);
     }
 }

@@ -48,6 +48,11 @@ These rules define how to create/update E2E tests in `report-ng-tests` while mig
 1. Encapsulate UI interactions in page objects under `io.testerra.report.test.pages...`.
 2. Expose domain-level actions/assertions (e.g., `selectLogLevel`, `assertMethodColumnMatchesFilter`) instead of raw element operations.
 3. Reuse shared helpers/utilities already used by the updated dashboard tests.
+4. While touching existing page objects, perform a lightweight refactoring check:
+   - reduce visibility (`public` → `private`) for methods not used outside the page object,
+   - reduce method count by parameterizing equivalent behaviors where readability improves,
+   - remove duplicated logic by merging and parameterizing helper methods.
+5. Apply this refactoring cautiously: preserve test intent and stability; do not force full optimization, because these are test artifacts, not production application code.
 
 ## Page-object design baseline (observed from `DashBoardPageTest` flow)
 

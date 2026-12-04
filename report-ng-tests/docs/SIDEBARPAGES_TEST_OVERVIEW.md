@@ -22,13 +22,13 @@
 
 | Test method | Test objective | Report type | Migration status |
 |---|---|---|---|
-| `testT01_checkFailureAspectIndicesDescendingCorrectly` | Verifies that the rank column in failure aspects is sorted descending. | `GeneralReport` | ⏳ |
-| `testT02_checkTypeFilter` | Verifies type filter behavior (Major/Minor/...) and correct table adjustment. | `GeneralReport` | ⏳ |
-| `testT03_checkSearchFilter` | Verifies search filter behavior for the failure aspects column. | `GeneralReport` | ⏳ |
-| `testT04_checkShowExpectedFailedButton` | Verifies the “show expected failed” toggle effect on number of listed entries. | `GeneralReport` | ⏳ |
-| `testT05_checkStatesRedirectCorrectForFailureAspectsWithDifferentStates` | Verifies that status links per failure aspect navigate to the tests page with matching status. | `GeneralReport` | ⏳ |
-| `testT06_checkNavigationWithFailureAspect` | Verifies that a failure aspect link navigates to tests with expected status set. | `GeneralReport` | ⏳ |
-| `testT07_checkNavigationWithTestState` | Verifies that status links per failure aspect lead to correct method filtering. | `GeneralReport` | ⏳ |
+| `testT01_checkFailureAspectIndicesDescendingCorrectly` | Verifies that the rank column in failure aspects is sorted descending. | `GeneralReport` | ✅ |
+| `testT02_checkTypeFilter` | Verifies type filter behavior (Major/Minor/...) and correct table adjustment. | `GeneralReport` | ✅ |
+| `testT03_checkSearchFilter` | Verifies search filter behavior for the failure aspects column. | `GeneralReport` | ✅ |
+| `testT04_checkShowExpectedFailedButton` | Verifies the “show expected failed” toggle effect on number of listed entries. | `GeneralReport` | ✅ |
+| `testT05_checkStatesRedirectCorrectForFailureAspectsWithDifferentStates` | Verifies that status links per failure aspect navigate to the tests page with matching status. | `GeneralReport` | ✅ |
+| `testT06_checkNavigationWithFailureAspect` | Verifies that a failure aspect link navigates to tests with expected status set. | `GeneralReport` | ✅ |
+| `testT07_checkNavigationWithTestState` | Verifies that status links per failure aspect lead to correct method filtering. | `GeneralReport` | ✅ |
 
 ## ReportLogsPageTest
 

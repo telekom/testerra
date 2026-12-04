@@ -33,7 +33,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
@@ -41,7 +40,7 @@ import java.util.stream.Collectors;
 public class ReportFailureAspectsPage extends AbstractReportPage {
 
     @Check
-    private final UiElement typeSelect = pageContent.find(By.xpath("//div[@data-testid = 'failure-type']"));
+    private final UiElement typeSelect = pageContent.find(By.xpath(".//*[@data-testid = 'failure-type']//*[@role = 'combobox']"));
 
     @Check
     private final UiElement inputSearch = pageContent.find(By.xpath("//div[@data-testid = 'failure-text']//input"));
@@ -55,7 +54,8 @@ public class ReportFailureAspectsPage extends AbstractReportPage {
 
 
     // failureAspect can contain apostrophes
-    private final PreparedLocator subFailureAspectRow = LOCATE.prepare(".//tr[.//td[contains(.,\"%s\") and contains(., \"%s\")]]");
+    private final PreparedLocator subFailureAspectRow = LOCATE.prepare(".//div[@data-testid = 'row'][.//div[@data-testid = 'failure'][contains(.,\"%s\") and contains(., \"%s\")]]");
+    private final PreparedLocator statusChip = LOCATE.prepare(".//div[@data-testid = 'status']//div[contains(@class, 'MuiChip-root')][substring-after(normalize-space(.), ' ') = '%s']");
 
     public enum FailureAspectsColumn {
         RANK("rank"),
@@ -99,16 +99,22 @@ public class ReportFailureAspectsPage extends AbstractReportPage {
     }
 
     public ReportTestsPage clickStateLink(String observedFailureAspect, Status expectedState) {
-        final UiElement failureAspectInRow = findFailureAspectRow(observedFailureAspect);
+        final UiElement failureAspectInRow = searchAndFindFailureAspectRow(observedFailureAspect);
 
-        final UiElement statusInRow = failureAspectInRow.find(By.xpath(".//a[contains(@href, 'status') and contains(., '" + expectedState.title + "')]"));
+        final UiElement statusInRow = failureAspectInRow.find(statusChip.with(expectedState.title));
         statusInRow.click();
         return createPage(ReportTestsPage.class);
     }
 
+    public int getAmountOfFailureAspects() {
+        final String headerText = failureAspectsTable.find(By.xpath("./preceding-sibling::*[@role = 'row']//*[@role = 'columnheader'][starts-with(normalize-space(.), 'Failure Aspect')]"))
+                .expect().text().getActual();
+        return Integer.parseInt(headerText.replaceAll("\\D+", ""));
+    }
+
     public ReportTestsPage clickFailureAspectLink(final String failureAspect) {
         final String[] splitFailure = splitFailureAspect(failureAspect);
-        final UiElement failureAspectInRow = findFailureAspectRow(splitFailure);
+        final UiElement failureAspectInRow = searchAndFindFailureAspectRow(failureAspect);
 
         UiElement link = failureAspectInRow.find(By.xpath(".//a[contains(., '" + splitFailure[0] + "')]"));
         link.click();
@@ -130,13 +136,8 @@ public class ReportFailureAspectsPage extends AbstractReportPage {
         }
     }
 
-    public List<UiElement> getColumns(final FailureAspectsColumn entry) {
-        List<UiElement> returnList = new ArrayList<>();
-        final UiElementList<UiElement> tableRows = this.getRows();
-        for (UiElement row : tableRows) {
-            returnList.add(row.find(this.cell.with(entry.id())));
-        }
-        return returnList;
+    private UiElementList<UiElement> getColumns(final FailureAspectsColumn entry) {
+        return failureAspectsTable.find(this.cell.with(entry.id())).list();
     }
 
     /**
@@ -162,7 +163,7 @@ public class ReportFailureAspectsPage extends AbstractReportPage {
     }
 
     public void assertRankColumnDescends() {
-        final List<UiElement> columns = getColumns(FailureAspectsColumn.RANK);
+        final UiElementList<UiElement> columns = getColumns(FailureAspectsColumn.RANK);
         int expectedRankNumber = 1;
 
         for (UiElement column : columns) {
@@ -197,7 +198,7 @@ public class ReportFailureAspectsPage extends AbstractReportPage {
         for (final UiElement row : this.getRows()) {
             boolean statusContainsFailed = false;
 
-            for (final UiElement statusColumn : row.find(By.xpath(".//td[4]/div")).list()) {
+            for (final UiElement statusColumn : row.find(By.xpath(".//div[@data-testid = 'status']//div[contains(@class, 'MuiChip-root')]")).list()) {
                 final String foundStatusInTable = statusColumn.expect().text().getActual();
                 if (!foundStatusInTable.contains(Status.FAILED_EXPECTED.title) && foundStatusInTable.contains(Status.FAILED.title)) {
                     statusContainsFailed = true;
@@ -211,8 +212,12 @@ public class ReportFailureAspectsPage extends AbstractReportPage {
         return true;
     }
 
-    private UiElement findFailureAspectRow(final String failureAspect) {
-        return findFailureAspectRow(splitFailureAspect(failureAspect));
+    /**
+     * The list is virtualized, so the row is only rendered reliably when the list is narrowed down by the search.
+     */
+    private UiElement searchAndFindFailureAspectRow(final String failureAspect) {
+        final String[] splitFailure = splitFailureAspect(failureAspect);
+        return search(splitFailure[1].trim()).findFailureAspectRow(splitFailure);
     }
 
     private UiElement findFailureAspectRow(final String[] splitFailure) {

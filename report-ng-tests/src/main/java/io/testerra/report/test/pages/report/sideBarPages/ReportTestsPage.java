@@ -49,7 +49,7 @@ public class ReportTestsPage extends AbstractReportPage {
     private final UiElement testSearchInput = pageContent.find(By.xpath(".//*[@data-testid='tests-search-filter']//input[contains(@class,'MuiInputBase-input')]"));
     @Check
     private final UiElement configurationMethodsSwitch = pageContent.find(By.xpath(".//*[@data-testid='tests-configuration-switch']//span[contains(@class,'MuiSwitch-root')]"));
-    @Check
+    // not a @Check: the list is not rendered when no methods match (e.g. only configuration methods are hidden)
     private final UiElement testsList = pageContent.find(By.xpath(".//*[@data-testid='tests-list']"));
 
     private final String tableRowsLocator = ".//*[@data-testid='tests-row']";

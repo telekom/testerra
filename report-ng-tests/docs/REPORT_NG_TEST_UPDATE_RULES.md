@@ -69,8 +69,9 @@ These rules define how to create/update E2E tests in `report-ng-tests` while mig
 6. Keep typed, domain-level APIs in page objects:
    - use domain enums/objects in signatures (`Status`, `FailureAspectType`, `ReportSidebarPageType`),
    - keep tests free from locator details.
-7. Prefer scoped locators from parent elements (e.g., `row.find(.//...)`) over global XPath from nested contexts to avoid cross-row/cross-card collisions in React DOM updates.
-8. Keep assertions close to the domain behavior already used by dashboard tests (status mapping, list ordering, visible chips/cards), and avoid asserting implementation-only details.
+7. Prefer `UiElementList<UiElement>` (via `find(...).list()`) over `List<UiElement>` for element collections; avoid collecting elements manually row by row into a `ArrayList` when a single locator on the parent can return all of them.
+8. Prefer scoped locators from parent elements (e.g., `row.find(.//...)`) over global XPath from nested contexts to avoid cross-row/cross-card collisions in React DOM updates.
+9. Keep assertions close to the domain behavior already used by dashboard tests (status mapping, list ordering, visible chips/cards), and avoid asserting implementation-only details.
 
 ## Documentation and traceability
 

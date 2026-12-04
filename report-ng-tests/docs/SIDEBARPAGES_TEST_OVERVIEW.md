@@ -18,7 +18,7 @@
 | `testT08_topFailureAspectsOrderedList` | Verifies that top failure aspects order is consistent between dashboard and failure aspects page. | `GeneralReport` | ✅ |
 | `testT09_historyChartLayout` | Verifies the history chart layout via screenshot comparison. | `HistoryReport` | ✅ |
 
-## ReportFailureAspectsPageTest
+## FailureAspectsPageTest
 
 | Test method | Test objective | Report type | Migration status |
 |---|---|---|---|

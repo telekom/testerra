@@ -37,7 +37,7 @@ import org.testng.annotations.Test;
 
 import java.util.List;
 
-public class ReportFailureAspectsPageTest extends AbstractReportTest {
+public class FailureAspectsPageTest extends AbstractReportTest {
 
     @Test
     public void testT01_checkFailureAspectIndicesDescendingCorrectly() {

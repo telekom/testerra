@@ -16,6 +16,6 @@ public class ReportPrintPreviewTest extends AbstractReportTest {
         TestStep.begin("Click 'Print report' button");
         ReportPrintPreviewDialog reportPrintPreviewDialog = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.PRINT_REPORT, ReportPrintPreviewDialog.class);
 
-        reportPrintPreviewDialog.checkIFrameTitle();
+        reportPrintPreviewDialog.assertPreviewTitle();
     }
 }

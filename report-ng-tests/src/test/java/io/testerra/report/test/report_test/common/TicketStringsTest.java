@@ -43,7 +43,7 @@ public class TicketStringsTest extends AbstractReportTest {
         String expectedTicketString = "placeholder ticket string";
 
         TestStep.begin("Navigate to steps page");
-        ReportDashBoardPage reportDashBoardPage = super.visitReportPage(ReportDashBoardPage.class, driver, new DefaultPropertyManager().getProperty("file.path.extend.pretest.root"));
+        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnExtendedReport(WEB_DRIVER_MANAGER.getWebDriver());
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
         reportTestsPage.selectClassName(className);
         ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(methodName);
@@ -59,7 +59,7 @@ public class TicketStringsTest extends AbstractReportTest {
         String expectedTicketString = "placeholder ticket string";
 
         TestStep.begin("Navigate to steps page");
-        ReportDashBoardPage reportDashBoardPage = super.visitReportPage(ReportDashBoardPage.class, driver, new DefaultPropertyManager().getProperty("file.path.extend.pretest.root"));
+        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnExtendedReport(WEB_DRIVER_MANAGER.getWebDriver());
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
 
         reportTestsPage.assertTicketString(methodName, expectedTicketString);

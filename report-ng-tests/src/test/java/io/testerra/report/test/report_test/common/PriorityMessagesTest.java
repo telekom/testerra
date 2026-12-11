@@ -51,7 +51,7 @@ public class PriorityMessagesTest extends AbstractReportTest {
         };
 
         TestStep.begin("Navigate to steps page");
-        ReportDashBoardPage reportDashBoardPage = super.visitReportPage(ReportDashBoardPage.class, driver, new DefaultPropertyManager().getProperty("file.path.extend.pretest.root"));
+        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnExtendedReport(WEB_DRIVER_MANAGER.getWebDriver());
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
         reportTestsPage.selectClassName(className);
         ReportStepsTab reportStepsTab = reportTestsPage.navigateToStepsTab(methodName);
@@ -75,7 +75,7 @@ public class PriorityMessagesTest extends AbstractReportTest {
         };
 
         TestStep.begin("Navigate to steps page");
-        ReportDashBoardPage reportDashBoardPage = super.visitReportPage(ReportDashBoardPage.class, driver, new DefaultPropertyManager().getProperty("file.path.extend.pretest.root"));
+        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnExtendedReport(WEB_DRIVER_MANAGER.getWebDriver());
 
         reportDashBoardPage.assertPriorityMessages(priorityMessages);
         reportDashBoardPage.assertStatesOfPriorityMessages(states);
@@ -92,7 +92,7 @@ public class PriorityMessagesTest extends AbstractReportTest {
         };
 
         TestStep.begin("Navigate to tests page");
-        ReportDashBoardPage reportDashBoardPage = super.visitReportPage(ReportDashBoardPage.class, driver, new DefaultPropertyManager().getProperty("file.path.extend.pretest.root"));
+        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnExtendedReport(WEB_DRIVER_MANAGER.getWebDriver());
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
 
         TestStep.begin("Check priority message-preview for test");

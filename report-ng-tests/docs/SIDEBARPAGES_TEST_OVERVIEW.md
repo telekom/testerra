@@ -45,7 +45,7 @@
 
 | Test method | Test objective | Report type | Migration status |
 |---|---|---|---|
-| `testT01_openPreviewTest` | Verifies that “Print report” opens print preview and iframe title is correct. | `GeneralReport` | ⏳ |
+| `testT01_openPreviewTest` | Verifies that “Print report” opens the print preview dialog and its title is correct. | `GeneralReport` | ✅ |
 
 ## TestsPageTest
 

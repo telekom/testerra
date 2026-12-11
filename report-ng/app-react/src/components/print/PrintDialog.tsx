@@ -263,6 +263,7 @@ const PrintDialog: React.FC<PrintDialogProps> = ({open, onClose, executionStatis
             onClose={onClose}
             maxWidth="lg"
             fullWidth
+            data-testid="print-dialog"
             slotProps={{
                 paper: {
                     sx: {
@@ -353,7 +354,7 @@ const PrintDialog: React.FC<PrintDialogProps> = ({open, onClose, executionStatis
                         flexDirection: 'column',
                     }}
                 >
-                    <Typography variant="h6" sx={{m: 2}}>
+                    <Typography variant="h6" sx={{m: 2}} data-testid="print-dialog-title">
                         Print Preview{reportName ? `: ${reportName}` : ''}
                     </Typography>
 

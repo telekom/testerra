@@ -23,6 +23,7 @@
 package io.testerra.report.test.pages.report.sideBarPages;
 
 import eu.tsystems.mms.tic.testframework.pageobjects.Check;
+import eu.tsystems.mms.tic.testframework.pageobjects.PreparedLocator;
 import eu.tsystems.mms.tic.testframework.pageobjects.UiElement;
 import io.testerra.report.test.pages.AbstractReportPage;
 import org.openqa.selenium.By;
@@ -31,11 +32,12 @@ import org.openqa.selenium.WebDriver;
 public class ReportThreadsPage extends AbstractReportPage {
 
     @Check
-    private final UiElement testMethodSearchbar = pageContent.find(By.xpath("//label[@label='Method']//input"));
+    private final UiElement methodInput = pageContent.find(By.xpath(".//*[@data-testid='threads-method-filter']//input"));
     @Check
-    private final UiElement testMethodDropDownList = pageContent.find(By.xpath("//div[.//label[@label='Method']]//mdc-lookup"));
-    @Check
-    private final UiElement testThreadReport = pageContent.find(By.xpath("//echart[.//canvas]"));
+    private final UiElement threadsChart = pageContent.find(By.xpath(".//*[@data-testid='threads-chart-card']//*[@data-testid='threads-chart']"));
+
+    // The options list is rendered in a portal outside of the page content
+    private final PreparedLocator methodOptionLocator = LOCATE.prepare("//li[@role='option' and starts-with(normalize-space(), '%s (')]");
 
     /**
      * Constructor for existing sessions.
@@ -46,24 +48,20 @@ public class ReportThreadsPage extends AbstractReportPage {
         super(driver);
     }
 
-    public ReportThreadsPage search(String filter) {
-        testMethodSearchbar.type(filter);
-        return createPage(ReportThreadsPage.class);
-    }
-
     public ReportThreadsPage selectMethod(String method) {
-        UiElement methodAsGuiElement = testMethodDropDownList.find(By.xpath(String.format("//mdc-list-item[.//span[starts-with(text(), '%s (')]]", method)));
-        methodAsGuiElement.click();
+        methodInput.click();
+        methodInput.type(method);
+        find(methodOptionLocator.with(method)).click();
         return createPage(ReportThreadsPage.class);
     }
 
+    public void assertMethodHighlighted(String method) {
+        threadsChart.expect().attribute("data-highlighted-methods").contains("\"" + method + "\"").is(true);
+    }
+
+    // Still used by not yet migrated ReportMethodPageTest (legacy report); remove with its migration
     public void assertTooltipShown(String method) {
-        UiElement tooltipHeader = testThreadReport.find(By.xpath("//div[@class='header']"));
+        UiElement tooltipHeader = find(By.xpath("//echart[.//canvas]//div[@class='header']"));
         tooltipHeader.expect().text().contains(method).is(true);
-    }
-
-    public ReportThreadsPage clickSearchBar() {
-        testMethodSearchbar.click();
-        return createPage(ReportThreadsPage.class);
     }
 }

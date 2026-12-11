@@ -30,7 +30,6 @@ import org.testng.annotations.Test;
 import io.testerra.report.test.AbstractReportTest;
 import io.testerra.report.test.TestDataProvider;
 import io.testerra.report.test.pages.ReportSidebarPageType;
-import io.testerra.report.test.pages.report.methodReport.ReportDetailsTab;
 import io.testerra.report.test.pages.report.methodReport.ReportStepsTab;
 import io.testerra.report.test.pages.report.sideBarPages.ReportDashBoardPage;
 import io.testerra.report.test.pages.report.sideBarPages.ReportTestsPage;
@@ -48,7 +47,7 @@ public class ReportStepsTabTest extends AbstractReportTest {
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
 
         TestStep.begin("Select passed status and check target tab for non-failure-aspects methods");
-        reportTestsPage.selectTestStatus(Status.PASSED);
+        reportTestsPage = reportTestsPage.search(method);
 
         ReportStepsTab reportStepsTab = reportTestsPage.navigateToStepsTab(method);
         reportStepsTab.assertSeveralTestStepsAreListed();
@@ -67,8 +66,8 @@ public class ReportStepsTabTest extends AbstractReportTest {
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
 
         TestStep.begin("Check whether steps page contains correct failure aspects.");
-        ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(method);
-        ReportStepsTab reportStepsTab = reportDetailsTab.navigateToStepsTab();
+        reportTestsPage = reportTestsPage.search(method);
+        ReportStepsTab reportStepsTab = reportTestsPage.navigateToStepsTab(method);
         reportStepsTab.assertsTestStepsContainFailureAspectMessage(failureAspect);
     }
 
@@ -84,10 +83,8 @@ public class ReportStepsTabTest extends AbstractReportTest {
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
 
         TestStep.begin("Navigate to report method page of test_AssertCollector()");
-        ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(preTestCollectorMethod);
-
-        TestStep.begin("Navigate to test steps tab");
-        ReportStepsTab reportStepsTab = reportDetailsTab.navigateToStepsTab();
+        reportTestsPage = reportTestsPage.search(preTestCollectorMethod);
+        ReportStepsTab reportStepsTab = reportTestsPage.navigateToStepsTab(preTestCollectorMethod);
 
         TestStep.begin("Check that each failure aspect contains an 'AssertCollector' statement.");
         reportStepsTab.assertEachFailureAspectContainsExpectedStatement(expectedStatement);

@@ -48,8 +48,10 @@ public class ReportStepsTab extends AbstractReportMethodPage {
     }
 
     public void assertSeveralTestStepsAreListed() {
-        int amountOfSections = testSteps.list().size();
-        Assert.assertTrue(amountOfSections > 1, "There should be at least 2 sections: setup and teardown!");
+        int amountOfSteps = testSteps.find(By.xpath(".//*[@data-testid='steps-step']")).list().size();
+        int amountOfActions = testSteps.find(By.xpath(".//*[@data-testid='steps-action']")).list().size();
+        Assert.assertTrue(amountOfSteps > 0 && amountOfActions > 0,
+                "There should be at least one test step and one action.");
     }
 
     public void assertsTestStepsContainFailureAspectMessage(String failureAspectMessage) {

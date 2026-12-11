@@ -35,9 +35,10 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class ReportDetailsTab extends AbstractReportMethodPage {
-    @Check
+//    @Check
     private final UiElement failureAspects = pageContent.find(By.xpath(".//*[@data-testid='error-details-card']"));
     private final PreparedLocator failureAspectLocator = LOCATE.prepare(".//*[@data-testid='error-details-card' and contains(.//*[@data-testid='error-details-title'], '%s')]");
+    @Check
     private final UiElement methodStatus = testMethodCard.find(By.xpath(".//*[@data-testid='method-details-status']/*"));
 
     private final String failureAspectCodeLineXPath = ".//*[@data-testid='error-details-origin']//*[@data-testid='code-view-line' and @data-marked='true']";

@@ -23,10 +23,10 @@ Only `GeneralReport` is currently available for migration validation. Extended a
 | `ReportMethodPageTest` | `testT03_checkScreenshot` | Check screenshots on failed methods. | ExtendedReport | ⏳ |
 | `ReportMethodPageTest` | `testT04_checkScreenshotManuallyCreated` | Check a manually created screenshot. | GeneralReport | ✅ |
 | `ReportMethodPageTest` | `testT05_checkScreenshotFailedTest` | Check a failed-test screenshot. | GeneralReport | ✅ |
-| `ReportStepsTabTest` | `testT01_passedTestsWithoutFailureAspectsLinkToStepsTab` | Check steps for tests without failure aspects. | GeneralReport | ⏳ |
-| `ReportStepsTabTest` | `testT02_checkTestStepsContainFailureAspectMessage` | Check failure-aspect messages in steps. | GeneralReport | ⏳ |
-| `ReportStepsTabTest` | `testT03_assertCollectorsAreListedInTestSteps` | Check assertion collector entries in steps. | GeneralReport | ⏳ |
-| `ReportStepsTabTest` | `testT04_repairedTestsArePassedButContainFailsAnnotation` | Check the `@Fails` annotation for a repaired test. | GeneralReport | ⏳ |
+| `ReportStepsTabTest` | `testT01_passedTestsWithoutFailureAspectsLinkToStepsTab` | Check steps for tests without failure aspects. | GeneralReport | ✅ |
+| `ReportStepsTabTest` | `testT02_checkTestStepsContainFailureAspectMessage` | Check failure-aspect messages in steps. | GeneralReport | ✅ |
+| `ReportStepsTabTest` | `testT03_assertCollectorsAreListedInTestSteps` | Check assertion collector entries in steps. | GeneralReport | ✅ |
+| `ReportStepsTabTest` | `testT04_repairedTestsArePassedButContainFailsAnnotation` | Check the `@Fails` annotation for a repaired test. | GeneralReport | ✅ |
 | `ReportVideoTabTest` | `testT01_checkDisplayedVideoGotContent` | Check video content. | ExtendedReport | ⏳ |
 
 `AbstractReportMethodPage` has React readiness checks and a React `@Fails` assertion;

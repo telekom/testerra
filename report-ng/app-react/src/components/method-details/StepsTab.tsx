@@ -204,7 +204,11 @@ const StepsTab = () => {
                     {groupedSteps.map((testStep, stepIndex) => {
                         const stepNumber = stepIndex + 1;
                         return (
-                            <Box key={`step-${stepIndex}`} sx={theme.custom.steps.stepContainer}>
+                            <Box
+                                key={`step-${stepIndex}`}
+                                data-testid="steps-step"
+                                sx={theme.custom.steps.stepContainer}
+                            >
                                 <Typography
                                     variant="h5"
                                     id={`step${stepNumber}`}
@@ -213,7 +217,11 @@ const StepsTab = () => {
                                     {stepNumber} {testStep.name}
                                 </Typography>
                                 {(testStep.actions ?? []).map((action, actionIndex) => (
-                                    <Box key={`step-${stepIndex}-action-${actionIndex}`} sx={theme.custom.steps.actionContainer}>
+                                    <Box
+                                        key={`step-${stepIndex}-action-${actionIndex}`}
+                                        data-testid="steps-action"
+                                        sx={theme.custom.steps.actionContainer}
+                                    >
                                         <Typography
                                             variant="body1"
                                             sx={theme.custom.steps.actionLabel}
@@ -242,9 +250,12 @@ const StepsTab = () => {
                                                         <Accordion
                                                             key={`error-${stepIndex}-${actionIndex}-${groupIndex}-${errorContextIndex}`}
                                                             disableGutters
+                                                            data-testid="steps-error-context"
                                                             sx={theme.custom.steps.errorContextAccordion}
                                                         >
-                                                            <AccordionSummary expandIcon={<ExpandMoreIcon/>}
+                                                            <AccordionSummary
+                                                                              data-testid="steps-error-context-title"
+                                                                              expandIcon={<ExpandMoreIcon/>}
                                                                               sx={theme.custom.steps.errorContextAccordionSummary(StatusService.getColor(errorContext.optional ? ResultStatusType.SKIPPED : ResultStatusType.FAILED))}>
                                                                 <Typography variant="body2"
                                                                             sx={{overflowWrap: "anywhere"}}>

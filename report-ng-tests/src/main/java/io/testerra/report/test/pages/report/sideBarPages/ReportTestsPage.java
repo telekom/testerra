@@ -201,10 +201,8 @@ public class ReportTestsPage extends AbstractReportPage {
     }
 
     public ReportStepsTab navigateToStepsTab(String methodName) {
-        UiElement subElement = pageContent.find(this.preparedMethodLinkLocator.with(methodName));
-        subElement.click();
-
-        return createPage(ReportStepsTab.class);
+        ReportDetailsTab reportDetailsTab = this.navigateToDetailsTab(methodName);
+        return reportDetailsTab.navigateToStepsTab();
     }
 
     public ReportDetailsTab navigateToDetailsTab(String methodName) {

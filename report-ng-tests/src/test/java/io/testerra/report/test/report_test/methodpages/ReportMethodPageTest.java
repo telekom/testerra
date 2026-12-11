@@ -61,7 +61,7 @@ public class ReportMethodPageTest extends AbstractReportTest {
     }
 
     @Test(dataProviderClass = TestDataProvider.class, dataProvider = "dataProviderForPreTestMethods_Classes_States_ForDetailsType")
-    public void testT01_methodOverviewIsCorrectForDetailsType(TestData data) {
+    public void testT02_methodOverviewIsCorrectForDetailsType(TestData data) {
         String method = data.getMethod();
         String methodClass = data.getMethodClass();
         Status status = data.getStatus1();
@@ -81,7 +81,7 @@ public class ReportMethodPageTest extends AbstractReportTest {
     }
 
     @Test
-    public void testT02_checkDurationFormat() {
+    public void testT03_checkDurationFormat() {
         String exampleMethod = "test_Passed";
 
         TestStep.begin("Navigate to dashboard page.");
@@ -89,6 +89,7 @@ public class ReportMethodPageTest extends AbstractReportTest {
 
         TestStep.begin("Navigate to method page.");
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
+        reportTestsPage = reportTestsPage.search(exampleMethod);
         ReportStepsTab reportStepsTab = reportTestsPage.navigateToStepsTab(exampleMethod);
 
         TestStep.begin("Check whether the duration is displayed and correct");
@@ -98,7 +99,7 @@ public class ReportMethodPageTest extends AbstractReportTest {
     }
 
     @Test(dataProviderClass = TestDataProvider.class, dataProvider = "dataProviderForPreTestMethodsWithScreenshot")
-    public void testT03_checkScreenshot(final String methodName) {
+    public void testT04_checkScreenshot(final String methodName) {
         TestStep.begin("Navigate to dashboard page.");
         ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnExtendedReport(WEB_DRIVER_MANAGER.getWebDriver());
 
@@ -111,7 +112,7 @@ public class ReportMethodPageTest extends AbstractReportTest {
     }
 
     @Test
-    public void testT04_checkScreenshotManuallyCreated() {
+    public void testT05_checkScreenshotManuallyCreated() {
         final String methodName = "test_GenerateScreenshotManually";
         TestStep.begin("Navigate to dashboard page.");
         ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnGeneralReport(WEB_DRIVER_MANAGER.getWebDriver());
@@ -125,7 +126,7 @@ public class ReportMethodPageTest extends AbstractReportTest {
     }
 
     @Test
-    public void testT05_checkScreenshotFailedTest() {
+    public void testT06_checkScreenshotFailedTest() {
         final String methodName = "test_Failed_WithScreenShot";
         TestStep.begin("Navigate to dashboard page.");
         ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnGeneralReport(WEB_DRIVER_MANAGER.getWebDriver());

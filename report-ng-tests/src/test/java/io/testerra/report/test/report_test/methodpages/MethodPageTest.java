@@ -37,7 +37,7 @@ import io.testerra.report.test.pages.utils.TestData;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class ReportMethodPageTest extends AbstractReportTest {
+public class MethodPageTest extends AbstractReportTest {
 
 
     @Test(dataProviderClass = TestDataProvider.class, dataProvider = "dataProviderForPreTestMethods_Classes_States_ForStepsType")

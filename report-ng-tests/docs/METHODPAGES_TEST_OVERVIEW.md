@@ -1,0 +1,34 @@
+# Overview of E2E tests in package `report_test.methodpages`
+
+**Migration status:** ✅ = adapted to the React report; ⏳ = not yet adapted.
+Only `GeneralReport` is currently available for migration validation. Extended and history report tests remain unchanged.
+
+| Class | Test method | Objective | Report type | Status |
+|---|---|---|---|---|
+| `MethodDetailsTabTest` | `testT01_checkFailureAspectContainsCorrectStatus` | Check method status, failure-aspect header color, origin and stacktrace. | GeneralReport | ✅ |
+| `MethodDetailsTabTest` | `testT02_passedTestsWithFailureAspectsContainOptionalAssert` | Check the origin of an optional assertion. | GeneralReport | ✅ |
+| `MethodDetailsTabTest` | `testT03_failedTestsContainCorrespondingFailureAspect` | Check marked origin lines for failed tests. | GeneralReport | ✅ |
+| `MethodDetailsTabTest` | `testT04_expectedFailedTestsContainCorrespondingFailureAspectAndFailsAnnotation` | Check marked origin lines and the `@Fails` annotation. | GeneralReport | ✅ |
+| `MethodDetailsTabTest` | `testT05_skippedTestsContainCorrectFailureAspects` | Check skipped-test reasons and origin. | GeneralReport | ✅ |
+| `MethodDetailsTabTest` | `testT06_failedTestWithHtmlInFailureAspect` | Check HTML is shown as text and appears in the stacktrace. | ExtendedReport | ⏳ |
+| `MethodDetailsTabTest` | `testT07_failedTestInInnerClass` | Check the details of a failure in an inner class. | ExtendedReport | ⏳ |
+| `ReportBrowserInfoTabTest` | `testT01_checkDisplayedBrowserInfoGotContent` | Check browser information content. | GeneralReport | ⏳ |
+| `ReportMethodHistoryTabTest` | `testT01_methodHistoryChartLayout` | Check method history chart layout. | HistoryReport | ⏳ |
+| `ReportMethodHistoryTabTest` | `testT02_failureAspectsChartLayout` | Check history failure-aspects chart layout. | HistoryReport | ⏳ |
+| `ReportMethodHistoryTabTest` | `testT03_statusShareChartLayout` | Check history status-share chart layout. | HistoryReport | ⏳ |
+| `ReportMethodHistoryTabTest` | `testT04_checkMethodHistoryStatistics` | Check method history statistics. | HistoryReport | ⏳ |
+| `ReportMethodPageTest` | `testT01_methodOverviewIsCorrectForStepsType` | Check method overview and thread navigation for steps. | GeneralReport | ⏳ |
+| `ReportMethodPageTest` | `testT01_methodOverviewIsCorrectForDetailsType` | Check method overview and thread navigation for details. | GeneralReport | ⏳ |
+| `ReportMethodPageTest` | `testT02_checkDurationFormat` | Check method duration format. | GeneralReport | ⏳ |
+| `ReportMethodPageTest` | `testT03_checkScreenshot` | Check screenshots on failed methods. | ExtendedReport | ⏳ |
+| `ReportMethodPageTest` | `testT04_checkScreenshotManuallyCreated` | Check a manually created screenshot. | GeneralReport | ⏳ |
+| `ReportMethodPageTest` | `testT05_checkScreenshotFailedTest` | Check a failed-test screenshot. | GeneralReport | ⏳ |
+| `ReportStepsTabTest` | `testT01_passedTestsWithoutFailureAspectsLinkToStepsTab` | Check steps for tests without failure aspects. | GeneralReport | ⏳ |
+| `ReportStepsTabTest` | `testT02_checkTestStepsContainFailureAspectMessage` | Check failure-aspect messages in steps. | GeneralReport | ⏳ |
+| `ReportStepsTabTest` | `testT03_assertCollectorsAreListedInTestSteps` | Check assertion collector entries in steps. | GeneralReport | ⏳ |
+| `ReportStepsTabTest` | `testT04_repairedTestsArePassedButContainFailsAnnotation` | Check the `@Fails` annotation for a repaired test. | GeneralReport | ⏳ |
+| `ReportVideoTabTest` | `testT01_checkDisplayedVideoGotContent` | Check video content. | ExtendedReport | ⏳ |
+
+`AbstractReportMethodPage` has React readiness checks and a React `@Fails` assertion;
+its other legacy method-page interactions and the remaining tabs still require migration.
+T06 and T07 of `MethodDetailsTabTest` remain enabled and depend on ExtendedReport data.

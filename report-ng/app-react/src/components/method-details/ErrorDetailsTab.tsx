@@ -102,12 +102,14 @@ const ErrorDetailsTab = () => {
                     return (
                         <ReportCard
                             key={`${errorDetail.failureAspect.identifier}-${index}`}
+                            testId="error-details-card"
+                            headerTestId="error-details-header"
                             sxCard={{boxShadow: 4}}
                             sxHeader={theme.custom.errorDetails.cardHeader(statusColor)}
                             sxContent={{p: 2}}
                             label={(
                                 <Box>
-                                    <Typography variant="h5" sx={theme.custom.errorDetails.title}>
+                                    <Typography data-testid="error-details-title" variant="h5" sx={theme.custom.errorDetails.title}>
                                         {errorDetail.failureAspect.relevantCause?.className
                                             ? `${classNameConverter(errorDetail.failureAspect.relevantCause.className, ClassName.simpleName)}: `
                                             : ""}
@@ -118,12 +120,12 @@ const ErrorDetailsTab = () => {
                                 </Box>
                             )}
                             details={(
-                                <>
+                                <Box data-testid="error-details-origin">
                                     <Typography variant="subtitle2" sx={theme.custom.errorDetails.detailsTitle} color="text.secondary">
                                         Origin ({scriptSource?.fileName ?? "unknown"})
                                     </Typography>
                                     <CodeView source={scriptSource}/>
-                                </>
+                                </Box>
                             )}
                             content={(
                                 <>
@@ -139,7 +141,7 @@ const ErrorDetailsTab = () => {
                                             <ContentCopyIcon fontSize="small"/>
                                         </IconButton>
                                     </Stack>
-                                    <Stack>
+                                    <Stack data-testid="error-details-stacktrace">
                                         {stackTrace.map((cause, causeIndex) => {
                                             const stackTraceElements = cause.stackTraceElements ?? [];
                                             const stackTraceSource = {
@@ -151,8 +153,8 @@ const ErrorDetailsTab = () => {
                                             };
 
                                             return (
-                                                <Accordion key={`cause-${causeIndex}`} disableGutters>
-                                                    <AccordionSummary expandIcon={<ExpandMoreIcon/>}>
+                                                <Accordion key={`cause-${causeIndex}`} data-testid="error-details-stacktrace-cause" disableGutters>
+                                                    <AccordionSummary data-testid="error-details-stacktrace-expand" expandIcon={<ExpandMoreIcon/>}>
                                                     <Typography variant="body2" sx={theme.custom.errorDetails.stackCauseTitle}>
                                                             {cause.className
                                                                 ? classNameConverter(cause.className, ClassName.simpleName)

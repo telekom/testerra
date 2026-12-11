@@ -35,22 +35,14 @@ import org.testng.Assert;
 
 public abstract class AbstractReportMethodPage extends AbstractReportPage {
 
-    //TODO: better locator?
     @Check
-    protected final UiElement testMethodCard = pageContent.find(By.xpath("(//mdc-card)[1]"));
-    @Check
+    protected final UiElement testMethodCard = pageContent.find(By.xpath(".//*[@data-testid='method-details-summary']"));
     protected final UiElement testDurationCard = pageContent.find(By.xpath("//test-duration-card"));
-    @Check
     protected final UiElement testTabBar = pageContent.find(By.xpath("//mdc-tab-bar"));
-    @Check
     protected final UiElement tabPagesContent = find(By.xpath("//router-view[./mdc-layout-grid]/router-view"));
-    @Check
     private final UiElement testPrimeCardHeadline = testMethodCard.find(By.xpath("/div[1]"));
-    @Check
     private final UiElement testClassText = testMethodCard.find(By.xpath("//li[.//span[contains(text(), 'Class')]]//a"));
-    @Check
     private final UiElement testThreadLink = testMethodCard.find(By.xpath("//li[.//span[contains(text(), 'Thread')]]//a"));
-    @Check
     private final UiElement testStepsTab = testTabBar.find(By.xpath("//mdc-tab[.//span[@class='mdc-tab__text-label' and contains(text(),'Steps')]]"));
     private final UiElement testBrowserInfoTab = testTabBar.find(By.xpath("//mdc-tab[.//span[@class='mdc-tab__text-label' and contains(text(),'Browser Info')]]"));
     private final UiElement testVideoTab = testTabBar.find(By.xpath("//mdc-tab[.//span[@class='mdc-tab__text-label' and contains(text(),'Video')]]"));
@@ -120,9 +112,8 @@ public abstract class AbstractReportMethodPage extends AbstractReportPage {
     }
 
     public void assertTestMethodeReportContainsFailsAnnotation() {
-        UiElement failsAnnotation = testMethodCard.find(By.xpath("//*[contains(@class,'status-failed-expected')]"));
-        //failsAnnotation.asserts("Test page should display @Failed annotation").assertIsDisplayed();
-        failsAnnotation.expect().displayed().is(true, "Test page should display @Failed annotation");
+        UiElement failsAnnotation = testMethodCard.find(By.xpath(".//*[@data-testid='method-details-fails']"));
+        failsAnnotation.expect().text().contains("@Fails").is(true, "Test page should display @Fails annotation");
     }
 
     public void assertScreenshotIsDisplayed() {

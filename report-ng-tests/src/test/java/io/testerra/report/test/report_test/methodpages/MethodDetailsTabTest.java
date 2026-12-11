@@ -36,7 +36,7 @@ import io.testerra.report.test.pages.report.sideBarPages.ReportDashBoardPage;
 import io.testerra.report.test.pages.report.sideBarPages.ReportTestsPage;
 import io.testerra.report.test.pages.utils.TestData;
 
-public class ReportDetailsTabTest extends AbstractReportTest {
+public class MethodDetailsTabTest extends AbstractReportTest {
 
     @Test(dataProviderClass = TestDataProvider.class, dataProvider = "dataProviderForPreTestMethodsWithFailureAspect")
     public void testT01_checkFailureAspectContainsCorrectStatus(TestData data) {
@@ -122,7 +122,7 @@ public class ReportDetailsTabTest extends AbstractReportTest {
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
 
         TestStep.begin("Check for each failed test method whether it contains a valid failure aspect");
-        reportTestsPage.selectTestStatus(Status.SKIPPED);
+        reportTestsPage = reportTestsPage.selectTestStatus(Status.SKIPPED);
 
         ReportDetailsTab reportMethodPage = reportTestsPage.navigateToDetailsTab(method);
         reportMethodPage.assertSkippedTestContainsCorrespondingFailureAspect();
@@ -142,6 +142,7 @@ public class ReportDetailsTabTest extends AbstractReportTest {
 
         TestStep.begin("verify html text is not rendered");
         reportTestsPage = reportTestsPage.selectTestStatus(Status.FAILED);
+        reportTestsPage = reportTestsPage.search(method);
         final ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(method);
 
         final String failureAspect = reportDetailsTab.getFailureAspect().waitFor().text().getActual();
@@ -166,6 +167,7 @@ public class ReportDetailsTabTest extends AbstractReportTest {
 
         TestStep.begin("verify page is complete");
         reportTestsPage = reportTestsPage.selectTestStatus(Status.FAILED);
+        reportTestsPage = reportTestsPage.search(method);
         final ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(method);
 
         reportDetailsTab.assertPageIsValid();

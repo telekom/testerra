@@ -83,6 +83,7 @@ These rules define how to create/update E2E tests in `report-ng-tests` while mig
    - update status immediately when a test is migrated or reworked.
 4. Reference docs from here:
    - Existing sidebarpages overview: `docs/SIDEBARPAGES_TEST_OVERVIEW.md`
+   - Methodpages overview: `docs/METHODPAGES_TEST_OVERVIEW.md`
    - Upcoming package-level test docs: `docs/*_TEST_OVERVIEW.md` *(to be added)*
    - Upcoming migration notes/changelog: `docs/REPORT_NG_MIGRATION_NOTES.md` *(to be added)*
 

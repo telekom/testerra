@@ -46,10 +46,13 @@ const CommonDetailsCard = ({methodDetails, sx, previousDetail, nextDetail}: Comm
 
     return (
         <ReportCard
+            testId="method-details-summary"
             sxCard={sx}
             label={
                 <Stack direction="row" spacing={2} sx={{alignItems: "center"}}>
-                    <StatusChip status={methodDetails.methodContext.resultStatus ?? ResultStatusType.RST_NOT_SET}/>
+                    <Box data-testid="method-details-status">
+                        <StatusChip status={methodDetails.methodContext.resultStatus ?? ResultStatusType.RST_NOT_SET}/>
+                    </Box>
                     <Typography color="black"
                                 sx={(theme) => theme.custom.generalDetails.wrapText}>{methodDetails.identifier}</Typography>
                     {methodDetails.methodContext.methodType == 2 &&
@@ -78,7 +81,7 @@ const CommonDetailsCard = ({methodDetails, sx, previousDetail, nextDetail}: Comm
                             </Typography>
                         )}
                         {methodDetails.failsAnnotation && (
-                            <Stack direction="row" spacing={1} sx={theme.custom.generalDetails.failsStack}>
+                            <Stack data-testid="method-details-fails" direction="row" spacing={1} sx={theme.custom.generalDetails.failsStack}>
                                 <StatusChip status={ResultStatusType.FAILED_EXPECTED} label="@Fails"/>
                                 {methodDetails.methodContext.resultStatus == ResultStatusType.FAILED_EXPECTED && (
                                     <>

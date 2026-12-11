@@ -125,110 +125,131 @@ const BrowserInfoTab = () => {
             {sessionInformationArray.map(session => (
                 <Box key={session.sessionId} id={session.sessionId}>
                     <ReportCard
+                        testId="browser-info-session"
                         label={`Session: ${session.sessionName}`}
                         sxContent={{p: 2}}
                         content={
-                        <Grid container spacing={2}>
-                            <Grid size={6}>
-                                <List dense disablePadding>
-                                    <Typography variant="subtitle2">General information</Typography>
-
-                                    <DetailKeyValueListItem label="ID" value={<Typography variant="caption">{session.sessionId}</Typography>} />
-                                    <DetailKeyValueListItem label="Browser" value={<Typography variant="caption">{session.browserName}:{session.browserVersion}</Typography>} />
-                                    <DetailKeyValueListItem label="User agent" value={<Typography variant="caption">{session.userAgent}</Typography>} />
-
-                                    {session.serverUrl && (
-                                        <DetailKeyValueListItem
-                                            label="Server"
-                                            value={<Link href={session.serverUrl} variant="caption">{session.serverUrl}</Link>}
-                                        />
-                                    )}
-
-                                    {session.nodeUrl && (
-                                        <DetailKeyValueListItem
-                                            label="Node"
-                                            value={<Link href={session.nodeUrl} variant="caption">{session.nodeUrl}</Link>}
-                                        />
-                                    )}
-
-                                    {session.videoId && (
-                                        <DetailKeyValueListItem
-                                            label="Video ID"
-                                            value={(
-                                                <Link
-                                                    component={RouterLink}
-                                                    to={{pathname: "../video", search: `?id=${encodeURIComponent(session.sessionId)}`}}
-                                                    variant="caption"
-                                                >
-                                                    {session.videoId}
-                                                </Link>
-                                            )}
-                                        />
-                                    )}
-
-                                    <Typography variant="subtitle2" sx={theme.custom.sessionInfo.sectionTitle}>Session metrics</Typography>
-
-                                    {session.sessionDuration > 0 && (
-                                        <DetailKeyValueListItem label="Session duration" value={<Typography variant="caption">{formatDuration(session.sessionDuration)}</Typography>} />
-                                    )}
-
-                                    {session.sessionStartDuration > 0 && (
-                                        <DetailKeyValueListItem label="Session start duration" value={<Typography variant="caption">{formatDuration(session.sessionStartDuration)}</Typography>} />
-                                    )}
-
-                                    {(session.sessionStartTime ?? 0) > 0 && (
-                                        <DetailKeyValueListItem
-                                            label="Session start time"
-                                            value={<Typography variant="caption">{formatDate(session.sessionStartTime, "long")}</Typography>}
-                                        />
-                                    )}
-
-                                    {session.baseUrl && (
-                                        <>
-                                            <Typography variant="subtitle2" sx={theme.custom.sessionInfo.sectionTitle}>Base URL metrics</Typography>
-                                            <DetailKeyValueListItem
-                                                label="Base URL"
-                                                value={<Link href={session.baseUrl} variant="caption">{session.baseUrl}</Link>}
-                                            />
-
-                                            {(session.baseurlStartDuration ?? 0) > 0 && (
-                                                <DetailKeyValueListItem
-                                                    label="Base URL start duration"
-                                                    value={<Typography variant="caption">{formatDuration(Number(session.baseurlStartDuration))}</Typography>}
-                                                />
-                                            )}
-
-                                            {(session.baseurlStartTime ?? 0) > 0 && (
-                                                <DetailKeyValueListItem
-                                                    label="Base URL start time"
-                                                    value={<Typography variant="caption">{formatDate(session.baseurlStartTime, "long")}</Typography>}
-                                                />
-                                            )}
-                                        </>
-                                    )}
-                                </List>
-                            </Grid>
-
-                            {session.capabilities && (
+                            <Grid container spacing={2}>
                                 <Grid size={6}>
-                                    <Typography variant="subtitle2">Capabilities</Typography>
-                                    <LogConsole
-                                        logs={[{
-                                            message: (() => {
-                                                try {
-                                                    return JSON.stringify(JSON.parse(session.capabilities), null, 2);
-                                                } catch {
-                                                    return session.capabilities;
-                                                }
-                                            })(),
-                                        } satisfies ILogEntry]}
-                                        height={300}
-                                        showMetadata={false}
-                                    />
+                                    <List dense disablePadding>
+                                        <Typography variant="subtitle2">General information</Typography>
+
+                                        <DetailKeyValueListItem label="ID"
+                                                                value={<Typography data-testid="browser-info-session-id"
+                                                                                   variant="caption">{session.sessionId}</Typography>}/>
+                                        <DetailKeyValueListItem label="Browser"
+                                                                value={<Typography data-testid="browser-info-browser"
+                                                                                   variant="caption">{session.browserName}:{session.browserVersion}</Typography>}/>
+                                        <DetailKeyValueListItem label="User agent"
+                                                                value={<Typography data-testid="browser-info-user-agent"
+                                                                                   variant="caption">{session.userAgent}</Typography>}/>
+
+                                        {session.serverUrl && (
+                                            <DetailKeyValueListItem
+                                                label="Server"
+                                                value={<Link href={session.serverUrl}
+                                                             variant="caption">{session.serverUrl}</Link>}
+                                            />
+                                        )}
+
+                                        {session.nodeUrl && (
+                                            <DetailKeyValueListItem
+                                                label="Node"
+                                                value={<Link href={session.nodeUrl}
+                                                             variant="caption">{session.nodeUrl}</Link>}
+                                            />
+                                        )}
+
+                                        {session.videoId && (
+                                            <DetailKeyValueListItem
+                                                label="Video ID"
+                                                value={(
+                                                    <Link
+                                                        component={RouterLink}
+                                                        to={{
+                                                            pathname: "../video",
+                                                            search: `?id=${encodeURIComponent(session.sessionId)}`
+                                                        }}
+                                                        variant="caption"
+                                                    >
+                                                        {session.videoId}
+                                                    </Link>
+                                                )}
+                                            />
+                                        )}
+
+                                        <Typography variant="subtitle2" sx={theme.custom.sessionInfo.sectionTitle}>Session
+                                            metrics</Typography>
+
+                                        {session.sessionDuration > 0 && (
+                                            <DetailKeyValueListItem label="Session duration" value={<Typography
+                                                variant="caption">{formatDuration(session.sessionDuration)}</Typography>}/>
+                                        )}
+
+                                        {session.sessionStartDuration > 0 && (
+                                            <DetailKeyValueListItem label="Session start duration" value={<Typography
+                                                variant="caption">{formatDuration(session.sessionStartDuration)}</Typography>}/>
+                                        )}
+
+                                        {(session.sessionStartTime ?? 0) > 0 && (
+                                            <DetailKeyValueListItem
+                                                label="Session start time"
+                                                value={<Typography
+                                                    variant="caption">{formatDate(session.sessionStartTime, "long")}</Typography>}
+                                            />
+                                        )}
+
+                                        {session.baseUrl && (
+                                            <>
+                                                <Typography variant="subtitle2"
+                                                            sx={theme.custom.sessionInfo.sectionTitle}>Base URL
+                                                    metrics</Typography>
+                                                <DetailKeyValueListItem
+                                                    label="Base URL"
+                                                    value={<Link href={session.baseUrl}
+                                                                 variant="caption">{session.baseUrl}</Link>}
+                                                />
+
+                                                {(session.baseurlStartDuration ?? 0) > 0 && (
+                                                    <DetailKeyValueListItem
+                                                        label="Base URL start duration"
+                                                        value={<Typography
+                                                            variant="caption">{formatDuration(Number(session.baseurlStartDuration))}</Typography>}
+                                                    />
+                                                )}
+
+                                                {(session.baseurlStartTime ?? 0) > 0 && (
+                                                    <DetailKeyValueListItem
+                                                        label="Base URL start time"
+                                                        value={<Typography
+                                                            variant="caption">{formatDate(session.baseurlStartTime, "long")}</Typography>}
+                                                    />
+                                                )}
+                                            </>
+                                        )}
+                                    </List>
                                 </Grid>
-                            )}
-                        </Grid>
-                    }
+
+                                {session.capabilities && (
+                                    <Grid size={6}>
+                                        <Typography variant="subtitle2">Capabilities</Typography>
+                                        <LogConsole
+                                            logs={[{
+                                                message: (() => {
+                                                    try {
+                                                        return JSON.stringify(JSON.parse(session.capabilities), null, 2);
+                                                    } catch {
+                                                        return session.capabilities;
+                                                    }
+                                                })(),
+                                            } satisfies ILogEntry]}
+                                            height={300}
+                                            showMetadata={false}
+                                        />
+                                    </Grid>
+                                )}
+                            </Grid>
+                        }
                     />
                 </Box>
             ))}

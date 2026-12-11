@@ -53,7 +53,8 @@ const CommonDetailsCard = ({methodDetails, sx, previousDetail, nextDetail}: Comm
                     <Box data-testid="method-details-status">
                         <StatusChip status={methodDetails.methodContext.resultStatus ?? ResultStatusType.RST_NOT_SET}/>
                     </Box>
-                    <Typography color="black"
+                    <Typography data-testid="method-details-title"
+                                color="black"
                                 sx={(theme) => theme.custom.generalDetails.wrapText}>{methodDetails.identifier}</Typography>
                     {methodDetails.methodContext.methodType == 2 &&
                         <ReportChip label="Configuration" size="small" color={"lightGrey"} sx={{color: "white"}}/>}
@@ -118,6 +119,7 @@ const CommonDetailsCard = ({methodDetails, sx, previousDetail, nextDetail}: Comm
                                     label="Class"
                                     value={
                                         <Link
+                                            data-testid="method-details-class-link"
                                             component={RouterLink}
                                             to={{
                                                 pathname: "/Tests",
@@ -202,6 +204,7 @@ const CommonDetailsCard = ({methodDetails, sx, previousDetail, nextDetail}: Comm
                                     label="Thread"
                                     value={
                                         <Link
+                                            data-testid="method-details-thread-link"
                                             component={RouterLink}
                                             to={{
                                                 pathname: `/threads`,

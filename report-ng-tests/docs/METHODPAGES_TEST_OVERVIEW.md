@@ -12,17 +12,17 @@ Only `GeneralReport` is currently available for migration validation. Extended a
 | `MethodDetailsTabTest` | `testT05_skippedTestsContainCorrectFailureAspects` | Check skipped-test reasons and origin. | GeneralReport | ✅ |
 | `MethodDetailsTabTest` | `testT06_failedTestWithHtmlInFailureAspect` | Check HTML is shown as text and appears in the stacktrace. | ExtendedReport | ⏳ |
 | `MethodDetailsTabTest` | `testT07_failedTestInInnerClass` | Check the details of a failure in an inner class. | ExtendedReport | ⏳ |
-| `ReportBrowserInfoTabTest` | `testT01_checkDisplayedBrowserInfoGotContent` | Check browser information content. | GeneralReport | ⏳ |
+| `MethodBrowserInfoTabTest` | `testT01_checkDisplayedBrowserInfoGotContent` | Check browser name and user agent content. | GeneralReport | ✅ |
 | `ReportMethodHistoryTabTest` | `testT01_methodHistoryChartLayout` | Check method history chart layout. | HistoryReport | ⏳ |
 | `ReportMethodHistoryTabTest` | `testT02_failureAspectsChartLayout` | Check history failure-aspects chart layout. | HistoryReport | ⏳ |
 | `ReportMethodHistoryTabTest` | `testT03_statusShareChartLayout` | Check history status-share chart layout. | HistoryReport | ⏳ |
 | `ReportMethodHistoryTabTest` | `testT04_checkMethodHistoryStatistics` | Check method history statistics. | HistoryReport | ⏳ |
-| `ReportMethodPageTest` | `testT01_methodOverviewIsCorrectForStepsType` | Check method overview and thread navigation for steps. | GeneralReport | ⏳ |
-| `ReportMethodPageTest` | `testT01_methodOverviewIsCorrectForDetailsType` | Check method overview and thread navigation for details. | GeneralReport | ⏳ |
-| `ReportMethodPageTest` | `testT02_checkDurationFormat` | Check method duration format. | GeneralReport | ⏳ |
+| `ReportMethodPageTest` | `testT01_methodOverviewIsCorrectForStepsType` | Check method overview and thread highlighting for steps. | GeneralReport | ✅ |
+| `ReportMethodPageTest` | `testT01_methodOverviewIsCorrectForDetailsType` | Check method overview and thread highlighting for details. | GeneralReport | ✅ |
+| `ReportMethodPageTest` | `testT02_checkDurationFormat` | Check method duration format. | GeneralReport | ✅ |
 | `ReportMethodPageTest` | `testT03_checkScreenshot` | Check screenshots on failed methods. | ExtendedReport | ⏳ |
-| `ReportMethodPageTest` | `testT04_checkScreenshotManuallyCreated` | Check a manually created screenshot. | GeneralReport | ⏳ |
-| `ReportMethodPageTest` | `testT05_checkScreenshotFailedTest` | Check a failed-test screenshot. | GeneralReport | ⏳ |
+| `ReportMethodPageTest` | `testT04_checkScreenshotManuallyCreated` | Check a manually created screenshot. | GeneralReport | ✅ |
+| `ReportMethodPageTest` | `testT05_checkScreenshotFailedTest` | Check a failed-test screenshot. | GeneralReport | ✅ |
 | `ReportStepsTabTest` | `testT01_passedTestsWithoutFailureAspectsLinkToStepsTab` | Check steps for tests without failure aspects. | GeneralReport | ⏳ |
 | `ReportStepsTabTest` | `testT02_checkTestStepsContainFailureAspectMessage` | Check failure-aspect messages in steps. | GeneralReport | ⏳ |
 | `ReportStepsTabTest` | `testT03_assertCollectorsAreListedInTestSteps` | Check assertion collector entries in steps. | GeneralReport | ⏳ |

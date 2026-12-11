@@ -66,6 +66,7 @@ const GeneralDetails = ({methodDetail, previousDetail, nextDetail}: GeneralDetai
                     {
                         lastScreenshotId && <Grid size={2}>
                             <ReportCard label={"Last Screenshot"}
+                                        testId="method-last-screenshot"
                                         content={
                                             <LazyImage
                                                 fileId={lastScreenshotId}

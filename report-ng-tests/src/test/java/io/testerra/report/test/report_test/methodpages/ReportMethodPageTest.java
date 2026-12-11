@@ -24,7 +24,6 @@ package io.testerra.report.test.report_test.methodpages;
 
 import eu.tsystems.mms.tic.testframework.report.Status;
 import eu.tsystems.mms.tic.testframework.report.model.steps.TestStep;
-import eu.tsystems.mms.tic.testframework.webdrivermanager.DesktopWebDriverUtils;
 import io.testerra.report.test.AbstractReportTest;
 import io.testerra.report.test.TestDataProvider;
 import io.testerra.report.test.pages.ReportSidebarPageType;
@@ -58,11 +57,7 @@ public class ReportMethodPageTest extends AbstractReportTest {
         ReportStepsTab reportStepsTab = reportTestsPage.navigateToStepsTab(method);
         reportStepsTab.assertMethodOverviewContainsCorrectContent(methodClass, status.title, method);
         ReportThreadsPage reportThreadsPage = reportStepsTab.clickThreadLink();
-
-        String imageFileName = "byImage/ReportMethodPageTest/" + method + ".png";
-        DesktopWebDriverUtils utils = new DesktopWebDriverUtils();
-        utils.mouseOverByImage(reportThreadsPage.getWebDriver(), imageFileName);
-        reportThreadsPage.assertTooltipShown(method);
+        reportThreadsPage.assertMethodHighlighted(method);
     }
 
     @Test(dataProviderClass = TestDataProvider.class, dataProvider = "dataProviderForPreTestMethods_Classes_States_ForDetailsType")
@@ -82,11 +77,7 @@ public class ReportMethodPageTest extends AbstractReportTest {
         ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(method);
         reportDetailsTab.assertMethodOverviewContainsCorrectContent(methodClass, status.title, method);
         ReportThreadsPage reportThreadsPage = reportDetailsTab.clickThreadLink();
-
-        String imageFileName = "byImage/ReportThreadsPageTest/" + method + ".png";
-        DesktopWebDriverUtils utils = new DesktopWebDriverUtils();
-        utils.mouseOverByImage(reportThreadsPage.getWebDriver(), imageFileName);
-        reportThreadsPage.assertTooltipShown(method);
+        reportThreadsPage.assertMethodHighlighted(method);
     }
 
     @Test
@@ -113,6 +104,7 @@ public class ReportMethodPageTest extends AbstractReportTest {
 
         TestStep.begin("Navigate to method page.");
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
+        reportTestsPage = reportTestsPage.search(methodName);
         ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(methodName);
 
         reportDetailsTab.assertScreenshotIsDisplayed();
@@ -126,6 +118,7 @@ public class ReportMethodPageTest extends AbstractReportTest {
 
         TestStep.begin("Navigate to method page.");
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
+        reportTestsPage = reportTestsPage.search(methodName);
         ReportStepsTab reportStepsTab = reportTestsPage.navigateToStepsTab(methodName);
 
         reportStepsTab.assertScreenshotIsDisplayed();
@@ -139,6 +132,7 @@ public class ReportMethodPageTest extends AbstractReportTest {
 
         TestStep.begin("Navigate to method page.");
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
+        reportTestsPage = reportTestsPage.search(methodName);
         ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(methodName);
 
         reportDetailsTab.assertScreenshotIsDisplayed();

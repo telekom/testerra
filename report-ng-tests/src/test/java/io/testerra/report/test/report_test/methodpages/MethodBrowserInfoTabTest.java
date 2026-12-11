@@ -33,7 +33,7 @@ import io.testerra.report.test.pages.report.methodReport.ReportDetailsTab;
 import io.testerra.report.test.pages.report.sideBarPages.ReportDashBoardPage;
 import io.testerra.report.test.pages.report.sideBarPages.ReportTestsPage;
 
-public class ReportBrowserInfoTabTest extends AbstractReportTest {
+public class MethodBrowserInfoTabTest extends AbstractReportTest {
 
     @Test
     public void testT01_checkDisplayedBrowserInfoGotContent() {
@@ -47,7 +47,7 @@ public class ReportBrowserInfoTabTest extends AbstractReportTest {
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
 
         TestStep.begin("Navigate to method browser info page and check for correct content");
-        reportTestsPage = reportTestsPage.clickConfigurationMethodsSwitch();
+        reportTestsPage = reportTestsPage.search(preTestWithBrowserInfoTab);
         ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(preTestWithBrowserInfoTab);
         ReportBrowserInfoTab reportBrowserInfoTab = reportDetailsTab.navigateToBrowserInfoTab();
         reportBrowserInfoTab.validateBrowser(usedBrowser);

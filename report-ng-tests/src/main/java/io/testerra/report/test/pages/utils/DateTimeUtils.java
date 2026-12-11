@@ -27,12 +27,15 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 import java.util.Locale;
+import java.util.regex.Pattern;
 
 public class DateTimeUtils {
 
     public static final DateTimeFormatter formatDateTime =
             DateTimeFormatter.ofPattern("EEE, dd MMM uuuu, HH:mm:ss", Locale.ENGLISH)
                     .withResolverStyle(ResolverStyle.STRICT);
+    public static final DateTimeFormatter formatMillis =
+            DateTimeFormatter.ofPattern("S'ms'").withResolverStyle(ResolverStyle.STRICT);
     public static final DateTimeFormatter formatSecondsAndMillis =
             DateTimeFormatter.ofPattern("s's' SSS'ms'").withResolverStyle(ResolverStyle.STRICT);
     public static final DateTimeFormatter formatMinutes =
@@ -50,6 +53,9 @@ public class DateTimeUtils {
             return true;
         } catch (DateTimeParseException e) {
             // Try the duration formats below.
+        }
+        if (isParsable(dateTimeString, formatMillis)) {
+            return true;
         }
         if (isParsable(dateTimeString, formatSecondsAndMillis)) {
             return true;

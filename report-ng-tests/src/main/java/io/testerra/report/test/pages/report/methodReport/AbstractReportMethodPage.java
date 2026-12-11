@@ -24,7 +24,6 @@ package io.testerra.report.test.pages.report.methodReport;
 
 import eu.tsystems.mms.tic.testframework.pageobjects.Check;
 import eu.tsystems.mms.tic.testframework.pageobjects.UiElement;
-import eu.tsystems.mms.tic.testframework.utils.TimerUtils;
 
 import io.testerra.report.test.pages.AbstractReportPage;
 import io.testerra.report.test.pages.report.sideBarPages.ReportThreadsPage;
@@ -37,18 +36,19 @@ public abstract class AbstractReportMethodPage extends AbstractReportPage {
 
     @Check
     protected final UiElement testMethodCard = pageContent.find(By.xpath(".//*[@data-testid='method-details-summary']"));
-    protected final UiElement testDurationCard = pageContent.find(By.xpath("//test-duration-card"));
-    protected final UiElement testTabBar = pageContent.find(By.xpath("//mdc-tab-bar"));
-    protected final UiElement tabPagesContent = find(By.xpath("//router-view[./mdc-layout-grid]/router-view"));
-    private final UiElement testPrimeCardHeadline = testMethodCard.find(By.xpath("/div[1]"));
-    private final UiElement testClassText = testMethodCard.find(By.xpath("//li[.//span[contains(text(), 'Class')]]//a"));
-    private final UiElement testThreadLink = testMethodCard.find(By.xpath("//li[.//span[contains(text(), 'Thread')]]//a"));
-    private final UiElement testStepsTab = testTabBar.find(By.xpath("//mdc-tab[.//span[@class='mdc-tab__text-label' and contains(text(),'Steps')]]"));
-    private final UiElement testBrowserInfoTab = testTabBar.find(By.xpath("//mdc-tab[.//span[@class='mdc-tab__text-label' and contains(text(),'Browser Info')]]"));
-    private final UiElement testVideoTab = testTabBar.find(By.xpath("//mdc-tab[.//span[@class='mdc-tab__text-label' and contains(text(),'Video')]]"));
-    private final UiElement testMethodHistoryTab = testTabBar.find(By.xpath("//mdc-tab[.//span[@class='mdc-tab__text-label' and contains(text(),'Method History')]]"));
+    protected final UiElement testDurationCard = pageContent.find(By.xpath(".//*[@data-testid='duration-card']"));
+    protected final UiElement testTabBar = pageContent.find(By.xpath(".//*[@role='tablist']"));
+    protected final UiElement tabPagesContent = pageContent.find(By.xpath(".//*[@data-testid='method-tab-content']"));
+    private final UiElement testMethodStatus = testMethodCard.find(By.xpath(".//*[@data-testid='method-details-status']"));
+    private final UiElement testMethodTitle = testMethodCard.find(By.xpath(".//*[@data-testid='method-details-title']"));
+    private final UiElement testClassText = testMethodCard.find(By.xpath(".//*[@data-testid='method-details-class-link']"));
+    private final UiElement testThreadLink = testMethodCard.find(By.xpath(".//*[@data-testid='method-details-thread-link']"));
+    private final UiElement testStepsTab = testTabBar.find(By.xpath(".//*[@role='tab' and starts-with(normalize-space(.), 'Steps')]"));
+    private final UiElement testBrowserInfoTab = testTabBar.find(By.xpath(".//*[@role='tab' and starts-with(normalize-space(.), 'Browser Info')]"));
+    private final UiElement testVideoTab = testTabBar.find(By.xpath(".//*[@role='tab' and starts-with(normalize-space(.), 'Video')]"));
+    private final UiElement testMethodHistoryTab = testTabBar.find(By.xpath(".//*[@role='tab' and starts-with(normalize-space(.), 'Method history')]"));
 
-    protected final UiElement testLastScreenshot = pageContent.find(By.xpath("//mdc-card[contains(.,'Last Screenshot')]//img"));
+    protected final UiElement testLastScreenshot = pageContent.find(By.xpath(".//*[@data-testid='method-last-screenshot']//img"));
 
     /**
      * Constructor for existing sessions.
@@ -80,18 +80,14 @@ public abstract class AbstractReportMethodPage extends AbstractReportPage {
     }
 
     public void assertMethodNamesAreCorrect(String methodName) {
-        // testPrimeCardHeadline.asserts("Displayed method name should match the corresponding link").assertTextContains(methodName);
-        testPrimeCardHeadline.expect().text().contains(methodName).is(true, "Displayed method name should match the corresponding link");
-
+        testMethodTitle.expect().text().contains(methodName).is(true, "Displayed method name should match the corresponding link");
     }
 
     private void assertMethodStateIsCorrect(String statusName) {
-        //testPrimeCardHeadline.asserts("Displayed status should match the corresponding link").assertTextContains(statusName);
-        testPrimeCardHeadline.expect().text().contains(statusName).is(true, "Displayed status should match the corresponding link");
+        testMethodStatus.expect().text().contains(statusName).is(true, "Displayed status should match the corresponding link");
     }
 
     private void assertMethodClassesAreCorrect(String className) {
-        //testClassText.asserts("Displayed class name should equal to given class name at test overview!").assertText(className);
         testClassText.expect().text().is(className, "Displayed class name should equal to given class name at test overview!");
     }
 
@@ -107,8 +103,8 @@ public abstract class AbstractReportMethodPage extends AbstractReportPage {
     }
 
     public String getTestDuration() {
-        UiElement durationGuiElement = testDurationCard.find(By.xpath("//div[contains(@class,'card-content')]"));
-        return RegExUtils.getRegExpResultOfString(RegExUtils.RegExp.LINE_BREAK, durationGuiElement.expect().text().getActual());
+        UiElement durationValue = testDurationCard.find(By.xpath(".//*[@data-testid='duration-value']"));
+        return RegExUtils.getRegExpResultOfString(RegExUtils.RegExp.LINE_BREAK, durationValue.expect().text().getActual());
     }
 
     public void assertTestMethodeReportContainsFailsAnnotation() {

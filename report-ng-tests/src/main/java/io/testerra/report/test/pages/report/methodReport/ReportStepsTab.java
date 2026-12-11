@@ -36,7 +36,7 @@ public class ReportStepsTab extends AbstractReportMethodPage {
 
 
     @Check
-    private final UiElement testSteps = tabPagesContent.find(By.xpath("//section[@class='step']"));
+    private final UiElement testSteps = tabPagesContent.find(By.xpath(".//*[@data-testid='steps-tab']"));
 
     /**
      * Constructor for existing sessions.

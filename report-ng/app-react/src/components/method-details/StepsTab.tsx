@@ -197,7 +197,7 @@ const StepsTab = () => {
 
     return (
         <>
-            <Box sx={theme.custom.steps.listContainer}>
+            <Box data-testid="steps-tab" sx={theme.custom.steps.listContainer}>
                 <Stack
                     sx={theme.custom.steps.timelineContainer}
                 >

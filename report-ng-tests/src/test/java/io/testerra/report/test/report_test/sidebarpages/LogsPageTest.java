@@ -22,7 +22,6 @@
 
 package io.testerra.report.test.report_test.sidebarpages;
 
-import eu.tsystems.mms.tic.testframework.annotations.Fails;
 import eu.tsystems.mms.tic.testframework.report.Status;
 import eu.tsystems.mms.tic.testframework.report.model.steps.TestStep;
 
@@ -36,7 +35,7 @@ import io.testerra.report.test.pages.report.sideBarPages.ReportLogsPage;
 import io.testerra.report.test.pages.utils.LogLevel;
 import io.testerra.report.test.pages.utils.TestData;
 
-public class ReportLogsPageTest extends AbstractReportTest {
+public class LogsPageTest extends AbstractReportTest {
 
     @Test(dataProviderClass = TestDataProvider.class, dataProvider = "dataProviderForLogLevel")
     public void testT01_checkLogLevelFilter(LogLevel logLevel) {
@@ -51,32 +50,28 @@ public class ReportLogsPageTest extends AbstractReportTest {
         reportLogsPage.assertLogReportContainsCorrectLogLevel(logLevel);
     }
 
-    @Test(enabled = false)
-    @Fails(description = "filter does not work correct (issues with brackets, spaces and not even applied to whole log report)")
+    @Test
     public void testT02_filterForWholeLogLines() {
+        final String wholeLogMessage = "Run Test GeneratePassedStatusInTesterraReportTest.test_Passed()";
+        final String notExistingMessage = "this message does not exist in any log line";
+
         TestStep.begin("Navigate to dashboard page.");
         ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnGeneralReport(WEB_DRIVER_MANAGER.getWebDriver());
 
         TestStep.begin("Navigate to logs page.");
         ReportLogsPage reportLogsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.LOGS, ReportLogsPage.class);
 
-        TestStep.begin("Check whether the search filter works correctly");
-        //fails because filter does not work correct
-        // -> filter does not work when there are leading or trailing spaces
-        // -> filter does not work when there are brackets in the filter request
-        // (-> filter is only applied on the right side of the logReport behind the "-"- sign in each line
+        TestStep.begin("Check search for a whole log message including spaces and brackets");
+        reportLogsPage = reportLogsPage.search(wholeLogMessage);
+        reportLogsPage.assertSearchHasMatches();
+        reportLogsPage.assertMarkedLogLinesContainText(wholeLogMessage);
 
-        //TODO: search constraints: bug or feature?
-        // --> set issue on github (as bug)
-
-        // reportLogsPage.assertLogReportIsCorrectWhenSearchingForDifferentLogLines();
+        TestStep.begin("Check search for a not existing log message");
+        reportLogsPage = reportLogsPage.search(notExistingMessage);
+        reportLogsPage.assertSearchHasNoMatches();
     }
 
-    /**
-     * Basic LogPageTest doing one search and check marked line without any scrolling
-     * can be replaced when scrolling is robust
-     */
-    @Test()
+    @Test
     public void testT03_filterForMethodContentBasic() {
         final String methodName = "test_Passed";
         final String methodClass = "GeneratePassedStatusInTesterraReportTest";
@@ -90,25 +85,24 @@ public class ReportLogsPageTest extends AbstractReportTest {
 
         TestStep.begin("Check method name is contained in log report");
         reportLogsPage = reportLogsPage.search(methodName);
-        reportLogsPage.assertMarkedLogLinesContainTextNoScroll(methodName);
+        reportLogsPage.assertSearchHasMatches();
+        reportLogsPage.assertMarkedLogLinesContainText(methodName);
 
         TestStep.begin("Check method class is contained in log report");
         reportLogsPage = reportLogsPage.search(methodClass);
-        reportLogsPage.assertMarkedLogLinesContainTextNoScroll(methodClass);
+        reportLogsPage.assertSearchHasMatches();
+        reportLogsPage.assertMarkedLogLinesContainText(methodClass);
 
-        TestStep.begin("Check method name is contained in log report");
+        TestStep.begin("Check method status is contained in log report");
         reportLogsPage = reportLogsPage.search(methodStatus.title);
-        reportLogsPage.assertMarkedLogLinesContainTextNoScroll(methodStatus.title);
+        reportLogsPage.assertSearchHasMatches();
+        reportLogsPage.assertMarkedLogLinesContainText(methodStatus.title);
     }
 
-    /**
-     * Basic LogPageTest doing filter and one search and check marked line without any scrolling
-     * can be replaced when scrolling is robust
-     */
-    @Test(enabled = false, description = "Issue in log view with Filter=INFO and Search=Failed -> View is shaking...")
+    @Test
     public void testT04_filterForMethodContentWithLogLevelBasic() {
-        final String methodeName = "test_AssertCollector";
-        final String methodeClass = "GeneratePassedStatusInTesterraReportTest";
+        final String methodName = "test_AssertCollector";
+        final String methodClass = "GenerateFailedStatusInTesterraReportTest";
         final Status methodStatus = Status.FAILED;
 
         TestStep.begin("Navigate to dashboard page.");
@@ -122,29 +116,24 @@ public class ReportLogsPageTest extends AbstractReportTest {
             reportLogsPage = reportLogsPage.selectLogLevel(logLevel);
             reportLogsPage.assertLogReportContainsCorrectLogLevel(logLevel);
 
-            TestStep.begin("Check methode name is contained in log report");
-            reportLogsPage = reportLogsPage.search(methodeName);
-            reportLogsPage.assertMarkedLogLinesContainTextNoScroll(methodeName);
+            TestStep.begin("Check method name highlighting for logLevel " + logLevel);
+            reportLogsPage = reportLogsPage.search(methodName);
+            reportLogsPage.assertMarkedLogLinesContainText(methodName);
 
-            TestStep.begin("Check methode class is contained in log report");
-            reportLogsPage = reportLogsPage.search(methodeClass);
-            reportLogsPage.assertMarkedLogLinesContainTextNoScroll(methodeClass);
+            TestStep.begin("Check method class highlighting for logLevel " + logLevel);
+            reportLogsPage = reportLogsPage.search(methodClass);
+            reportLogsPage.assertMarkedLogLinesContainText(methodClass);
 
-            TestStep.begin("Check methode name is contained in log report");
+            TestStep.begin("Check method status highlighting for logLevel " + logLevel);
             reportLogsPage = reportLogsPage.search(methodStatus.title);
-            reportLogsPage.assertMarkedLogLinesContainTextNoScroll(methodStatus.title);
+            reportLogsPage.assertMarkedLogLinesContainText(methodStatus.title);
         }
     }
 
-    /**
-     * LogView in report is buggy and scrolling the page in headless mode via WebDriver Action
-     * produces StaleElement Exceptions due to flickering of Page/constant DOM reloading
-     * @param data
-     */
-    @Test(enabled = false, dataProviderClass = TestDataProvider.class, dataProvider = "dataProviderForPreTestMethods_Classes_States")
+    @Test(dataProviderClass = TestDataProvider.class, dataProvider = "dataProviderForPreTestMethods_Classes_States")
     public void testT05_filterForMethodContent(TestData data) {
-        String methodeName = data.getMethod();
-        String methodeClass = data.getMethodClass();
+        String methodName = data.getMethod();
+        String methodClass = data.getMethodClass();
         Status methodStatus = data.getStatus1();
 
         TestStep.begin("Navigate to dashboard page.");
@@ -153,28 +142,25 @@ public class ReportLogsPageTest extends AbstractReportTest {
         TestStep.begin("Navigate to logs page.");
         ReportLogsPage reportLogsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.LOGS, ReportLogsPage.class);
 
-        TestStep.begin("Check methode name is contained in log report");
-        reportLogsPage = reportLogsPage.search(methodeName);
-        reportLogsPage.assertMarkedLogLinesContainText(methodeName);
+        TestStep.begin("Check method name is contained in log report");
+        reportLogsPage = reportLogsPage.search(methodName);
+        reportLogsPage.assertSearchHasMatches();
+        reportLogsPage.assertMarkedLogLinesContainText(methodName);
 
-        TestStep.begin("Check methode class is contained in log report");
-        reportLogsPage = reportLogsPage.search(methodeClass);
-        reportLogsPage.assertMarkedLogLinesContainText(methodeClass);
+        TestStep.begin("Check method class is contained in log report");
+        reportLogsPage = reportLogsPage.search(methodClass);
+        reportLogsPage.assertSearchHasMatches();
+        reportLogsPage.assertMarkedLogLinesContainText(methodClass);
 
-        TestStep.begin("Check methode name is contained in log report");
+        TestStep.begin("Check method status highlighting");
         reportLogsPage = reportLogsPage.search(methodStatus.title);
         reportLogsPage.assertMarkedLogLinesContainText(methodStatus.title);
     }
 
-    /**
-     * LogView in report is buggy and scrolling the page in headless mode via WebDriver Action
-     * produces StaleElement Exceptions due to flickering of Page/constant DOM reloading
-     * @param data
-     */
-    @Test(enabled = false, dataProviderClass = TestDataProvider.class, dataProvider = "dataProviderForPreTestMethods_Classes_States")
+    @Test(dataProviderClass = TestDataProvider.class, dataProvider = "dataProviderForPreTestMethods_Classes_States")
     public void testT06_filterForMethodContentWithLogLevel(TestData data) {
-        String methodeName = data.getMethod();
-        String methodeClass = data.getMethodClass();
+        String methodName = data.getMethod();
+        String methodClass = data.getMethodClass();
         Status methodStatus = data.getStatus1();
 
         TestStep.begin("Navigate to dashboard page.");
@@ -184,20 +170,19 @@ public class ReportLogsPageTest extends AbstractReportTest {
         ReportLogsPage reportLogsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.LOGS, ReportLogsPage.class);
 
         for (LogLevel logLevel : LogLevel.values()) {
-
-            TestStep.begin("Check whether the logLevel-select works correctly");
+            TestStep.begin("Check whether the logLevel-select works correctly: " + logLevel);
             reportLogsPage = reportLogsPage.selectLogLevel(logLevel);
             reportLogsPage.assertLogReportContainsCorrectLogLevel(logLevel);
 
-            TestStep.begin("Check methode name is contained in log report");
-            reportLogsPage = reportLogsPage.search(methodeName);
-            reportLogsPage.assertMarkedLogLinesContainText(methodeName);
+            TestStep.begin("Check method name highlighting for logLevel " + logLevel);
+            reportLogsPage = reportLogsPage.search(methodName);
+            reportLogsPage.assertMarkedLogLinesContainText(methodName);
 
-            TestStep.begin("Check methode class is contained in log report");
-            reportLogsPage = reportLogsPage.search(methodeClass);
-            reportLogsPage.assertMarkedLogLinesContainText(methodeClass);
+            TestStep.begin("Check method class highlighting for logLevel " + logLevel);
+            reportLogsPage = reportLogsPage.search(methodClass);
+            reportLogsPage.assertMarkedLogLinesContainText(methodClass);
 
-            TestStep.begin("Check methode name is contained in log report");
+            TestStep.begin("Check method status highlighting for logLevel " + logLevel);
             reportLogsPage = reportLogsPage.search(methodStatus.title);
             reportLogsPage.assertMarkedLogLinesContainText(methodStatus.title);
         }

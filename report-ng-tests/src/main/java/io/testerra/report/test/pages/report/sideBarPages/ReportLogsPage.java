@@ -31,19 +31,21 @@ import io.testerra.report.test.pages.utils.LogLevel;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.interactions.Actions;
 import org.testng.Assert;
 
 public class ReportLogsPage extends AbstractReportPage {
 
     @Check
-    private final UiElement testLogLevelSelect = pageContent.find(By.xpath("//mdc-select[@label='Log level']"));
+    private final UiElement testLogLevelSelect = pageContent.find(By.xpath(".//*[@data-testid='logs-level-filter']//*[@role='combobox']"));
 
     @Check
-    private final UiElement testSearchbarInput = pageContent.find(By.xpath("//label[@label='Search']//input"));
+    private final UiElement testSearchbarInput = pageContent.find(By.xpath(".//*[@data-testid='logs-search-filter']//input"));
 
+    // always rendered (also when no log matches the filter), the virtualized list inside only renders visible rows
     @Check
-    private final UiElement testLogReportLines = pageContent.find(By.xpath("//virtual-log-view//div[contains(@class,'code-view')]"));
+    private final UiElement testLogConsole = pageContent.find(By.xpath(".//*[@data-testid='logs-console']"));
+
+    private final UiElement searchInfo = pageContent.find(By.xpath(".//*[@data-testid='logs-search-info']"));
 
     /**
      * Constructor for existing sessions.
@@ -54,51 +56,53 @@ public class ReportLogsPage extends AbstractReportPage {
         super(driver);
     }
 
+    /**
+     * The log console is virtualized, so only the visible rows are checked against the level.
+     * The total amount of filtered logs is taken from the console wrapper.
+     */
     public void assertLogReportContainsCorrectLogLevel(LogLevel logLevel) {
-        testLogReportLines.find(By.xpath(".//div[contains(@class,'line')]")).list()
-                .forEach(uiElement -> uiElement.expect().text().contains(logLevel.getTitle()).is(true,
-                        "Log report should contain only log statements with selected logLevel: " + logLevel.getTitle()));
+        Assert.assertTrue(getVisibleLogCount() > 0, "Log report should contain log statements for logLevel: " + logLevel.getTitle());
+
+        final UiElementList<UiElement> logLines = testLogConsole.find(By.xpath(".//*[@data-testid='log-line']")).list();
+        Assert.assertTrue(logLines.size() > 0, "Log report should render log lines for logLevel: " + logLevel.getTitle());
+        logLines.forEach(logLine -> logLine.expect().attribute("data-log-level").is(logLevel.getTitle(),
+                "Log report should contain only log statements with selected logLevel: " + logLevel.getTitle()));
     }
 
+    /**
+     * Checks that every rendered highlight corresponds to the current search term.
+     * This is also fulfilled when nothing matches; use {@link #assertSearchHasMatches()} to require a match.
+     */
     public void assertMarkedLogLinesContainText(String expectedText) {
-        Actions a = new Actions(getWebDriver());
-        boolean allLogLinesMarkedAsExpected = true;
-
-        for (int x = 0; x < 5; x++) { //5 scrolls are enough to reach page bottom and cover all log lines
-            final UiElement markedLineParts = testLogReportLines.find(By.xpath("//span//mark"));
-            if (markedLineParts.list().size() > 0) {
-                if (!markedLineParts.list()
-                        .stream()
-                        .map(uiElement -> uiElement.waitFor().text().getActual())
-                        .map(String::toUpperCase)
-                        .allMatch(i -> i.contains(expectedText.toUpperCase()))) {
-                    allLogLinesMarkedAsExpected = false;
-                    break;
-                }
-            }
-            a.sendKeys(Keys.PAGE_DOWN).build().perform();
-        }
-        Assert.assertTrue(allLogLinesMarkedAsExpected, String.format("There should be parts highlighted corresponding to the current filter.\n[Filter: %s]", expectedText));
+        final UiElementList<UiElement> marks = testLogConsole.find(By.xpath(".//*[@data-testid='log-line']//mark")).list();
+        marks.forEach(mark -> Assert.assertTrue(
+                mark.waitFor().text().getActual().toLowerCase().contains(expectedText.trim().toLowerCase()),
+                String.format("Highlighted parts should correspond to the current search.\n[Search: %s]", expectedText)));
     }
 
-    public void assertMarkedLogLinesContainTextNoScroll(String expectedText) {
-        final UiElement markedLineParts = testLogReportLines.find(By.xpath("//span//mark"));
-        final UiElementList<UiElement> list = markedLineParts.list();
+    public void assertSearchHasMatches() {
+        Assert.assertTrue(getSearchMatchCount() > 0, "Search should find at least one log message.");
+        Assert.assertTrue(testLogConsole.find(By.xpath(".//*[@data-testid='log-line']//mark")).list().size() > 0,
+                "Search matches should be highlighted in the log lines.");
+    }
 
-        boolean allLogLinesMarkedAsExpected = list
-                .stream()
-                .map(uiElement -> uiElement.waitFor().text().getActual())
-                .map(String::toUpperCase)
-                .allMatch(i -> i.contains(expectedText.toUpperCase()));
-
-        Assert.assertTrue(allLogLinesMarkedAsExpected, String.format("There should be parts highlighted corresponding to the current filter.\n[Filter: %s]", expectedText));
+    public void assertSearchHasNoMatches() {
+        Assert.assertEquals(getSearchMatchCount(), 0, "Search should not find any log message.");
     }
 
     public ReportLogsPage search(String s) {
-        testSearchbarInput.clear();
+        // clear() does not notify the controlled React input, so the text is removed via keyboard
+        testSearchbarInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
         testSearchbarInput.type(s.trim());
-        testSearchbarInput.sendKeys(Keys.ENTER);
         return createPage(ReportLogsPage.class);
+    }
+
+    private int getVisibleLogCount() {
+        return Integer.parseInt(testLogConsole.waitFor().attribute("data-visible-log-count").getActual());
+    }
+
+    private int getSearchMatchCount() {
+        return Integer.parseInt(searchInfo.waitFor().attribute("data-match-count").getActual());
     }
 
     public ReportLogsPage selectLogLevel(LogLevel logLevel) {

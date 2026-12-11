@@ -34,12 +34,12 @@
 
 | Test method | Test objective | Report type | Migration status |
 |---|---|---|---|
-| `testT01_checkLogLevelFilter` | Verifies log-level filtering and correct log entry output. | `GeneralReport` | ⏳ |
-| `testT02_filterForWholeLogLines` *(disabled)* | Intended to verify full-line search filtering (currently disabled due to known filter issues). | `GeneralReport` | ⏳ |
-| `testT03_filterForMethodContentBasic` | Basic search verification for highlighted matches (method, class, status) without scrolling. | `GeneralReport` | ⏳ |
-| `testT04_filterForMethodContentWithLogLevelBasic` *(disabled)* | Combined log-level + search verification (disabled due to unstable “shaking” view). | `GeneralReport` | ⏳ |
-| `testT05_filterForMethodContent` *(disabled)* | Extended search verification with scrolling (disabled due to flicker/stale elements). | `GeneralReport` | ⏳ |
-| `testT06_filterForMethodContentWithLogLevel` *(disabled)* | Extended combined log-level + search + scrolling verification (disabled for same stability reasons). | `GeneralReport` | ⏳ |
+| `testT01_checkLogLevelFilter` | Verifies log-level filtering: every rendered log line carries the selected level (`data-log-level`) and logs are available. | `GeneralReport` | ✅ |
+| `testT02_filterForWholeLogLines` | Verifies searching for a whole log message (spaces, brackets) finds and highlights it, and that an unknown message yields no matches. | `GeneralReport` | ✅ |
+| `testT03_filterForMethodContentBasic` | Search for method name, class and status finds matches and highlights only the searched text. | `GeneralReport` | ✅ |
+| `testT04_filterForMethodContentWithLogLevelBasic` | Combined log-level filter + search (name, class, status): level stays correct, highlights match the search. | `GeneralReport` | ✅ |
+| `testT05_filterForMethodContent` | Data-driven search for method name/class (must match) and status (highlight consistency only; not every status title appears in the logs). | `GeneralReport` | ✅ |
+| `testT06_filterForMethodContentWithLogLevel` | Data-driven combined log-level + search verification, highlight consistency per level. | `GeneralReport` | ✅ |
 
 ## ReportPrintPreviewTest
 
@@ -61,7 +61,7 @@
 
 | Test method | Test objective | Report type | Migration status |
 |---|---|---|---|
-| `testT01_checkSearchForMethodsSelectionWorksCorrectly` | Verifies method selection in threads report and tooltip display on hover. | `GeneralReport` | ⏳ |
+| `testT01_checkSearchForMethodsSelectionWorksCorrectly` | Verifies that selecting a method in the threads method filter highlights it in the thread chart (checked via `data-highlighted-methods`). | `GeneralReport` | ✅ |
 
 ## Report type conclusion
 

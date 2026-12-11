@@ -38,32 +38,37 @@ interface CodeViewProps {
 
 const CodeView = ({source, markClass = "error", showNumbers = true, markingName}: CodeViewProps) => {
     return (
-        <Box sx={(theme) => theme.custom.codeView.codeView}>
-            {(source?.lines ?? []).map((sourceLine, lineIndex) => (
-                <Box
-                    key={`source-line-${lineIndex}`}
-                    sx={(theme) => ({
-                        ...theme.custom.codeView.line,
-                        ...(sourceLine.lineNumber === source?.mark || (markingName && sourceLine.line?.includes(markingName))
-                           ? (markClass === "warning" ? theme.custom.codeView.warn : theme.custom.codeView.error)
-                           : {}),
-                    })}
-                >
-                    {showNumbers && (
-                        <Box component="span" sx={(theme) => theme.custom.codeView.number}>
-                            {sourceLine.lineNumber ?? ""}
+        <Box data-testid="code-view" sx={(theme) => theme.custom.codeView.codeView}>
+            {(source?.lines ?? []).map((sourceLine, lineIndex) => {
+                const marked = sourceLine.lineNumber === source?.mark || !!(markingName && sourceLine.line?.includes(markingName));
+                return (
+                    <Box
+                        key={`source-line-${lineIndex}`}
+                        data-testid="code-view-line"
+                        data-marked={marked}
+                        sx={(theme) => ({
+                            ...theme.custom.codeView.line,
+                            ...(marked
+                                ? (markClass === "warning" ? theme.custom.codeView.warn : theme.custom.codeView.error)
+                                : {}),
+                        })}
+                    >
+                        {showNumbers && (
+                            <Box component="span" sx={(theme) => theme.custom.codeView.number}>
+                                {sourceLine.lineNumber ?? ""}
+                            </Box>
+                        )}
+                        <Box component="span"
+                             dangerouslySetInnerHTML={{
+                                 __html: hljs.highlight(sourceLine.line ?? "", {
+                                     language: "java",
+                                     ignoreIllegals: true,
+                                 }).value
+                             }}>
                         </Box>
-                    )}
-                    <Box component="span"
-                         dangerouslySetInnerHTML={{
-                            __html: hljs.highlight(sourceLine.line ?? "", {
-                                language: "java",
-                                 ignoreIllegals: true,
-                             }).value
-                         }}>
                     </Box>
-                </Box>
-            ))}
+                );
+            })}
         </Box>
     );
 };

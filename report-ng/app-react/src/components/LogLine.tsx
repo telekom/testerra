@@ -60,6 +60,8 @@ export const LogLine: React.FC<LogLineProps> = ({log, searchText, isActiveMatch 
 
     return (
         <Box
+            data-testid="log-line"
+            data-log-level={logLevelNameConverter(log.type)}
             className={`line ${lvlClass}`}
             sx={(theme) => ({
                 ...theme.custom.logLine.root,

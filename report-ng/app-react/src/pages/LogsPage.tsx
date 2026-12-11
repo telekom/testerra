@@ -129,10 +129,11 @@ const LogsPage = () => {
         if (!searchTerm) {
             return <span>&nbsp;</span>; // empty but visible placeholder (avoid layout jumps if no helpertext is visible)
         }
-        if (matchedIndexes.length === 0) return "No messages found";
+        if (matchedIndexes.length === 0) return <span data-testid="logs-search-info" data-match-count={0}>No messages found</span>;
 
         return (
-            <Stack direction="row" useFlexGap spacing={0.5} sx={{alignItems: "center"}}>
+            <Stack direction="row" useFlexGap spacing={0.5} sx={{alignItems: "center"}}
+                   data-testid="logs-search-info" data-match-count={matchedIndexes.length}>
                 <span>
                   Messages found: {currentMatchPosition + 1}/{matchedIndexes.length}
                 </span>
@@ -152,7 +153,7 @@ const LogsPage = () => {
         <Box sx={{width: "100%", maxWidth: {sm: "100%", md: "1700px"}}}>
             <Grid container spacing={3} columns={12}>
                 <Grid size={2} sx={{alignItems: "stretch"}}>
-                    <FormControl fullWidth>
+                    <FormControl fullWidth data-testid="logs-level-filter">
                         <InputLabel>Log Level</InputLabel>
                         <Select
                             value={logLevel}
@@ -170,6 +171,7 @@ const LogsPage = () => {
                 </Grid>
                 <Grid size={8}>
                     <TextField
+                        data-testid="logs-search-filter"
                         label="Search"
                         value={searchText}
                         helperText={helperText}
@@ -196,6 +198,7 @@ const LogsPage = () => {
                             }
                         }}
                         slotProps={{
+                            formHelperText: {component: "div"},
                             input: {
                                 startAdornment: (
                                     <InputAdornment position="start">
@@ -207,7 +210,8 @@ const LogsPage = () => {
                         sx={{width: "100%"}}
                     />
                 </Grid>
-                <Grid size={12}>
+                <Grid size={12} data-testid="logs-console"
+                      data-visible-log-count={filteredLogs.length}>
                     <LogConsole
                         logs={filteredLogs}
                         searchText={searchTerm}

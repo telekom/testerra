@@ -35,7 +35,7 @@ import io.testerra.report.test.pages.report.sideBarPages.ReportDashBoardPage;
 import io.testerra.report.test.pages.report.sideBarPages.ReportTestsPage;
 import io.testerra.report.test.pages.utils.TestData;
 
-public class ReportStepsTabTest extends AbstractReportTest {
+public class MethodStepsTabTest extends AbstractReportTest {
 
     @Test(dataProviderClass = TestDataProvider.class, dataProvider = "dataProviderForTestsWithoutFailureAspect")
     public void testT01_passedTestsWithoutFailureAspectsLinkToStepsTab(String method) {

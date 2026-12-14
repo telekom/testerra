@@ -24,22 +24,17 @@ package io.testerra.report.test.report_test.historypages;
 import eu.tsystems.mms.tic.testframework.report.model.steps.TestStep;
 import io.testerra.report.test.AbstractReportTest;
 import io.testerra.report.test.pages.ReportSidebarPageType;
+import io.testerra.report.test.pages.report.historyPages.AbstractReportHistoryPage;
 import io.testerra.report.test.pages.report.historyPages.ReportRunDurationTab;
-import io.testerra.report.test.pages.report.historyPages.ReportTestRunTab;
-import io.testerra.report.test.pages.report.methodReport.ReportMethodHistoryTab;
+import io.testerra.report.test.pages.report.methodReport.ReportDetailsTab;
 import io.testerra.report.test.pages.report.sideBarPages.ReportDashBoardPage;
 import org.testng.annotations.Test;
 
-public class ReportHistoryRunDurationTabTest extends AbstractReportTest {
+public class HistoryRunDurationTabTest extends AbstractReportTest {
 
     @Test
     public void testT01_checkLongestRuns() {
-        TestStep.begin("Navigate to dashboard page.");
-        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnHistoryReport(WEB_DRIVER_MANAGER.getWebDriver());
-
-        TestStep.begin("Navigate to run duration tab of history page.");
-        ReportTestRunTab reportHistoryTestRunTab = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.HISTORY, ReportTestRunTab.class);
-        ReportRunDurationTab reportRunDurationTab = reportHistoryTestRunTab.navigateToRunDurationTab();
+        ReportRunDurationTab reportRunDurationTab = this.gotoRunDurationTab();
 
         TestStep.begin("Check the longest runs.");
         ASSERT.assertTrue(reportRunDurationTab.getOrderListOfLongestRuns().get(0).contains("Run 10"));
@@ -48,20 +43,23 @@ public class ReportHistoryRunDurationTabTest extends AbstractReportTest {
     @Test
     public void testT02_checkLongestTests() {
         String longTestName = "test_longDuration";
-
-        TestStep.begin("Navigate to dashboard page.");
-        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnHistoryReport(WEB_DRIVER_MANAGER.getWebDriver());
-
-        TestStep.begin("Navigate to run duration tab of history page.");
-        ReportTestRunTab reportHistoryTestRunTab = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.HISTORY, ReportTestRunTab.class);
-        ReportRunDurationTab reportRunDurationTab = reportHistoryTestRunTab.navigateToRunDurationTab();
+        ReportRunDurationTab reportRunDurationTab = this.gotoRunDurationTab();
 
         TestStep.begin("Check the longest tests.");
         String longestTest = reportRunDurationTab.getOrderListOfLongestTests().get(0);
         ASSERT.assertTrue(longestTest.contains(longTestName));
 
         TestStep.begin("Navigate to the longest test.");
-        ReportMethodHistoryTab reportMethodHistoryTab = reportRunDurationTab.clickOnLongestTest();
-        reportMethodHistoryTab.assertMethodNamesAreCorrect(longTestName);
+        ReportDetailsTab reportDetailsTab = reportRunDurationTab.clickOnLongestTest();
+        reportDetailsTab.assertMethodNamesAreCorrect(longTestName);
+    }
+
+    private ReportRunDurationTab gotoRunDurationTab() {
+        TestStep.begin("Navigate to dashboard page.");
+        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnHistoryReport(WEB_DRIVER_MANAGER.getWebDriver());
+
+        TestStep.begin("Navigate to run duration tab of history page.");
+        AbstractReportHistoryPage reportHistoryPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.HISTORY, AbstractReportHistoryPage.class);
+        return reportHistoryPage.navigateToRunDurationTab();
     }
 }

@@ -29,9 +29,10 @@ import io.testerra.report.test.pages.report.historyPages.ReportRunComparisonTab;
 import io.testerra.report.test.pages.report.historyPages.ReportTestClassesTab;
 import io.testerra.report.test.pages.report.methodReport.ReportDetailsTab;
 import io.testerra.report.test.pages.report.sideBarPages.ReportDashBoardPage;
+import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class ReportHistoryRunComparisonTabTest extends AbstractReportTest {
+public class HistoryRunComparisonTabTest extends AbstractReportTest {
 
     @Test
     public void testT01_checkHistoryIndex() {
@@ -64,7 +65,7 @@ public class ReportHistoryRunComparisonTabTest extends AbstractReportTest {
         TestStep.begin("Navigate to the class.");
         String className = "DynamicHistoryTest";
         ReportTestClassesTab reportTestClassTab = reportRunComparisonTab.clickOnClassInTable(className);
-        reportTestClassTab.assertSelectedClass(className);
+        Assert.assertEquals(reportTestClassTab.getSelectedClassName(), className);
     }
 
     private ReportRunComparisonTab gotoRunComparisonTab() {

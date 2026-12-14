@@ -178,6 +178,7 @@ const DurationChartCard = ({histStatistics, sx, onViewportChange}: DurationChart
     return (
         <ReportCard
             label="History run duration"
+            testId="duration-chart"
             sxCard={sx}
             content={hasHistory ? (
                 <Echart

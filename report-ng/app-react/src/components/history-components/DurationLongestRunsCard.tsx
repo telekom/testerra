@@ -59,11 +59,12 @@ const DurationLongestRunsCard = ({histStatistics, viewport, sx}: LongestRunsCard
     return (
         <ReportCard
             label="Longest runs"
+            testId="duration-longest-runs"
             sxCard={sx}
             content={longestRuns.length > 0 ? (
                 <List dense sx={{py: 0}}>
                     {longestRuns.map(run => (
-                        <ListItem key={run.runIndex}>
+                        <ListItem key={run.runIndex} data-testid="duration-longest-run">
                             <ListItemIcon>
                                 <TimelapseIcon sx={{color: theme.custom.chart.blue.main}}/>
                             </ListItemIcon>

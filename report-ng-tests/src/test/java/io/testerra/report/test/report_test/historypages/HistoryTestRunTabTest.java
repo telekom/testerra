@@ -30,7 +30,7 @@ import io.testerra.report.test.pages.report.methodReport.ReportMethodHistoryTab;
 import io.testerra.report.test.pages.report.sideBarPages.ReportDashBoardPage;
 import org.testng.annotations.Test;
 
-public class ReportHistoryTestRunTabTest extends AbstractReportTest {
+public class HistoryTestRunTabTest extends AbstractReportTest {
 
     private ReportTestRunTab gotoTestRunTab() {
         TestStep.begin("Navigate to dashboard page.");

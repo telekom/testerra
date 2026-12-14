@@ -50,8 +50,8 @@ public class MethodDetailsTabTest extends AbstractReportTest {
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
 
         TestStep.begin("Check whether the displayed test state corresponds to each method");
-        reportTestsPage = reportTestsPage.selectTestStatus(status);
         reportTestsPage = reportTestsPage.clickConfigurationMethodsSwitch();
+        reportTestsPage = reportTestsPage.search(method);
 
         ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(method, status);
         reportDetailsTab.assertPageIsValid();
@@ -70,7 +70,7 @@ public class MethodDetailsTabTest extends AbstractReportTest {
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
 
         TestStep.begin("Select passed status and check target tab for non-failure-aspects methods");
-        reportTestsPage = reportTestsPage.selectTestStatus(Status.PASSED);
+        reportTestsPage = reportTestsPage.search(methodName);
 
         ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(methodName);
         reportDetailsTab.assertTestMethodContainsCorrectFailureAspect(expectedFailureAspect);
@@ -122,7 +122,8 @@ public class MethodDetailsTabTest extends AbstractReportTest {
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
 
         TestStep.begin("Check for each failed test method whether it contains a valid failure aspect");
-        reportTestsPage = reportTestsPage.selectTestStatus(Status.SKIPPED);
+//        reportTestsPage = reportTestsPage.selectTestStatus(Status.SKIPPED);
+        reportTestsPage = reportTestsPage.search(method);
 
         ReportDetailsTab reportMethodPage = reportTestsPage.navigateToDetailsTab(method);
         reportMethodPage.assertSkippedTestContainsCorrespondingFailureAspect();

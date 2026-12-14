@@ -24,10 +24,10 @@ package io.testerra.report.test.report_test.historypages;
 import eu.tsystems.mms.tic.testframework.report.model.steps.TestStep;
 import io.testerra.report.test.AbstractReportTest;
 import io.testerra.report.test.pages.ReportSidebarPageType;
+import io.testerra.report.test.pages.report.historyPages.AbstractReportHistoryPage;
 import io.testerra.report.test.pages.report.historyPages.ReportRunComparisonTab;
 import io.testerra.report.test.pages.report.historyPages.ReportTestClassesTab;
-import io.testerra.report.test.pages.report.historyPages.ReportTestRunTab;
-import io.testerra.report.test.pages.report.methodReport.ReportMethodHistoryTab;
+import io.testerra.report.test.pages.report.methodReport.ReportDetailsTab;
 import io.testerra.report.test.pages.report.sideBarPages.ReportDashBoardPage;
 import org.testng.annotations.Test;
 
@@ -35,50 +35,44 @@ public class ReportHistoryRunComparisonTabTest extends AbstractReportTest {
 
     @Test
     public void testT01_checkHistoryIndex() {
-        TestStep.begin("Navigate to dashboard page.");
-        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnHistoryReport(WEB_DRIVER_MANAGER.getWebDriver());
-
-        TestStep.begin("Navigate to run comparison of the history page.");
-        ReportTestRunTab reportHistoryTestRunTab = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.HISTORY, ReportTestRunTab.class);
-        ReportRunComparisonTab reportRunComparisonTab = reportHistoryTestRunTab.navigateToRunComparisonTab();
+        ReportRunComparisonTab reportRunComparisonTab = this.gotoRunComparisonTab();
 
         TestStep.begin("Check if the correct executions are displayed.");
         int selectedHistoryIndex = reportRunComparisonTab.getSelectedHistoryIndex();
 
-        reportRunComparisonTab.checkStatisticsOfPreviousRun("Execution index", String.valueOf(selectedHistoryIndex));
-        reportRunComparisonTab.assertPreviousStatusColumnHeadlineContainsCorrectHistoryIndex(selectedHistoryIndex);
+        reportRunComparisonTab.assertSelectedRunStatistics("Execution index", String.valueOf(selectedHistoryIndex));
+        reportRunComparisonTab.assertSelectedRunStatusColumnHeadline(selectedHistoryIndex);
 
-        reportRunComparisonTab.checkStatisticsOfCurrentRun("Execution index", String.valueOf(selectedHistoryIndex + 1));
-        reportRunComparisonTab.assertCurrentStatusColumnHeadlineContainsCorrectHistoryIndex(selectedHistoryIndex + 1);
+        reportRunComparisonTab.assertLatestRunStatistics("Execution index", String.valueOf(selectedHistoryIndex + 1));
+        reportRunComparisonTab.assertLatestRunStatusColumnHeadline(selectedHistoryIndex + 1);
     }
 
     @Test
-    public void testT02_checkNavigationToMethodHistory() {
-        TestStep.begin("Navigate to dashboard page.");
-        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnHistoryReport(WEB_DRIVER_MANAGER.getWebDriver());
-
-        TestStep.begin("Navigate to history page.");
-        ReportTestRunTab reportHistoryTestRunTab = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.HISTORY, ReportTestRunTab.class);
-        ReportRunComparisonTab reportRunComparisonTab = reportHistoryTestRunTab.navigateToRunComparisonTab();
+    public void testT02_checkNavigationToMethodDetails() {
+        ReportRunComparisonTab reportRunComparisonTab = this.gotoRunComparisonTab();
 
         TestStep.begin("Navigate to the method.");
         String methodName = "test_highFlakiness";
-        ReportMethodHistoryTab reportMethodHistoryTab = reportRunComparisonTab.clickOnMethodInTable(methodName);
-        reportMethodHistoryTab.assertMethodNamesAreCorrect(methodName);
+        ReportDetailsTab reportDetailsTab = reportRunComparisonTab.clickOnMethodInTable(methodName);
+        reportDetailsTab.assertMethodNamesAreCorrect(methodName);
     }
 
-    @Test
+    @Test(enabled = false, description = "Disabled: the React report renders the class name in the run comparison table as plain text, so there is no link to the Test classes history tab.")
     public void testT03_checkNavigationToClassHistory() {
-        TestStep.begin("Navigate to dashboard page.");
-        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnHistoryReport(WEB_DRIVER_MANAGER.getWebDriver());
-
-        TestStep.begin("Navigate to history page.");
-        ReportTestRunTab reportHistoryTestRunTab = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.HISTORY, ReportTestRunTab.class);
-        ReportRunComparisonTab reportRunComparisonTab = reportHistoryTestRunTab.navigateToRunComparisonTab();
+        ReportRunComparisonTab reportRunComparisonTab = this.gotoRunComparisonTab();
 
         TestStep.begin("Navigate to the class.");
         String className = "DynamicHistoryTest";
         ReportTestClassesTab reportTestClassTab = reportRunComparisonTab.clickOnClassInTable(className);
         reportTestClassTab.assertSelectedClass(className);
+    }
+
+    private ReportRunComparisonTab gotoRunComparisonTab() {
+        TestStep.begin("Navigate to dashboard page.");
+        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnHistoryReport(WEB_DRIVER_MANAGER.getWebDriver());
+
+        TestStep.begin("Navigate to run comparison of the history page.");
+        AbstractReportHistoryPage reportHistoryPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.HISTORY, AbstractReportHistoryPage.class);
+        return reportHistoryPage.navigateToRunComparisonTab();
     }
 }

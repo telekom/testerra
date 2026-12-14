@@ -23,7 +23,7 @@ import {Box, FormControl, MenuItem} from "@mui/material";
 import InputLabel from "@mui/material/InputLabel";
 import Select from "@mui/material/Select";
 import type {SxProps, Theme} from "@mui/material/styles";
-import {useId} from "react";
+import {type HTMLAttributes, useId} from "react";
 
 type SelectInputProps<T> = {
     label: string,
@@ -31,9 +31,10 @@ type SelectInputProps<T> = {
     onChange: (value: T) => void,
     menuItems: { value: T; label: string }[]
     sx?: SxProps<Theme>;
+    testId?: string;
 }
 
-const SelectInput = <T extends string | number>({label, value, onChange, menuItems, sx}: SelectInputProps<T>) => {
+const SelectInput = <T extends string | number>({label, value, onChange, menuItems, sx, testId}: SelectInputProps<T>) => {
     const id = useId();
 
     return (
@@ -45,6 +46,7 @@ const SelectInput = <T extends string | number>({label, value, onChange, menuIte
                     id={id}
                     value={value}
                     label={label}
+                    SelectDisplayProps={{'data-testid': testId} as HTMLAttributes<HTMLDivElement>}
                     onChange={e => onChange?.(e.target.value as T)}
                 >
                     {menuItems.map(menuItem => (

@@ -22,6 +22,7 @@
 package io.testerra.report.test.pages.report.historyPages;
 
 import eu.tsystems.mms.tic.testframework.pageobjects.Check;
+import eu.tsystems.mms.tic.testframework.pageobjects.PreparedLocator;
 import eu.tsystems.mms.tic.testframework.pageobjects.UiElement;
 import io.testerra.report.test.pages.AbstractReportPage;
 import org.openqa.selenium.By;
@@ -29,15 +30,16 @@ import org.openqa.selenium.WebDriver;
 
 public class AbstractReportHistoryPage extends AbstractReportPage {
     @Check
-    protected final UiElement historyTabBar = pageContent.find(By.xpath(".//mdc-tab-bar"));
+    protected final UiElement historyTabBar = pageContent.find(By.xpath(".//*[@role='tablist']"));
+    private final PreparedLocator historyTabLocator = LOCATE.prepare(".//*[@role='tab' and @data-testid='%s']");
     @Check
-    private final UiElement historyTestRunTab = historyTabBar.find(By.xpath(".//mdc-tab[.//span[@class='mdc-tab__text-label' and contains(text(),'Test run')]]"));
+    private final UiElement historyTestRunTab = historyTabBar.find(historyTabLocator.with("tab-run-history"));
     @Check
-    private final UiElement historyRunComparisonTab = historyTabBar.find(By.xpath(".//mdc-tab[.//span[@class='mdc-tab__text-label' and contains(text(),'Run comparison')]]"));
+    private final UiElement historyRunComparisonTab = historyTabBar.find(historyTabLocator.with("tab-run-comparison"));
     @Check
-    private final UiElement historyRunDurationTab = historyTabBar.find(By.xpath(".//mdc-tab[.//span[@class='mdc-tab__text-label' and contains(text(),'Run duration')]]"));
+    private final UiElement historyRunDurationTab = historyTabBar.find(historyTabLocator.with("tab-duration-history"));
     @Check
-    private final UiElement historyTestClassesTab = historyTabBar.find(By.xpath(".//mdc-tab[.//span[@class='mdc-tab__text-label' and contains(text(),'Test classes')]]"));
+    private final UiElement historyTestClassesTab = historyTabBar.find(historyTabLocator.with("tab-classes-history"));
 
     /**
      * Constructor for existing sessions.

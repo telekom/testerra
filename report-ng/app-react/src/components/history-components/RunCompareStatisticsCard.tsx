@@ -34,11 +34,12 @@ import TestRunPieChart from "../TestRunPieChart.tsx";
 
 interface RunCompareStatisticsCardProps {
     label: string;
+    testId: string;
     runStatistics: HistoryAggregateStatistics;
     sx?: SxProps<Theme>;
 }
 
-const RunCompareStatisticsCard = ({label, runStatistics, sx}: RunCompareStatisticsCardProps) => {
+const RunCompareStatisticsCard = ({label, testId, runStatistics, sx}: RunCompareStatisticsCardProps) => {
     const contextValues = runStatistics.historyAggregate.executionContext?.contextValues;
     const startTime = contextValues?.startTime;
     const endTime = contextValues?.endTime;
@@ -50,6 +51,7 @@ const RunCompareStatisticsCard = ({label, runStatistics, sx}: RunCompareStatisti
     return (
         <ReportCard
             label={label}
+            testId={testId}
             sxCard={sx}
             content={
                 <Box sx={{display: "flex", flexDirection: {xs: "column", sm: "row"}, flex: 1, gap: 2}}>
@@ -57,18 +59,18 @@ const RunCompareStatisticsCard = ({label, runStatistics, sx}: RunCompareStatisti
                         <TestRunPieChart execStatistics={runStatistics}/>
                     </Box>
                     <List dense sx={{flex: 1, py: 0, minWidth: 0}}>
-                        <ListItem>
+                        <ListItem data-testid="run-compare-stat" data-stat-name="Execution index">
                             <ListItemIcon><FlagIcon/></ListItemIcon>
                             <ListItemText primary={runStatistics.historyIndex} secondary="Execution index"/>
                         </ListItem>
-                        <ListItem>
+                        <ListItem data-testid="run-compare-stat" data-stat-name="Started">
                             <ListItemIcon><CalendarTodayIcon/></ListItemIcon>
                             <ListItemText
                                 primary={startTime !== undefined ? formatDate(startTime, "long") : "Not available"}
                                 secondary="Started"
                             />
                         </ListItem>
-                        <ListItem>
+                        <ListItem data-testid="run-compare-stat" data-stat-name="Run duration">
                             <ListItemIcon><TimerIcon/></ListItemIcon>
                             <ListItemText
                                 primary={startTime !== undefined && endTime !== undefined
@@ -77,7 +79,7 @@ const RunCompareStatisticsCard = ({label, runStatistics, sx}: RunCompareStatisti
                                 secondary="Run duration"
                             />
                         </ListItem>
-                        <ListItem>
+                        <ListItem data-testid="run-compare-stat" data-stat-name="Executed test cases">
                             <ListItemIcon><BarChartIcon/></ListItemIcon>
                             <ListItemText primary={executedTestCases} secondary="Executed test cases"/>
                         </ListItem>

@@ -48,6 +48,7 @@ const RunCompareMethodsCard = ({selectedRun, currentRun, executionStatistics}: R
     return (
         <ReportCard
             label="Method status changes"
+            testId="run-compare-methods"
             content={comparisons.length > 0 ? (
                 <TableContainer>
                     <Table
@@ -67,9 +68,9 @@ const RunCompareMethodsCard = ({selectedRun, currentRun, executionStatistics}: R
                         </colgroup>
                         <TableHead>
                             <TableRow>
-                                <TableCell align="center">Status (Run {selectedRun.historyIndex})</TableCell>
+                                <TableCell align="center" data-testid="run-compare-selected-status-header">Status (Run {selectedRun.historyIndex})</TableCell>
                                 <TableCell/>
-                                <TableCell align="center">Status (Run {currentRun.historyIndex})</TableCell>
+                                <TableCell align="center" data-testid="run-compare-latest-status-header">Status (Run {currentRun.historyIndex})</TableCell>
                                 <TableCell sx={{whiteSpace: "nowrap"}}>Class</TableCell>
                                 <TableCell>Method</TableCell>
                             </TableRow>
@@ -93,7 +94,8 @@ const RunCompareMethodsCard = ({selectedRun, currentRun, executionStatistics}: R
                                                 <Stack component="span" direction="row" spacing={2} useFlexGap
                                                        sx={{alignItems: "center", flexWrap: "wrap"}}>
                                                     {method.currentMethodId ? (
-                                                        <Link component={RouterLink} to={`/method/${method.currentMethodId}`}>
+                                                        <Link component={RouterLink} to={`/method/${method.currentMethodId}`}
+                                                              data-testid="run-compare-method-link">
                                                             {method.methodName}
                                                         </Link>
                                                     ) : `${method.methodName}`}

@@ -56,7 +56,7 @@ public class CheckRuleTest extends AbstractReportTest {
         TestStep.begin("Navigate to details page");
         ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnExtendedReport(WEB_DRIVER_MANAGER.getWebDriver());
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
-        reportTestsPage.selectClassName(className);
+        reportTestsPage = reportTestsPage.selectClassName(className);
         ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(method);
 
         TestStep.begin("Check details tab contains correct failure aspects");
@@ -74,7 +74,7 @@ public class CheckRuleTest extends AbstractReportTest {
         TestStep.begin("Navigate to details page");
         ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnExtendedReport(WEB_DRIVER_MANAGER.getWebDriver());
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
-        reportTestsPage.selectClassName(className);
+        reportTestsPage = reportTestsPage.selectClassName(className);
         ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(methodName);
 
         TestStep.begin("Check details tab contains correct failure aspects");
@@ -91,7 +91,7 @@ public class CheckRuleTest extends AbstractReportTest {
         TestStep.begin("Navigate to details page");
         ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnExtendedReport(WEB_DRIVER_MANAGER.getWebDriver());
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
-        reportTestsPage.selectClassName(className);
+        reportTestsPage = reportTestsPage.selectClassName(className);
         ReportStepsTab reportStepsTab = reportTestsPage.navigateToStepsTab(methodName);
 
         TestStep.begin("Check duration card contains valid value");
@@ -108,7 +108,7 @@ public class CheckRuleTest extends AbstractReportTest {
         TestStep.begin("Navigate to details page");
         ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnExtendedReport(WEB_DRIVER_MANAGER.getWebDriver());
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
-        reportTestsPage.selectClassName(className);
+        reportTestsPage = reportTestsPage.selectClassName(className);
         ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(methodName);
 
         TestStep.begin("Check duration card contains valid value");
@@ -127,7 +127,7 @@ public class CheckRuleTest extends AbstractReportTest {
         TestStep.begin("Navigate to details page");
         ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnExtendedReport(WEB_DRIVER_MANAGER.getWebDriver());
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
-        reportTestsPage.selectClassName(className);
+        reportTestsPage = reportTestsPage.selectClassName(className);
         ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(methodName);
 
         TestStep.begin("Check details tab contains correct failure aspects");
@@ -146,7 +146,7 @@ public class CheckRuleTest extends AbstractReportTest {
         TestStep.begin("Navigate to details page");
         ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnExtendedReport(WEB_DRIVER_MANAGER.getWebDriver());
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
-        reportTestsPage.selectClassName(className);
+        reportTestsPage = reportTestsPage.selectClassName(className);
         ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(methodName);
 
         TestStep.begin("Check details tab contains correct failure aspects");
@@ -157,5 +157,4 @@ public class CheckRuleTest extends AbstractReportTest {
     }
 
 }
-
 

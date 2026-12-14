@@ -21,7 +21,7 @@
 
 import {useMemo, useState} from "react";
 import type {LayoutCheckContext} from "../model/report-model/framework_pb.ts";
-import {Card, Stack, Typography} from "@mui/material";
+import {Box, Card, Stack, Typography} from "@mui/material";
 import ArrowLeftIcon from "@mui/icons-material/ArrowLeft";
 import ArrowRightIcon from "@mui/icons-material/ArrowRight";
 import LazyImage from "../widgets/LazyImage.tsx";
@@ -43,7 +43,7 @@ interface ComparisonThumbnailProps {
 }
 
 const ComparisonThumbnail = ({image, onClick}: ComparisonThumbnailProps) => (
-    <Stack sx={{alignItems: "start"}}>
+    <Stack data-testid={`layout-comparison-${image.title.toLowerCase()}`} sx={{alignItems: "start"}}>
         {image.id && (
             <Card variant="outlined" sx={{height: 120}}>
                 <LazyImage
@@ -102,17 +102,16 @@ const LayoutComparison = ({layoutCheckContext}: LayoutComparisonProps) => {
 
     return (
         <>
-            <Stack direction="row" spacing={0.5} sx={{alignItems: "center", mt: 1, flexWrap: "wrap"}}>
-                <ComparisonThumbnail image={images.actual} onClick={() => imageClicked("actual")}/>
+            <Box data-testid="layout-comparison">
+                <Stack direction="row" spacing={0.5} sx={{alignItems: "center", mt: 1, flexWrap: "wrap"}}>
+                    <ComparisonThumbnail image={images.actual} onClick={() => imageClicked("actual")}/>
+                    <ArrowRightIcon fontSize="medium" color="inherit"/>
+                    <ComparisonThumbnail image={images.diff} onClick={() => imageClicked("diff")}/>
+                    <ArrowLeftIcon fontSize="medium" color="inherit"/>
+                    <ComparisonThumbnail image={images.expected} onClick={() => imageClicked("expected")}/>
+                </Stack>
+            </Box>
 
-                <ArrowRightIcon fontSize="medium" color="inherit"/>
-
-                <ComparisonThumbnail image={images.diff} onClick={() => imageClicked("diff")}/>
-
-                <ArrowLeftIcon fontSize="medium" color="inherit"/>
-
-                <ComparisonThumbnail image={images.expected} onClick={() => imageClicked("expected")}/>
-            </Stack>
             <ScreenshotComparisonModal
                 open={isComparisonOpen}
                 images={comparisonImages}

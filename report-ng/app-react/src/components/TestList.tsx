@@ -163,9 +163,9 @@ function TestListRow({
                     {detail.promptLogs.length > 0 && (
                         <Stack direction="row" sx={{gap: 1, alignItems: "center", mt: 1}}>
                             <SpeakerNotesIcon/>
-                            <Box component="ul" sx={{m: 0, p: 0, listStyle: "none"}}>
+                            <Box component="ul" data-testid="tests-row-priority-messages" sx={{m: 0, p: 0, listStyle: "none"}}>
                                 {detail.promptLogs.map((logMessage, i) => (
-                                    <Typography key={logMessage.id ?? i} component="li" variant="caption" sx={{display: "block"}}>
+                                    <Typography key={logMessage.id ?? i} component="li" data-testid="tests-row-priority-message" variant="caption" sx={{display: "block"}}>
                                         <HighlightText text={logMessage.message ?? ""} searchWord={activeSearchTerms}/>
                                     </Typography>
                                 ))}

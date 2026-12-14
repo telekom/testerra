@@ -57,15 +57,12 @@ public class ReportTestsPage extends AbstractReportPage {
     private final PreparedLocator preparedMethodLinkLocator = LOCATE.prepare(".//a[@data-testid='tests-row-method-link' and normalize-space()='%s']");
     private final PreparedLocator tableColumnCellLocator = LOCATE.prepare(".//*[@data-testid='tests-row']//*[@data-testid='tests-row-%s']");
 
+    private final PreparedLocator rowPriorityMessageLocator = LOCATE.prepare(".//*[@data-testid='tests-row'][.//a[@data-testid='tests-row-method-link' and normalize-space()='%s']]//*[@data-testid='tests-row-priority-message' and normalize-space()='%s']");
+
     public void checkPriorityMessagesPreviewForTest(String methodName, String[] priorityMessages) {
-        Optional<UiElement> methodSegment = getColumnWithoutHead(TestsTableEntry.METHOD)
-                .stream()
-                .filter(i -> i.expect().text().getActual().contains(methodName))
-                .findFirst();
-        Assert.assertTrue(methodSegment.isPresent(), "Should find table-entry with corresponding method name");
         for (String message : priorityMessages) {
-            UiElement priorityMessageElement = methodSegment.get().find(By.xpath(String.format("//*[text()='%s']", message)));
-            priorityMessageElement.expect().displayed().is(true);
+            testsList.find(rowPriorityMessageLocator.with(methodName, message)).expect().displayed().is(true,
+                    String.format("Priority message [%s] should be displayed for method [%s]", message, methodName));
         }
     }
 

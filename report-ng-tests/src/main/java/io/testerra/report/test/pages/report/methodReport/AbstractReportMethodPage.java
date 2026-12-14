@@ -117,8 +117,7 @@ public abstract class AbstractReportMethodPage extends AbstractReportPage {
     }
 
     public LastScreenshotOverlay openLastScreenshot() {
-        UiElement lastScreenshot = find(By.xpath("//lazy-image//img"));
-        lastScreenshot.click();
+        testLastScreenshot.click();
         return createPage(LastScreenshotOverlay.class);
     }
 }

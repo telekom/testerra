@@ -160,6 +160,7 @@ const ScreenshotModal = ({open, screenshotIds, initialScreenshotId, sessionConte
         <Dialog
             open={open}
             onClose={onClose}
+            data-testid="screenshot-modal"
             maxWidth="xl"
             sx={{"& .MuiDialog-paper": {minWidth: "min(960px, calc(100% - 64px))"}}}
         >
@@ -245,7 +246,7 @@ const ScreenshotModal = ({open, screenshotIds, initialScreenshotId, sessionConte
                             <FullscreenIcon/>
                         </IconButton>
                         {hasMultipleScreenshots && (
-                            <IconButton aria-label="Next screenshot" onClick={goRight}>
+                            <IconButton data-testid="screenshot-modal-next" aria-label="Next screenshot" onClick={goRight}>
                                 <KeyboardArrowRightIcon/>
                             </IconButton>
                         )}
@@ -260,6 +261,7 @@ const ScreenshotModal = ({open, screenshotIds, initialScreenshotId, sessionConte
                 {imageSrc && (
                     <Box
                         component="img"
+                        data-testid="screenshot-modal-image"
                         src={imageSrc}
                         alt={imageAlt}
                         sx={{

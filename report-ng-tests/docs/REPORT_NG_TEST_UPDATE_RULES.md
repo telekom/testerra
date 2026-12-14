@@ -30,9 +30,8 @@ These rules define how to create/update E2E tests in `report-ng-tests` while mig
 
 ## Report target and runtime
 
-1. For current migration work, run against **GeneralReport** unless a test explicitly targets another report type.
+1. For current migration work, run against **GeneralReport** or **ExtendedReport** unless a test explicitly targets another report type.
 2. Current local target: React report dev server at `http://localhost:5173/` (started via `npm run dev`).
-3. If a test depends on non-GeneralReport data (e.g., history), make that dependency explicit in test naming and docs.
 
 ## Dashboard chart validation (ECharts constraints)
 

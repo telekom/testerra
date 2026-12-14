@@ -248,6 +248,7 @@ const CommonDetailsCard = ({methodDetails, sx, previousDetail, nextDetail}: Comm
                                         Previous failed method
                                     </Typography>
                                     <Link
+                                        data-testid="method-details-previous-failed"
                                         component={RouterLink}
                                         to={`/method/${previousDetail.methodContext.contextValues?.id}`}
                                         underline="hover"
@@ -271,6 +272,7 @@ const CommonDetailsCard = ({methodDetails, sx, previousDetail, nextDetail}: Comm
                                         Next failed method
                                     </Typography>
                                     <Link
+                                        data-testid="method-details-next-failed"
                                         component={RouterLink}
                                         to={`/method/${nextDetail.methodContext.contextValues?.id}`}
                                         underline="hover"

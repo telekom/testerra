@@ -81,8 +81,6 @@ public class ReportDashBoardPage extends AbstractReportPage {
     private final UiElement minorLink = failureAspectsCard.find(By.xpath("//a[contains(@href, 'minor')]"));
     private final UiElement topFailuresLink = failureAspectsCard.find(By.xpath("//li"));
 
-    private final UiElement priorityMessagesElement = find(this.cardboxLocator.with("priority-messages-card"));
-
 
     public ReportDashBoardPage(WebDriver driver) {
         super(driver);
@@ -174,21 +172,6 @@ public class ReportDashBoardPage extends AbstractReportPage {
                 .collect(Collectors.toList());
     }
 
-
-    public void assertPriorityMessages(final String[] priorityMessages) {
-        assertPriorityInfo(priorityMessages);
-    }
-
-    public void assertStatesOfPriorityMessages(final String[] states) {
-        assertPriorityInfo(states);
-    }
-
-    private void assertPriorityInfo(final String[] infos) {
-        for (final String info : infos) {
-            final UiElement priorityMessageElement = priorityMessagesElement.find(By.xpath(String.format("//*[contains(@class,'%s')]", info)));
-            priorityMessageElement.assertThat().displayed();
-        }
-    }
 
     public void assertHistoryChartMatchesScreenshot(double pixelDistance) {
         this.historyCard.expect().screenshot().pixelDistance("history_chart_dashboard").isLowerEqualThan(pixelDistance);

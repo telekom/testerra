@@ -41,12 +41,14 @@ public class ReportDetailsTab extends AbstractReportMethodPage {
     @Check
     private final UiElement methodStatus = testMethodCard.find(By.xpath(".//*[@data-testid='method-details-status']/*"));
 
+    private final UiElement previousFailedMethod = testMethodCard.find(By.xpath(".//*[@data-testid='method-details-previous-failed']"));
+    private final UiElement nextFailedMethod = testMethodCard.find(By.xpath(".//*[@data-testid='method-details-next-failed']"));
+
     private final String failureAspectCodeLineXPath = ".//*[@data-testid='error-details-origin']//*[@data-testid='code-view-line' and @data-marked='true']";
-    private final UiElement layoutComparison = find(By.xpath("//layout-comparison"));
-    PreparedLocator imgTitleLocator = LOCATE.prepare("//img[contains(@title,'%s')]");
+    private final PreparedLocator comparisonImageLocator = LOCATE.prepare(".//*[@data-testid='layout-comparison-%s']//img");
 
     // Root element of every overly component
-    private final UiElement dialogRoot = find(By.xpath("//div[@class = 'mdc-dialog__container']"));
+    private final UiElement dialogRoot = find(By.xpath("//*[@data-testid='comparison-dialog']"));
 
     public ReportDetailsTab(WebDriver driver) {
         super(driver);
@@ -61,9 +63,8 @@ public class ReportDetailsTab extends AbstractReportMethodPage {
         return this.getFailureAspectElement(assertMessage);
     }
 
-    public TestableUiElement getComparisonImgElement(String assertMessage, String type) {
-        PreparedLocator imgLocator = LOCATE.prepare("//layout-comparison//img[contains(@title, '%s')]");
-        return this.getFailureAspectElement(assertMessage).find(imgLocator.with(type));
+    public TestableUiElement getComparisonImgElement(String assertMessage, ScreenshotType type) {
+        return this.getFailureAspectElement(assertMessage).find(comparisonImageLocator.with(type.name().toLowerCase()));
     }
 
     private UiElement getFailureAspectElement(final String assertMessage) {
@@ -185,30 +186,37 @@ public class ReportDetailsTab extends AbstractReportMethodPage {
     }
 
     public void assertFailsAnnotationMessage(String expectedTicketString) {
-        UiElement failsAnnotationSegment = find(By.xpath("//div[./span[contains(text(),'@Fails')]]"));
+        UiElement failsAnnotationSegment = testMethodCard.find(By.xpath(".//*[@data-testid='method-details-fails']"));
         failsAnnotationSegment.expect().text().contains(expectedTicketString).is(true);
     }
 
     public ReportDetailsTab navigateToPreviousFailedMethod() {
-        UiElement previousFailedMethod = find(By.xpath("//div[./span[text()='Previous failed method']]"));
-        previousFailedMethod.find(By.xpath("//a")).click();
-
+        this.previousFailedMethod.click();
         return createPage(ReportDetailsTab.class);
+//        return navigateToFailedMethod("method-details-previous-failed");
     }
 
     public ReportDetailsTab navigateToNextFailedMethod() {
-        UiElement previousFailedMethod = find(By.xpath("//div[./span[text()='Next failed method']]"));
-        previousFailedMethod.find(By.xpath("//a")).click();
-
+        this.nextFailedMethod.click();
         return createPage(ReportDetailsTab.class);
+//        return navigateToFailedMethod("method-details-next-failed");
     }
 
+//    private ReportDetailsTab navigateToFailedMethod(final String linkTestId) {
+//        final UiElement failedMethodLink = testMethodCard.find(By.xpath(".//*[@data-testid='" + linkTestId + "']"));
+//        // the link may be hidden below the sticky toolbar after a route change
+//        failedMethodLink.findWebElement(webElement -> ((JavascriptExecutor) failedMethodLink.getWebDriver())
+//                .executeScript("arguments[0].scrollIntoView({block: 'center'});", webElement));
+//        failedMethodLink.click();
+//        return createPage(ReportDetailsTab.class);
+//    }
+
     public boolean hasFailureAspectAScreenshotComparison(String failureMessage) {
-        return this.getFailureAspectElement(failureMessage).find(By.xpath("//layout-comparison")).waitFor().present(true);
+        return this.getFailureAspectElement(failureMessage).find(By.xpath(".//*[@data-testid='layout-comparison']")).waitFor().present(true);
     }
 
     public ComparisonDialogOverlay openComparisonDialogByClickingOnScreenShot(final ScreenshotType screenshotType) {
-        UiElement image = layoutComparison.find(imgTitleLocator.with(screenshotType.toString()));
+        UiElement image = failureAspects.find(comparisonImageLocator.with(screenshotType.name().toLowerCase()));
         image.click();
         return createComponent(ComparisonDialogOverlay.class, this.dialogRoot);
     }

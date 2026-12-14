@@ -53,9 +53,9 @@ public class LayoutTest extends AbstractReportTest {
         ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(methodName);
 
         TestStep.begin("Failure Aspect contains actual-expected comparison");
-        reportDetailsTab.getComparisonImgElement(errorMessage, "Actual").assertThat().displayed(true);
-        reportDetailsTab.getComparisonImgElement(errorMessage, "Difference").assertThat().displayed(true);
-        reportDetailsTab.getComparisonImgElement(errorMessage, "Expected").assertThat().displayed(true);
+        reportDetailsTab.getComparisonImgElement(errorMessage, ScreenshotType.Actual).assertThat().displayed(true);
+        reportDetailsTab.getComparisonImgElement(errorMessage, ScreenshotType.Difference).assertThat().displayed(true);
+        reportDetailsTab.getComparisonImgElement(errorMessage, ScreenshotType.Expected).assertThat().displayed(true);
 
         TestStep.begin("Check details tab contains correct failure aspects");
         reportDetailsTab.assertStacktraceContainsExpectedFailureAspects(failureAspects);
@@ -110,10 +110,10 @@ public class LayoutTest extends AbstractReportTest {
         ASSERT.assertTrue(reportDetailsTab.hasFailureAspectAScreenshotComparison(errorMessages[1]), "Visibility of screenshot comparison in Failure aspect box");
         ASSERT.assertFalse(reportDetailsTab.hasFailureAspectAScreenshotComparison(errorMessages[2]), "Visibility of screenshot comparison in Failure aspect box");
 
-        reportDetailsTab.getComparisonImgElement(errorMessages[0], "Actual").assertThat().attribute("src").isContaining("box1");
-        reportDetailsTab.getComparisonImgElement(errorMessages[0], "Expected").assertThat().attribute("src").isContaining("box1");
-        reportDetailsTab.getComparisonImgElement(errorMessages[1], "Actual").assertThat().attribute("src").isContaining("box2");
-        reportDetailsTab.getComparisonImgElement(errorMessages[1], "Expected").assertThat().attribute("src").isContaining("box2");
+        reportDetailsTab.getComparisonImgElement(errorMessages[0], ScreenshotType.Actual).assertThat().attribute("src").isContaining("box1");
+        reportDetailsTab.getComparisonImgElement(errorMessages[0], ScreenshotType.Expected).assertThat().attribute("src").isContaining("box1");
+        reportDetailsTab.getComparisonImgElement(errorMessages[1], ScreenshotType.Actual).assertThat().attribute("src").isContaining("box2");
+        reportDetailsTab.getComparisonImgElement(errorMessages[1], ScreenshotType.Expected).assertThat().attribute("src").isContaining("box2");
     }
 
     @Test
@@ -134,8 +134,8 @@ public class LayoutTest extends AbstractReportTest {
         ASSERT.assertTrue(reportDetailsTab.hasFailureAspectAScreenshotComparison(errorMessages[0]), "Visibility of screenshot comparison in Failure aspect box");
         ASSERT.assertFalse(reportDetailsTab.hasFailureAspectAScreenshotComparison(errorMessages[1]), "Visibility of screenshot comparison in Failure aspect box");
 
-        reportDetailsTab.getComparisonImgElement(errorMessages[0], "Actual").assertThat().attribute("src").isContaining("inputHtml_image2");
-        reportDetailsTab.getComparisonImgElement(errorMessages[0], "Expected").assertThat().attribute("src").isContaining("inputHtml_image2");
+        reportDetailsTab.getComparisonImgElement(errorMessages[0], ScreenshotType.Actual).assertThat().attribute("src").isContaining("inputHtml_image2");
+        reportDetailsTab.getComparisonImgElement(errorMessages[0], ScreenshotType.Expected).assertThat().attribute("src").isContaining("inputHtml_image2");
     }
 
     @Test

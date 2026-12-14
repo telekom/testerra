@@ -35,7 +35,7 @@ public class DateTimeUtils {
             DateTimeFormatter.ofPattern("EEE, dd MMM uuuu, HH:mm:ss", Locale.ENGLISH)
                     .withResolverStyle(ResolverStyle.STRICT);
     public static final DateTimeFormatter formatMillis =
-            DateTimeFormatter.ofPattern("S'ms'").withResolverStyle(ResolverStyle.STRICT);
+            DateTimeFormatter.ofPattern("SS'ms'").withResolverStyle(ResolverStyle.STRICT);
     public static final DateTimeFormatter formatSecondsAndMillis =
             DateTimeFormatter.ofPattern("s's' SSS'ms'").withResolverStyle(ResolverStyle.STRICT);
     public static final DateTimeFormatter formatMinutes =

@@ -152,9 +152,12 @@ function TestListRow({
                             <HighlightText text={fa.message} searchWord={activeSearchTerms}/>
                         </Typography>
                     ))}
-                    {detail.failsAnnotation?.description && (
+                    {(detail.failsAnnotation?.ticketString || detail.failsAnnotation?.description) && (
                         <Stack direction="row" sx={{gap: 1, alignItems: "center", mt: 1}}>
                             <CancelIcon sx={{color: StatusService.getColor(testStatus)}}/>
+                            <Typography variant="caption">
+                                <HighlightText text={detail.failsAnnotation.ticketString} searchWord={activeSearchTerms}/>
+                            </Typography>
                             <Typography variant="caption">
                                 <HighlightText text={detail.failsAnnotation.description} searchWord={activeSearchTerms}/>
                             </Typography>

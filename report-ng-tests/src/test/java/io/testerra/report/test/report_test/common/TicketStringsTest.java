@@ -61,6 +61,7 @@ public class TicketStringsTest extends AbstractReportTest {
         TestStep.begin("Navigate to steps page");
         ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnExtendedReport(WEB_DRIVER_MANAGER.getWebDriver());
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
+        reportTestsPage.search(methodName);
 
         reportTestsPage.assertTicketString(methodName, expectedTicketString);
     }

@@ -155,6 +155,7 @@ const MethodHistoryChartCard = ({methodHistoryStatistics, availableRuns, selecte
     return (
         <ReportCard
             label="Previous runs"
+            testId="method-history-chart"
             sxCard={sx}
             content={chartData.length > 0 ? (
                 <Echart option={option} notMerge autoResize/>

@@ -34,8 +34,12 @@ All tests use `HistoryReport` (`gotoDashBoardOnHistoryReport(...)`).
 
 **Changed:** The legacy pixel-distance screenshot comparisons (reference images from the old UI) were replaced by assertions on `data-*` attributes of the `classes-history-chart` wrapper (`data-row-count`, `data-row-names`, `data-selected-class`, `data-selected-status`). ECharts internals are not asserted.
 
-## Not yet adapted
+## ReportHistoryTestRunTabTest
 
-| Test class | Migration status |
-|---|---|
-| `ReportHistoryTestRunTabTest` | ⏳ |
+| Test method | Test objective | Report type | Migration status |
+|---|---|---|---|
+| `testT01_testHistoryChartLayout` | Layout check: pixel comparison of the test runs history chart card (`history-test-runs-chart`) against `test_history_chart`. | `HistoryReport` | ✅ |
+| `testT02_topFlakyTests` | Top flaky/failing lists are ordered correctly; clicking the top flaky test opens the method history tab. | `HistoryReport` | ✅ |
+| `testT03_historyStatistics` | History statistics card shows total runs, average duration, run comparison. | `HistoryReport` | ✅ |
+
+**Changed:** Page objects `ReportTestRunTab` and `ReportMethodHistoryTab` use `data-testid` locators. Total runs is now `11` (React demo data). The reference image `chromeHeadless/test_history_chart.png` was regenerated from the React UI.

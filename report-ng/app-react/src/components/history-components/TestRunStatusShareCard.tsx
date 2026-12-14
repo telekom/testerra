@@ -71,6 +71,7 @@ const TestRunStatusShareCard = ({histStatistics, sx, viewport}: TestRunStatusSha
 
     return (
         <StatusShareCard
+            testId="history-status-share"
             statusData={statusData}
             tooltipText="Displays the distribution of statuses for all runs currently visible in the overview chart"
             sx={sx}

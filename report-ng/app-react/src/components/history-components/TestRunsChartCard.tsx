@@ -75,6 +75,7 @@ const TestRunChartCard = ({histStatistics, selectedStatus, sx, onViewportChange}
     return (
         <ReportCard
             label="History test runs"
+            testId="history-test-runs-chart"
             sxCard={sx}
             content={
                 <TestRunHistoryBarChart

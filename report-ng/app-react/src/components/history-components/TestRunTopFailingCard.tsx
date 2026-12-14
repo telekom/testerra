@@ -70,6 +70,7 @@ const TestRunTopFailingCard = ({histStatistics, sx, viewport}: TestRunTopFailing
     return (
         <ReportCard
             label="Top 3 failing tests"
+            testId="history-top-failing"
             tooltipText="Test cases that aren't passed since multiple runs"
             sxCard={sx}
             content={topFailingTests.length > 0 ? (
@@ -97,7 +98,7 @@ const TestRunTopFailingCard = ({histStatistics, sx, viewport}: TestRunTopFailing
                         );
 
                         return (
-                            <ListItem key={`${method.name}-${method.failingStreak}`} disablePadding={!!methodId}>
+                            <ListItem key={`${method.name}-${method.failingStreak}`} data-testid="history-top-failing-item" disablePadding={!!methodId}>
                                 {methodId ? (
                                     <ListItemButton onClick={() => navigate(`/method/${methodId}/method-history`)}>
                                         {itemContent}

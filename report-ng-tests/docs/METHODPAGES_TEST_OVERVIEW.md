@@ -27,7 +27,7 @@ Only `GeneralReport` is currently available for migration validation. Extended a
 | `MethodStepsTabTest` | `testT02_checkTestStepsContainFailureAspectMessage` | Check failure-aspect messages in steps. | GeneralReport | ✅ |
 | `MethodStepsTabTest` | `testT03_assertCollectorsAreListedInTestSteps` | Check assertion collector entries in steps. | GeneralReport | ✅ |
 | `MethodStepsTabTest` | `testT04_repairedTestsArePassedButContainFailsAnnotation` | Check the `@Fails` annotation for a repaired test. | GeneralReport | ✅ |
-| `ReportVideoTabTest` | `testT01_checkDisplayedVideoGotContent` | Check video content. | ExtendedReport | ⏳ |
+| `ReportVideoTabTest` | `testT01_checkDisplayedVideoGotContent` | Check video content. | ExtendedReport | ✅ |
 
 `AbstractReportMethodPage` has React readiness checks and a React `@Fails` assertion;
 its other legacy method-page interactions and the remaining tabs still require migration.

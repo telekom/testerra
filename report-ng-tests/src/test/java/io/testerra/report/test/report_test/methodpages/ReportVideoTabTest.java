@@ -47,8 +47,8 @@ public class ReportVideoTabTest extends AbstractReportTest {
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
 
         TestStep.begin("Navigate to method browser info page and check for correct content");
-        reportTestsPage = reportTestsPage.clickConfigurationMethodsSwitch();
-        ReportStepsTab reportStepsTab = reportTestsPage.navigateToStepsTab(preTestWithVideoTab);
+        reportTestsPage = reportTestsPage.search(preTestWithVideoTab);
+        ReportStepsTab reportStepsTab = reportTestsPage.navigateToMethodDetails(ReportStepsTab.class, preTestWithVideoTab);
 
         ReportBrowserInfoTab browserInfoTab = reportStepsTab.navigateToBrowserInfoTab();
         TestableUiElement sessionIdElement = browserInfoTab.getSessionIdElement();

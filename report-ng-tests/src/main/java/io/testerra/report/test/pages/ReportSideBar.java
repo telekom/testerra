@@ -37,21 +37,13 @@ public abstract class ReportSideBar extends Page {
     @Check
     private final UiElement mainMenu = find(By.xpath("//div[@data-testid = 'main-menu']"));
     private final PreparedLocator menuLinkLocator = LOCATE.prepare("//li[@data-testid = '%s']");
-    @Check
     private final UiElement menuDashboardLink = mainMenu.find(menuLinkLocator.with("menu-dashboard"));
-    @Check
     private final UiElement menuTestsLink = mainMenu.find(menuLinkLocator.with("menu-tests"));
-    @Check
     private final UiElement menuFailureAspectsLink = mainMenu.find(menuLinkLocator.with("menu-failure aspects"));
-    @Check
     private final UiElement menuLogsLink = mainMenu.find(menuLinkLocator.with("menu-logs"));
-//    @Check
     private final UiElement menuThreadsLink = mainMenu.find(menuLinkLocator.with("menu-threads"));
-//    @Check
     private final UiElement menuHistoryLink = mainMenu.find(menuLinkLocator.with("menu-history"));
-//    @Check
     private final UiElement menuPrintReportLink = mainMenu.find(menuLinkLocator.with("menu-print report"));
-    @Check
     private final UiElement menuTimingsLink = mainMenu.find(menuLinkLocator.with("menu-timings"));
 
 

@@ -82,6 +82,8 @@ public abstract class AbstractReportPage extends ReportSideBar {
         final UiElement statusItem = find(dropBoxOptionByLabelLocator.with(label));
         statusItem.click();
 
+        dropbox.find(By.xpath("../input")).assertThat().value().contains(label.toLowerCase());
+
         return createPage(clazz);
     }
 }

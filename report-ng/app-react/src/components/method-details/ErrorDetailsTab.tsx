@@ -52,6 +52,7 @@ const ErrorDetailsTab = () => {
     const methodDetail = useOutletContext<MethodDetails | undefined>();
     const theme = useTheme();
     const [stackTraceCopiedSnackbarOpen, setStackTraceCopiedSnackbarOpen] = useState(false);
+    const [stackTraceCopyFailed, setStackTraceCopyFailed] = useState(false);
 
     const errorDetails = useMemo<ErrorDetail[]>(() => {
         if (!methodDetail) {
@@ -78,12 +79,14 @@ const ErrorDetailsTab = () => {
             .join("\n");
     };
 
-    const copyStackTraceToClipboard = async (stackTrace: StackTraceCause[] = []) => {
-        await navigator.clipboard.writeText(composeStackTraceText(stackTrace));
-    };
-
     const handleCopyStackTrace = async (stackTrace: StackTraceCause[] = []) => {
-        await copyStackTraceToClipboard(stackTrace);
+        // navigator.clipboard is undefined in insecure contexts (e.g. file:// or plain HTTP)
+        try {
+            await navigator.clipboard.writeText(composeStackTraceText(stackTrace));
+            setStackTraceCopyFailed(false);
+        } catch {
+            setStackTraceCopyFailed(true);
+        }
         setStackTraceCopiedSnackbarOpen(true);
     };
 
@@ -183,7 +186,9 @@ const ErrorDetailsTab = () => {
             </Stack>
             <ReportSnackbar
                 open={stackTraceCopiedSnackbarOpen}
-                text="Stacktrace copied to clipboard"
+                text={stackTraceCopyFailed
+                    ? "Copying is not available here. Open the report via HTTPS or localhost."
+                    : "Stacktrace copied to clipboard"}
                 onClose={() => setStackTraceCopiedSnackbarOpen(false)}
             />
         </>

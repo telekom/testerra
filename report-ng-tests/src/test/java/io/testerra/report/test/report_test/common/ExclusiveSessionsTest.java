@@ -40,7 +40,7 @@ public class ExclusiveSessionsTest extends AbstractReportTest {
         TestStep.begin("Navigate to details page");
         ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnExtendedReport(WEB_DRIVER_MANAGER.getWebDriver());
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
-        reportTestsPage.selectClassName(className);
+        reportTestsPage = reportTestsPage.search(methodName);
         AbstractReportMethodPage reportDetailsPage = reportTestsPage.navigateToMethodDetails(detailsPage, methodName);
 
         TestStep.begin("Open last screenshot and check for multiple entries");

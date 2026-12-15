@@ -24,9 +24,7 @@ package io.testerra.report.test.report_test.sidebarpages;
 
 import eu.tsystems.mms.tic.testframework.report.Status;
 import eu.tsystems.mms.tic.testframework.report.model.steps.TestStep;
-
 import org.testng.annotations.Test;
-
 import io.testerra.report.test.AbstractReportTest;
 import io.testerra.report.test.TestDataProvider;
 import io.testerra.report.test.pages.ReportSidebarPageType;
@@ -99,8 +97,8 @@ public class LogsPageTest extends AbstractReportTest {
         reportLogsPage.assertMarkedLogLinesContainText(methodStatus.title);
     }
 
-    @Test
-    public void testT04_filterForMethodContentWithLogLevelBasic() {
+    @Test(dataProviderClass = TestDataProvider.class, dataProvider = "dataProviderForLogLevel")
+    public void testT04_filterForMethodContentWithLogLevelBasic(LogLevel logLevel) {
         final String methodName = "test_AssertCollector";
         final String methodClass = "GenerateFailedStatusInTesterraReportTest";
         final Status methodStatus = Status.FAILED;
@@ -111,23 +109,22 @@ public class LogsPageTest extends AbstractReportTest {
         TestStep.begin("Navigate to logs page.");
         ReportLogsPage reportLogsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.LOGS, ReportLogsPage.class);
 
-        for (final LogLevel logLevel : LogLevel.values()) {
-            TestStep.begin("Check whether the logLevel-select works correctly: " + logLevel);
-            reportLogsPage = reportLogsPage.selectLogLevel(logLevel);
-            reportLogsPage.assertLogReportContainsCorrectLogLevel(logLevel);
+        TestStep.begin("Check whether the logLevel-select works correctly: " + logLevel);
+        reportLogsPage = reportLogsPage.selectLogLevel(logLevel);
+        reportLogsPage.assertLogReportContainsCorrectLogLevel(logLevel);
 
-            TestStep.begin("Check method name highlighting for logLevel " + logLevel);
-            reportLogsPage = reportLogsPage.search(methodName);
-            reportLogsPage.assertMarkedLogLinesContainText(methodName);
+        TestStep.begin("Check method name highlighting for logLevel " + logLevel);
+        reportLogsPage = reportLogsPage.search(methodName);
+        reportLogsPage.assertMarkedLogLinesContainText(methodName);
 
-            TestStep.begin("Check method class highlighting for logLevel " + logLevel);
-            reportLogsPage = reportLogsPage.search(methodClass);
-            reportLogsPage.assertMarkedLogLinesContainText(methodClass);
+        TestStep.begin("Check method class highlighting for logLevel " + logLevel);
+        reportLogsPage = reportLogsPage.search(methodClass);
+        reportLogsPage.assertMarkedLogLinesContainText(methodClass);
 
-            TestStep.begin("Check method status highlighting for logLevel " + logLevel);
-            reportLogsPage = reportLogsPage.search(methodStatus.title);
-            reportLogsPage.assertMarkedLogLinesContainText(methodStatus.title);
-        }
+        TestStep.begin("Check method status highlighting for logLevel " + logLevel);
+        reportLogsPage = reportLogsPage.search(methodStatus.title);
+        reportLogsPage.assertMarkedLogLinesContainText(methodStatus.title);
+
     }
 
     @Test(dataProviderClass = TestDataProvider.class, dataProvider = "dataProviderForPreTestMethods_Classes_States")

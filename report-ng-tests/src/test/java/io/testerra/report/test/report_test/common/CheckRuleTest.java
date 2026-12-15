@@ -84,14 +84,14 @@ public class CheckRuleTest extends AbstractReportTest {
     @Test
     public void testT03_timeoutCheckPassed_DurationIsValid() {
         String methodName = "preTest03_timeoutCheck_passed";
-        String className = "GeneratePassedCheckTestsTTReportTest";
+//        String className = "GeneratePassedCheckTestsTTReportTest";
         int validDurationThreshold_lowerBound = 10;         // pageDelay
         int validDurationThreshold_upperBound = 20;         // timeout time
 
         TestStep.begin("Navigate to details page");
         ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnExtendedReport(WEB_DRIVER_MANAGER.getWebDriver());
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
-        reportTestsPage = reportTestsPage.selectClassName(className);
+        reportTestsPage = reportTestsPage.search(methodName);
         ReportStepsTab reportStepsTab = reportTestsPage.navigateToStepsTab(methodName);
 
         TestStep.begin("Check duration card contains valid value");

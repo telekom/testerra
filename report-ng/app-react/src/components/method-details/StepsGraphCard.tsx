@@ -20,7 +20,7 @@
  */
 
 import {useMemo} from "react";
-import {Box, Stack, Typography, useTheme} from "@mui/material";
+import {alpha, Box, Stack, Typography, useTheme} from "@mui/material";
 import type {SxProps, Theme} from "@mui/material/styles";
 import type {EChartsOption} from "echarts-for-react";
 import type {CustomSeriesRenderItem, TooltipComponentFormatterCallbackParams} from "echarts";
@@ -39,16 +39,18 @@ interface StepsGraphCardProps {
     sx?: SxProps<Theme>;
 }
 
-const BAR_HEIGHT = 28;
+const BAR_HEIGHT = 30;
 const MIN_BAR_WIDTH = 4;
-const BAR_GAP = 4;
+const BAR_GAP = 8;
+const BAR_BORDER_WIDTH = 2;
+const DOT_SIZE = 10;
 const MIN_STEP_SHARE = 0.04;
 const BAR_TEXT_PADDING = 6;
-const MIN_TEXT_WIDTH = 20;
+const MIN_TEXT_WIDTH = 15;
 
 const StepsGraphCard = ({methodDetail, sx}: StepsGraphCardProps) => {
     const theme = useTheme();
-    const barFillColor = theme.custom.chart.blue.light;
+    const dotColor = theme.custom.chart.blue.main;
 
     const timeline = useMemo(() => buildStepsTimeline(
         methodDetail.methodContext.testSteps ?? [],
@@ -61,6 +63,7 @@ const StepsGraphCard = ({methodDetail, sx}: StepsGraphCardProps) => {
             return undefined;
         }
         const origin = timeline.start;
+        const hoverColor = reportTheme.palette.lightGrey.light;
         // Very short steps get a minimum display width, so the time axis is stretched piecewise (not exactly proportional to time)
         const minDisplayDuration = (timeline.end - origin) * MIN_STEP_SHARE;
         let displayPosition = 0;
@@ -85,25 +88,39 @@ const StepsGraphCard = ({methodDetail, sx}: StepsGraphCardProps) => {
         const renderItem: CustomSeriesRenderItem = (params, api) => {
             const start = api.coord([api.value(0), 0]);
             const end = api.coord([api.value(1), 0]);
-            const width = Math.max(end[0] - start[0] - BAR_GAP, MIN_BAR_WIDTH);
             const x = start[0];
+            const width = Math.max(end[0] - BAR_GAP - x, MIN_BAR_WIDTH);
             const y = start[1] - BAR_HEIGHT / 2;
             const entry = timeline.entries[params.dataIndex];
             const name = entry ? `${entry.stepNumber} ${entry.name}` : "";
-            const textWidth = width - 2 * BAR_TEXT_PADDING;
+            // The dot marks the step start and sits inside the bar, the label follows after it
+            const textOffset = DOT_SIZE + BAR_GAP;
+            const textWidth = width - textOffset - BAR_TEXT_PADDING;
             return {
                 type: "group" as const,
                 children: [
                     {
                         type: "rect" as const,
                         shape: {x, y, width, height: BAR_HEIGHT},
-                        style: {fill: barFillColor, stroke: "transparent", lineWidth: 1},
+                        // Transparent version of the hover colour, so the hover transition fades instead of passing through black
+                        style: {fill: alpha(hoverColor, 0)},
+                        emphasis: {style: {fill: hoverColor}},
+                    },
+                    {
+                        type: "circle" as const,
+                        shape: {cx: x + DOT_SIZE / 2, cy: start[1], r: DOT_SIZE / 2},
+                        style: {fill: dotColor},
+                    },
+                    {
+                        type: "rect" as const,
+                        shape: {x, y: y + BAR_HEIGHT - BAR_BORDER_WIDTH, width, height: BAR_BORDER_WIDTH},
+                        style: {fill: dotColor},
                     },
                     ...(textWidth > MIN_TEXT_WIDTH ? [{
                         type: "text" as const,
                         style: {
                             text: name,
-                            x: x + BAR_TEXT_PADDING,
+                            x: x + textOffset,
                             y: y + BAR_HEIGHT / 2,
                             width: textWidth,
                             overflow: "truncate" as const,
@@ -174,7 +191,7 @@ const StepsGraphCard = ({methodDetail, sx}: StepsGraphCardProps) => {
                 },
             ],
         };
-    }, [timeline, barFillColor, theme.palette.text.primary]);
+    }, [timeline, dotColor, theme.palette.text.primary]);
 
     return (
         <ReportCard

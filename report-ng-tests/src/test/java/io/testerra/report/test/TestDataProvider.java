@@ -20,7 +20,7 @@ import java.util.Map;
 
 public class TestDataProvider implements PropertyManagerProvider {
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForDifferentTestMethodForEachStatus() {
         return new Object[][]{
                 {"test_Passed"},
@@ -32,7 +32,7 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForTestStates() {
         return new Object[][]{
                 {Status.PASSED},
@@ -75,7 +75,7 @@ public class TestDataProvider implements PropertyManagerProvider {
     }
 
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForDifferentTestStatesWithAmounts() {
         return new Object[][]{
                 {Status.PASSED, 5, "1 Repaired"},
@@ -86,7 +86,7 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForDifferentTestClasses() {
         return new Object[][]{
                 {"GeneratePassedStatusInTesterraReportTest"},
@@ -98,7 +98,7 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForFailureAspects() {
         return new Object[][]{
                 {"AssertionError"},
@@ -109,14 +109,14 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForLogLevel() {
         return new Object[][]{
                 {LogLevel.INFO}, {LogLevel.WARN}, {LogLevel.ERROR}
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForFailureAspectsTypes() {
         return new Object[][]{
                 {FailureAspectType.MAJOR},
@@ -124,7 +124,7 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForTestsWithoutFailureAspect() {
         return new Object[][]{
                 {"test_Passed"},
@@ -143,7 +143,7 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForPreTestMethodsWithStatusExpectedFailed() {
         return new Object[][]{
                 {new TestData("test_expectedFailedAssertCollector", "ASSERT.fail(\"failed1\");", "ASSERT.fail(\"failed2\");")},
@@ -152,7 +152,7 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForPreTestMethodsWithScreenshot() {
         return new Object[][]{
                 {"test_takeScreenshotOnExclusiveSession_fails"},
@@ -160,7 +160,7 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForPreTestMethodsWithStatusSkipped() {
         return new Object[][]{
                 {"test_SkippedNoStatus"},
@@ -170,7 +170,7 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForNavigationBetweenDifferentPages() {
         return new Object[][]{
                 {ReportSidebarPageType.TESTS, ReportTestsPage.class},
@@ -180,7 +180,7 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderFailureCorridorBounds() {
         return new Object[][]{
                 {"High", PROPERTY_MANAGER.getLongProperty("tt.failure.corridor.allowed.failed.tests.high"), 3},
@@ -189,7 +189,7 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForPreTestMethods_Classes_States() {
         return new Object[][]{
                 //passed
@@ -209,7 +209,7 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForPreTestMethods_Classes_States_ForStepsType() {
         return new Object[][]{
                 //passed
@@ -221,7 +221,7 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForPreTestMethods_Classes_States_ForDetailsType() {
         return new Object[][]{
                 // skipped
@@ -235,7 +235,7 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForFailureAspectsWithCorrespondingStates() {
         return new Object[][]{
                 {new TestData("AssertionError: Creating TestStatus 'Failed'", new Status[]{Status.FAILED, Status.FAILED})},
@@ -253,7 +253,7 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForFailureAspectsWithCorrespondingMethodNames() {
         return new Object[][]{
                 {"AssertionError: 'Failed' on reached Page.", Status.FAILED, "test_Failed_WithScreenShot"},
@@ -262,7 +262,7 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] failureAspectsWithMultipleStatus() {
         return new Object[][]{
                 {new TestData("AssertionError: Creating TestStatus 'Failed'", new Status[]{Status.FAILED, Status.FAILED})},
@@ -273,7 +273,7 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForPreTestMethodsWithFailureAspects() {
         return new Object[][]{
                 {new TestData("test_SkippedNoStatus", "SkipException: Test Skipped.")},
@@ -283,7 +283,7 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForPreTestMethodsWithFailureAspect() {
         return new Object[][]{
                 // skipped
@@ -301,7 +301,7 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderMultipleScreenShotTests() {
         return new Object[][]{
                 {"test_takeScreenshotOnErrorWithMultipleActiveSessionsError", "GenerateScreenshotsInTesterraReportTest", ReportDetailsTab.class},
@@ -312,7 +312,7 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderSingleScreenShotTests() {
         return new Object[][]{
                 {"test_takeScreenshotOnExclusiveSession_fails", "GenerateScreenshotsInTesterraReportTest", ReportDetailsTab.class},
@@ -320,7 +320,7 @@ public class TestDataProvider implements PropertyManagerProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderValidatorTest() {
         return new Object[][]{
                 // Failed Expected

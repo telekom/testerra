@@ -30,7 +30,7 @@ import io.testerra.report.test.pages.report.sideBarPages.ReportDashBoardPage;
 import io.testerra.report.test.pages.report.sideBarPages.ReportTestsPage;
 import org.testng.annotations.Test;
 
-public class ReportMethodHistoryTabTest extends AbstractReportTest {
+public class MethodHistoryTabTest extends AbstractReportTest {
 
     @Test
     public void testT01_methodHistoryChartLayout() {
@@ -97,7 +97,7 @@ public class ReportMethodHistoryTabTest extends AbstractReportTest {
         ReportMethodHistoryTab methodHistoryTab = reportStepsTab.navigateToMethodHistoryTab();
 
         TestStep.begin("Check history statistics.");
-        methodHistoryTab.checkStatistics("Total runs", "10");
+        methodHistoryTab.checkStatistics("Total runs", "11");
         methodHistoryTab.checkStatistics("Flakiness", "100.0%");
     }
 }

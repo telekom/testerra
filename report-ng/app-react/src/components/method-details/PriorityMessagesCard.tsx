@@ -58,6 +58,8 @@ const PriorityMessagesCard = ({promptLogs, sx}: PriorityMessagesCardProps) => {
                             return (
                                 <ListItem
                                     key={`priority-log-${index}`}
+                                    data-testid="priority-message"
+                                    data-status={isError ? "failed" : isWarn ? "skipped" : "info"}
                                     sx={[
                                         theme.custom.priorityMessages.listItem(backgroundColor),
                                         logMessage.type !== LogMessageType.LMT_INFO &&

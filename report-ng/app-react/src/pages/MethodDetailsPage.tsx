@@ -135,7 +135,7 @@ const MethodDetailsPage = () => {
         <PriorityMessagesCard promptLogs={methodDetail.promptLogs} />
         <TabNavigation tabs={tabsWithCounts} withTopPadding={true}/>
 
-        <Box>
+        <Box data-testid="method-tab-content">
             {/* Placeholder to render child component from router */}
             <Outlet context={methodDetail}/>
         </Box>

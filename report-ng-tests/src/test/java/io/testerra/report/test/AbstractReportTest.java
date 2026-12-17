@@ -65,7 +65,7 @@ public abstract class AbstractReportTest extends AbstractTest implements Propert
         return visitPageOnGeneralReport(ReportDashBoardPage.class, driver);
     }
 
-    public synchronized ReportDashBoardPage gotoDashBoardOnAdditionalReport(WebDriver driver) {
+    public synchronized ReportDashBoardPage gotoDashBoardOnExtendedReport(WebDriver driver) {
         return visitReportPage(ReportDashBoardPage.class, driver, PROPERTY_MANAGER.getProperty("file.path.extend.pretest.root"));
     }
 

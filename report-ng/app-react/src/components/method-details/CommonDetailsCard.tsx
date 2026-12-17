@@ -46,11 +46,15 @@ const CommonDetailsCard = ({methodDetails, sx, previousDetail, nextDetail}: Comm
 
     return (
         <ReportCard
+            testId="method-details-summary"
             sxCard={sx}
             label={
                 <Stack direction="row" spacing={2} sx={{alignItems: "center"}}>
-                    <StatusChip status={methodDetails.methodContext.resultStatus ?? ResultStatusType.RST_NOT_SET}/>
-                    <Typography color="black"
+                    <Box data-testid="method-details-status">
+                        <StatusChip status={methodDetails.methodContext.resultStatus ?? ResultStatusType.RST_NOT_SET}/>
+                    </Box>
+                    <Typography data-testid="method-details-title"
+                                color="black"
                                 sx={(theme) => theme.custom.generalDetails.wrapText}>{methodDetails.identifier}</Typography>
                     {methodDetails.methodContext.methodType == 2 &&
                         <ReportChip label="Configuration" size="small" color={"lightGrey"} sx={{color: "white"}}/>}
@@ -78,21 +82,17 @@ const CommonDetailsCard = ({methodDetails, sx, previousDetail, nextDetail}: Comm
                             </Typography>
                         )}
                         {methodDetails.failsAnnotation && (
-                            <Stack direction="row" spacing={1} sx={theme.custom.generalDetails.failsStack}>
+                            <Stack data-testid="method-details-fails" direction="row" spacing={1} sx={theme.custom.generalDetails.failsStack}>
                                 <StatusChip status={ResultStatusType.FAILED_EXPECTED} label="@Fails"/>
-                                {methodDetails.methodContext.resultStatus == ResultStatusType.FAILED_EXPECTED && (
-                                    <>
-                                        {methodDetails.failsAnnotation.description && (
-                                            <Typography
-                                                variant="body2">{methodDetails.failsAnnotation.description}</Typography>
-                                        )}
-                                        {methodDetails.failsAnnotation.ticketString && (
-                                            <Typography variant="body2">
-                                                Ticket: {methodDetails.failsAnnotation.ticketString}
-                                            </Typography>
-                                        )}
-                                    </>
-                                )}
+                                    {methodDetails.failsAnnotation.description && (
+                                        <Typography
+                                            variant="body2">{methodDetails.failsAnnotation.description}</Typography>
+                                    )}
+                                    {methodDetails.failsAnnotation.ticketString && (
+                                        <Typography variant="body2">
+                                            Ticket: {methodDetails.failsAnnotation.ticketString}
+                                        </Typography>
+                                    )}
                                 {methodDetails.methodContext.resultStatus !== ResultStatusType.FAILED_EXPECTED && methodDetails.failsAnnotation.validator && (
                                     <Stack spacing={0}>
                                         <Typography variant="body2">Your conditions for Expected fails were not
@@ -115,6 +115,7 @@ const CommonDetailsCard = ({methodDetails, sx, previousDetail, nextDetail}: Comm
                                     label="Class"
                                     value={
                                         <Link
+                                            data-testid="method-details-class-link"
                                             component={RouterLink}
                                             to={{
                                                 pathname: "/Tests",
@@ -199,6 +200,7 @@ const CommonDetailsCard = ({methodDetails, sx, previousDetail, nextDetail}: Comm
                                     label="Thread"
                                     value={
                                         <Link
+                                            data-testid="method-details-thread-link"
                                             component={RouterLink}
                                             to={{
                                                 pathname: `/threads`,
@@ -242,6 +244,7 @@ const CommonDetailsCard = ({methodDetails, sx, previousDetail, nextDetail}: Comm
                                         Previous failed method
                                     </Typography>
                                     <Link
+                                        data-testid="method-details-previous-failed"
                                         component={RouterLink}
                                         to={`/method/${previousDetail.methodContext.contextValues?.id}`}
                                         underline="hover"
@@ -265,6 +268,7 @@ const CommonDetailsCard = ({methodDetails, sx, previousDetail, nextDetail}: Comm
                                         Next failed method
                                     </Typography>
                                     <Link
+                                        data-testid="method-details-next-failed"
                                         component={RouterLink}
                                         to={`/method/${nextDetail.methodContext.contextValues?.id}`}
                                         underline="hover"

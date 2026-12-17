@@ -34,6 +34,7 @@ const MethodHistoryStatisticsCard = ({methodHistoryStatistics, sx}: MethodHistor
         averageRunDuration={methodHistoryStatistics.averageDuration}
         flakiness={methodHistoryStatistics.flakiness}
         sx={sx}
+        testId="method-history-statistics"
     />
 );
 

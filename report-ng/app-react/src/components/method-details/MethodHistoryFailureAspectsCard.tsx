@@ -105,6 +105,7 @@ const MethodHistoryFailureAspectsCard = ({
     return (
         <ReportCard
             label="Common failure aspects"
+            testId="method-history-failure-aspects"
             sxCard={sx}
             content={failureAspects.length > 0 ? (
                 <Echart

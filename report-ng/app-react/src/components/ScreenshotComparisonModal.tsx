@@ -203,6 +203,7 @@ const ScreenshotComparisonModal = ({
         <Dialog
             open={open}
             onClose={onClose}
+            data-testid="comparison-dialog"
             maxWidth={"xl"}
             sx={{
                 "& .MuiDialog-paper": {
@@ -212,6 +213,7 @@ const ScreenshotComparisonModal = ({
             }}
         >
             <IconButton
+                data-testid="comparison-close"
                 onClick={onClose}
                 aria-label="Close comparison dialog"
                 sx={{position: "absolute", top: 8, right: 8, zIndex: 10}}
@@ -228,7 +230,7 @@ const ScreenshotComparisonModal = ({
                     pt: 1,
                 }}>
                     <CompareIcon color="inherit"/>
-                    <FormControl size="medium" sx={{minWidth: 180}}>
+                    <FormControl data-testid="comparison-left" size="medium" sx={{minWidth: 180}}>
                         <InputLabel id="comparison-left-label">Left</InputLabel>
                         <Select
                             labelId="comparison-left-label"
@@ -244,7 +246,7 @@ const ScreenshotComparisonModal = ({
 
                     <CompareArrowsIcon color="inherit"/>
 
-                    <FormControl size="medium" sx={{minWidth: 180}}>
+                    <FormControl data-testid="comparison-right" size="medium" sx={{minWidth: 180}}>
                         <InputLabel id="comparison-right-label">Right</InputLabel>
                         <Select
                             labelId="comparison-right-label"
@@ -269,6 +271,7 @@ const ScreenshotComparisonModal = ({
                 {leftSrc && rightSrc && (
                     <Box
                         ref={containerRef}
+                        data-testid="comparison-content"
                         sx={{
                             position: "relative",
                             width: "fit-content",
@@ -315,6 +318,7 @@ const ScreenshotComparisonModal = ({
 
                         <Box
                             role="slider"
+                            data-testid="comparison-slider"
                             tabIndex={0}
                             aria-label="Screenshot comparison divider"
                             aria-valuemin={0}

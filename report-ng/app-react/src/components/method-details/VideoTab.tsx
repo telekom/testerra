@@ -51,7 +51,8 @@ const VideoTab = () => {
             {sessionsWithVideo.map(session => (
                 <Box key={session.contextValues?.id} id={session.contextValues?.id}>
                     <ReportCard
-                        label={`Session: ${session.contextValues?.name}`}
+                        testId="video-session"
+                        label={`Session:  ${session.contextValues?.name}`}
                         sxContent={{p: 2}}
                         content={
                         <Grid container spacing={2}>
@@ -66,6 +67,7 @@ const VideoTab = () => {
                                                 component={RouterLink}
                                                 to={{pathname: "../browser-info", search: `?id=${encodeURIComponent(session.contextValues?.id ?? "")}`}}
                                                 variant="caption"
+                                                data-testid="video-session-id"
                                             >
                                                 {session.contextValues?.id}
                                             </Link>
@@ -75,7 +77,7 @@ const VideoTab = () => {
                                         label="Browser"
                                         compact
                                         wideLabel={false}
-                                        value={<Typography variant="caption">{session.browserName}:{session.browserVersion}</Typography>}
+                                        value={<Typography data-testid="video-browser" variant="caption">{session.browserName}:{session.browserVersion}</Typography>}
                                     />
                                 </List>
                             </Grid>

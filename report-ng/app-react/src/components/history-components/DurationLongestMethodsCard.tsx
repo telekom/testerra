@@ -65,6 +65,7 @@ const DurationLongestMethodsCard = ({histStatistics, viewport, sx}: LongestMetho
     return (
         <ReportCard
             label="Longest methods"
+            testId="duration-longest-methods"
             tooltipText="The methods with the longest average execution durations in the selected range"
             sxCard={sx}
             content={longestMethods.length > 0 ? (
@@ -72,6 +73,7 @@ const DurationLongestMethodsCard = ({histStatistics, viewport, sx}: LongestMetho
                     {longestMethods.map((method, index) => (
                         <ListItem key={`${method.name}-${index}`} disablePadding>
                             <ListItemButton
+                                data-testid="duration-longest-method"
                                 component={Link}
                                 to={method.methodId ? `/method/${method.methodId}` : ""}
                                 disabled={!method.methodId}

@@ -94,6 +94,7 @@ function TestListRow({
 
     return (
         <Box
+            data-testid="tests-row"
             style={style}
             sx={{
                 display: "flex",
@@ -105,18 +106,18 @@ function TestListRow({
             }}
         >
             {/* Status */}
-            <Box sx={{...cellSx(CELL_WIDTHS.status), display: "flex", alignItems: "center"}}>
+            <Box data-testid="tests-row-status" sx={{...cellSx(CELL_WIDTHS.status), display: "flex", alignItems: "center"}}>
                 <StatusChip status={testStatus}/>
             </Box>
 
             {/* Run Index */}
-            <Box sx={{...cellSx(CELL_WIDTHS.runIndex), display: "flex", alignItems: "center", justifyContent: "center"}}>
+            <Box data-testid="tests-row-run-index" sx={{...cellSx(CELL_WIDTHS.runIndex), display: "flex", alignItems: "center", justifyContent: "center"}}>
                 <Typography>{detail.methodContext.methodRunIndex}</Typography>
             </Box>
 
             {/* Class */}
-            <Box sx={{...cellSx(CELL_WIDTHS.class), display: "flex", alignItems: "center", overflowWrap: "anywhere"}}>
-                <Link href={`#/Tests?class=${encodeURIComponent(displayClassName)}`}>
+            <Box data-testid="tests-row-class" sx={{...cellSx(CELL_WIDTHS.class), display: "flex", alignItems: "center", overflowWrap: "anywhere"}}>
+                <Link data-testid="tests-row-class-link" href={`#/Tests?class=${encodeURIComponent(displayClassName)}`}>
                     <Typography>
                         <HighlightText text={displayClassName} searchWord={activeSearchTerms}/>
                     </Typography>
@@ -130,11 +131,11 @@ function TestListRow({
             </Box>
 
             {/* Method */}
-            <Box sx={{...cellSx(CELL_WIDTHS.method), overflowWrap: "anywhere"}}>
+            <Box data-testid="tests-row-method" sx={{...cellSx(CELL_WIDTHS.method), overflowWrap: "anywhere"}}>
                 <Stack direction="column">
                     <Stack direction="row" sx={{gap: 1, alignItems: "center"}}>
                         <ReadMoreIcon/>
-                        <Link href={`#/method/${id}`} underline="hover">
+                        <Link data-testid="tests-row-method-link" href={`#/method/${id}`} underline="hover">
                             <Typography>
                                 <HighlightText text={detail.identifier} searchWord={activeSearchTerms}/>
                             </Typography>
@@ -151,9 +152,12 @@ function TestListRow({
                             <HighlightText text={fa.message} searchWord={activeSearchTerms}/>
                         </Typography>
                     ))}
-                    {detail.failsAnnotation?.description && (
+                    {(detail.failsAnnotation?.ticketString || detail.failsAnnotation?.description) && (
                         <Stack direction="row" sx={{gap: 1, alignItems: "center", mt: 1}}>
                             <CancelIcon sx={{color: StatusService.getColor(testStatus)}}/>
+                            <Typography variant="caption">
+                                <HighlightText text={detail.failsAnnotation.ticketString} searchWord={activeSearchTerms}/>
+                            </Typography>
                             <Typography variant="caption">
                                 <HighlightText text={detail.failsAnnotation.description} searchWord={activeSearchTerms}/>
                             </Typography>
@@ -162,9 +166,9 @@ function TestListRow({
                     {detail.promptLogs.length > 0 && (
                         <Stack direction="row" sx={{gap: 1, alignItems: "center", mt: 1}}>
                             <SpeakerNotesIcon/>
-                            <Box component="ul" sx={{m: 0, p: 0, listStyle: "none"}}>
+                            <Box component="ul" data-testid="tests-row-priority-messages" sx={{m: 0, p: 0, listStyle: "none"}}>
                                 {detail.promptLogs.map((logMessage, i) => (
-                                    <Typography key={logMessage.id ?? i} component="li" variant="caption" sx={{display: "block"}}>
+                                    <Typography key={logMessage.id ?? i} component="li" data-testid="tests-row-priority-message" variant="caption" sx={{display: "block"}}>
                                         <HighlightText text={logMessage.message ?? ""} searchWord={activeSearchTerms}/>
                                     </Typography>
                                 ))}
@@ -341,7 +345,7 @@ const TestList = ({filters, searchText, showConfigurationMethods,}: TestListProp
     }
 
     return (
-        <Paper sx={{overflow: "hidden"}}>
+        <Paper data-testid="tests-list" sx={{overflow: "hidden"}}>
             {/* Sticky header row — uses the same CELL_WIDTHS flex values as TestListRow */}
             <Box
                 sx={{
@@ -355,19 +359,19 @@ const TestList = ({filters, searchText, showConfigurationMethods,}: TestListProp
                     fontWeight: 500
                 }}
             >
-                <Box sx={{...cellSx(CELL_WIDTHS.status), alignContent: "center"}}>
+                <Box data-testid="tests-header-status" sx={{...cellSx(CELL_WIDTHS.status), alignContent: "center"}}>
                     Status ({statusCount})
                 </Box>
                 <Box sx={{...cellSx(CELL_WIDTHS.runIndex), alignContent: "center"}}>
                     <TableSort orderBy={orderBy} orderDirection={orderDirection} onRequestSort={handleRequestSort} headerProperty="runIndex" label="Run Index"/>
                 </Box>
-                <Box sx={{...cellSx(CELL_WIDTHS.class), alignContent: "center"}}>
+                <Box data-testid="tests-header-class" sx={{...cellSx(CELL_WIDTHS.class), alignContent: "center"}}>
                     <TableSort orderBy={orderBy} orderDirection={orderDirection} onRequestSort={handleRequestSort} headerProperty="class" label={`Class (${classCount})`}/>
                 </Box>
                 <Box sx={{...cellSx(CELL_WIDTHS.startTime), alignContent: "center"}}>
                     <TableSort orderBy={orderBy} orderDirection={orderDirection} onRequestSort={handleRequestSort} headerProperty="startTime" label="Start Time"/>
                 </Box>
-                <Box sx={{...cellSx(CELL_WIDTHS.method), alignContent: "center"}}>
+                <Box data-testid="tests-header-method" sx={{...cellSx(CELL_WIDTHS.method), alignContent: "center"}}>
                     <TableSort orderBy={orderBy} orderDirection={orderDirection} onRequestSort={handleRequestSort} headerProperty="method" label={`Method (${filteredMethodDetails.length})`}/>
                 </Box>
             </Box>

@@ -52,6 +52,7 @@ const ErrorDetailsTab = () => {
     const methodDetail = useOutletContext<MethodDetails | undefined>();
     const theme = useTheme();
     const [stackTraceCopiedSnackbarOpen, setStackTraceCopiedSnackbarOpen] = useState(false);
+    const [stackTraceCopyFailed, setStackTraceCopyFailed] = useState(false);
 
     const errorDetails = useMemo<ErrorDetail[]>(() => {
         if (!methodDetail) {
@@ -78,12 +79,14 @@ const ErrorDetailsTab = () => {
             .join("\n");
     };
 
-    const copyStackTraceToClipboard = async (stackTrace: StackTraceCause[] = []) => {
-        await navigator.clipboard.writeText(composeStackTraceText(stackTrace));
-    };
-
     const handleCopyStackTrace = async (stackTrace: StackTraceCause[] = []) => {
-        await copyStackTraceToClipboard(stackTrace);
+        // navigator.clipboard is undefined in insecure contexts (e.g. file:// or plain HTTP)
+        try {
+            await navigator.clipboard.writeText(composeStackTraceText(stackTrace));
+            setStackTraceCopyFailed(false);
+        } catch {
+            setStackTraceCopyFailed(true);
+        }
         setStackTraceCopiedSnackbarOpen(true);
     };
 
@@ -102,12 +105,14 @@ const ErrorDetailsTab = () => {
                     return (
                         <ReportCard
                             key={`${errorDetail.failureAspect.identifier}-${index}`}
+                            testId="error-details-card"
+                            headerTestId="error-details-header"
                             sxCard={{boxShadow: 4}}
                             sxHeader={theme.custom.errorDetails.cardHeader(statusColor)}
                             sxContent={{p: 2}}
                             label={(
                                 <Box>
-                                    <Typography variant="h5" sx={theme.custom.errorDetails.title}>
+                                    <Typography data-testid="error-details-title" variant="h5" sx={theme.custom.errorDetails.title}>
                                         {errorDetail.failureAspect.relevantCause?.className
                                             ? `${classNameConverter(errorDetail.failureAspect.relevantCause.className, ClassName.simpleName)}: `
                                             : ""}
@@ -118,12 +123,12 @@ const ErrorDetailsTab = () => {
                                 </Box>
                             )}
                             details={(
-                                <>
+                                <Box data-testid="error-details-origin">
                                     <Typography variant="subtitle2" sx={theme.custom.errorDetails.detailsTitle} color="text.secondary">
                                         Origin ({scriptSource?.fileName ?? "unknown"})
                                     </Typography>
                                     <CodeView source={scriptSource}/>
-                                </>
+                                </Box>
                             )}
                             content={(
                                 <>
@@ -139,7 +144,7 @@ const ErrorDetailsTab = () => {
                                             <ContentCopyIcon fontSize="small"/>
                                         </IconButton>
                                     </Stack>
-                                    <Stack>
+                                    <Stack data-testid="error-details-stacktrace">
                                         {stackTrace.map((cause, causeIndex) => {
                                             const stackTraceElements = cause.stackTraceElements ?? [];
                                             const stackTraceSource = {
@@ -151,8 +156,8 @@ const ErrorDetailsTab = () => {
                                             };
 
                                             return (
-                                                <Accordion key={`cause-${causeIndex}`} disableGutters>
-                                                    <AccordionSummary expandIcon={<ExpandMoreIcon/>}>
+                                                <Accordion key={`cause-${causeIndex}`} data-testid="error-details-stacktrace-cause" disableGutters>
+                                                    <AccordionSummary data-testid="error-details-stacktrace-expand" expandIcon={<ExpandMoreIcon/>}>
                                                     <Typography variant="body2" sx={theme.custom.errorDetails.stackCauseTitle}>
                                                             {cause.className
                                                                 ? classNameConverter(cause.className, ClassName.simpleName)
@@ -181,7 +186,9 @@ const ErrorDetailsTab = () => {
             </Stack>
             <ReportSnackbar
                 open={stackTraceCopiedSnackbarOpen}
-                text="Stacktrace copied to clipboard"
+                text={stackTraceCopyFailed
+                    ? "Copying is not available here. Open the report via HTTPS or localhost."
+                    : "Stacktrace copied to clipboard"}
                 onClose={() => setStackTraceCopiedSnackbarOpen(false)}
             />
         </>

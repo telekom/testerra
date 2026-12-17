@@ -82,6 +82,7 @@ const LazyVideo = ({fileId}: LazyVideoProps) => {
 
     return (
         <video
+            data-testid="video-player"
             ref={videoRef}
             controls
             preload="metadata"

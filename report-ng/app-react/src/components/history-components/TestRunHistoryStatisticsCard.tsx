@@ -68,6 +68,7 @@ const TestRunHistoryStatisticsCard = ({histStatistics, sx}: TestRunStatisticsPro
             averageRunDuration={averageRunDuration}
             recentChanges={recentChanges}
             sx={sx}
+            testId="history-statistics"
         />
     );
 };

@@ -15,6 +15,7 @@ interface HistoryStatisticsCardProps {
     recentChanges?: boolean;
     flakiness?: number;
     sx?: SxProps<Theme>;
+    testId?: string;
 }
 
 const HistoryStatisticsCard = ({
@@ -23,20 +24,22 @@ const HistoryStatisticsCard = ({
     recentChanges,
     flakiness,
     sx,
+    testId,
 }: HistoryStatisticsCardProps) => (
     <ReportCard
         label="History statistics"
+        testId={testId}
         sxCard={sx}
         content={(
             <List dense sx={{py: 0}}>
-                <ListItem>
+                <ListItem data-testid="history-stat" data-stat-name="Total runs">
                     <ListItemIcon><BarChartIcon/></ListItemIcon>
                     <ListItemText
                         primary={<Typography>{totalRunCount}</Typography>}
                         secondary="Total runs"
                     />
                 </ListItem>
-                <ListItem>
+                <ListItem data-testid="history-stat" data-stat-name="Average run duration">
                     <ListItemIcon><AvTimerIcon/></ListItemIcon>
                     <ListItemText
                         primary={<Typography>{formatDuration(averageRunDuration)}</Typography>}
@@ -44,7 +47,7 @@ const HistoryStatisticsCard = ({
                     />
                 </ListItem>
                 {recentChanges !== undefined && (
-                    <ListItem>
+                    <ListItem data-testid="history-stat" data-stat-name="Run comparison">
                         <ListItemIcon>
                             {recentChanges ? <PublishedWithChangesIcon/> : <DoneAllIcon/>}
                         </ListItemIcon>
@@ -56,6 +59,8 @@ const HistoryStatisticsCard = ({
                 )}
                 {flakiness !== undefined && (
                     <ListItem
+                        data-testid="history-stat"
+                        data-stat-name="Flakiness"
                         secondaryAction={<InfoTooltip text="Flakiness indicates how often the status changed. Higher values suggest instability. Older runs contribute less to the final calculation."/>}
                     >
                         <ListItemIcon><FlakyIcon/></ListItemIcon>

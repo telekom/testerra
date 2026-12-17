@@ -160,32 +160,12 @@ public class DashBoardPageTest extends AbstractReportTest {
         Assert.assertEquals(dashboardList, failureAspectsList.subList(0, 3), "Shown Top failure aspects on 'ReportDashBoardPage' and 'FailureAspectsPage' are the same");
     }
 
-
-    /***********/
-
-
-//    @Test(dataProviderClass = TestDataProvider.class, dataProvider = "dataProviderForDashBoardTestStates")
-//    public void testT08_barChartFilterHovering(Status status) {
-//        TestStep.begin("Navigate to dashboard page.");
-//        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnGeneralReport(WEB_DRIVER_MANAGER.getWebDriver());
-//
-//        TestStep.begin("Check whether each test status displays the correct test classes.");
-//        reportDashBoardPage.assertNumbersChartContainsTestState(status);
-//
-//        TestStep.begin("Show corresponding bars to test state");
-//        reportDashBoardPage = reportDashBoardPage.clickTestResult(status);
-//
-//        TestStep.begin("Check whether hovering above a bar in barchart let a popup appear with correct content");
-//        reportDashBoardPage.assertPopupWhileHoveringWithCorrectContent(status);
-//    }
-
-
     @Test
-    public void testT13_historyChartLayout() {
+    public void testT09_historyChartLayout() {
         TestStep.begin("Navigate to dashboard page.");
         ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnHistoryReport(WEB_DRIVER_MANAGER.getWebDriver());
 
         TestStep.begin("Check if the layout of the history chart is correct");
-        reportDashBoardPage.assertHistoryChartMatchesScreenshot(3.0);
+        reportDashBoardPage.assertHistoryChartMatchesScreenshot(2.0);
     }
 }

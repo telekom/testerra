@@ -20,36 +20,29 @@
  *
  */
 
-package io.testerra.report.test.report_test.methodpages;
+package io.testerra.report.test.report_test.sidebarpages;
 
 import eu.tsystems.mms.tic.testframework.report.model.steps.TestStep;
-
-import io.testerra.report.test.pages.report.methodReport.ReportBrowserInfoTab;
+import io.testerra.report.test.AbstractReportTest;
+import io.testerra.report.test.TestDataProvider;
+import io.testerra.report.test.pages.ReportSidebarPageType;
+import io.testerra.report.test.pages.report.sideBarPages.ReportDashBoardPage;
+import io.testerra.report.test.pages.report.sideBarPages.ReportThreadsPage;
 import org.testng.annotations.Test;
 
-import io.testerra.report.test.AbstractReportTest;
-import io.testerra.report.test.pages.ReportSidebarPageType;
-import io.testerra.report.test.pages.report.methodReport.ReportDetailsTab;
-import io.testerra.report.test.pages.report.sideBarPages.ReportDashBoardPage;
-import io.testerra.report.test.pages.report.sideBarPages.ReportTestsPage;
+public class ThreadsPageTest extends AbstractReportTest {
 
-public class ReportBrowserInfoTabTest extends AbstractReportTest {
-
-    @Test
-    public void testT01_checkDisplayedBrowserInfoGotContent() {
-        String preTestWithBrowserInfoTab = "test_Failed_WithScreenShot";
-        String usedBrowser = "Chrome";
-
+    @Test(dataProviderClass = TestDataProvider.class, dataProvider = "dataProviderForDifferentTestMethodForEachStatus")
+    public void testT01_checkSearchForMethodsSelectionWorksCorrectly(String method) {
         TestStep.begin("Navigate to dashboard page.");
         ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnGeneralReport(WEB_DRIVER_MANAGER.getWebDriver());
 
-        TestStep.begin("Navigate to tests page.");
-        ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
+        TestStep.begin("Navigate to threads page.");
+        ReportThreadsPage reportThreadsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.THREADS, ReportThreadsPage.class);
 
-        TestStep.begin("Navigate to method browser info page and check for correct content");
-        reportTestsPage = reportTestsPage.clickConfigurationMethodsSwitch();
-        ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(preTestWithBrowserInfoTab);
-        ReportBrowserInfoTab reportBrowserInfoTab = reportDetailsTab.navigateToBrowserInfoTab();
-        reportBrowserInfoTab.validateBrowser(usedBrowser);
+        TestStep.begin("Select method in the method filter and check that it is highlighted in the thread chart.");
+        reportThreadsPage = reportThreadsPage.selectMethod(method);
+        reportThreadsPage.assertMethodHighlighted(method);
     }
+
 }

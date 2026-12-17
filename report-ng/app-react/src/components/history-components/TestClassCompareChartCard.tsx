@@ -378,9 +378,16 @@ const TestClassCompareChartCard = ({historyStatistics, selectedClass, selectedSt
     return (
         <ReportCard
             label={cardTitle}
+            testId="classes-history-card"
+            headerTestId="classes-history-headline"
             sxCard={{height: cardHeight}}
             content={hasHistory ? (
                 <Box ref={chartContainerRef}
+                     data-testid="classes-history-chart"
+                     data-row-count={rowIds.length}
+                     data-row-names={rowIds.map(id => classNames.get(id) ?? id).join("|")}
+                     data-selected-class={selectedClass ? (classNames.get(selectedClass) ?? selectedClass) : ""}
+                     data-selected-status={selectedStatus ?? ""}
                      sx={{height: "100%", display: "flex", flexDirection: "column", overflowX: "auto", pt: 1}}>
                     <Echart
                         ref={chartRef}

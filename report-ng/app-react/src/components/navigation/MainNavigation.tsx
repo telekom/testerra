@@ -135,7 +135,7 @@ const MainNavigation = () => {
                 </List>
                 <Divider/>
                 <List>
-                    <ListItem disablePadding>
+                    <ListItem disablePadding data-testid="menu-print report">
                         <ListItemButton onClick={() => {
                             setMobileOpen(false);
                             setPrintDialogOpen(true);

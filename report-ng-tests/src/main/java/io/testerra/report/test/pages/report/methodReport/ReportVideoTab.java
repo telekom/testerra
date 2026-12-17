@@ -31,14 +31,11 @@ import org.openqa.selenium.WebDriver;
 public class ReportVideoTab extends AbstractReportMethodPage {
 
     @Check
-    private final UiElement videoCard = tabPagesContent.find(By.tagName("mdc-card"));
-    private final UiElement headline = videoCard.find(By.xpath("//*[contains(@class, 'card-headline') and contains(text(),'Session')]"));
+    private final UiElement sessionCards = tabPagesContent.find(By.xpath(".//*[@data-testid='video-session']"));
+    private final UiElement id = sessionCards.find(By.xpath(".//*[@data-testid='video-session-id']"));
+    private final UiElement browser = sessionCards.find(By.xpath(".//*[@data-testid='video-browser']"));
     @Check
-    private final UiElement id = videoCard.find(By.xpath("//a[contains(@href, 'browser-info')]"));
-    @Check
-    private final UiElement browser = videoCard.find(By.xpath("//li[./span[contains(text(), 'Browser')]]"));
-    @Check
-    private final UiElement video = videoCard.find(By.xpath("//video"));
+    private final UiElement video = sessionCards.find(By.xpath(".//*[@data-testid='video-player']"));
 
     public ReportVideoTab(WebDriver driver) {
         super(driver);
@@ -48,7 +45,7 @@ public class ReportVideoTab extends AbstractReportMethodPage {
         this.browser.assertThat().text().isContaining(browser);
     }
 
-    public void checkFirstId(String sessionId){
+    public void checkFirstId(String sessionId) {
         this.id.assertThat().text().isContaining(sessionId);
     }
 }

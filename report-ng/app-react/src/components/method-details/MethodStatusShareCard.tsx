@@ -27,6 +27,7 @@ const MethodStatusShareCard = ({methodHistoryStatistics, sx}: MethodStatusShareC
             statusData={statusData}
             tooltipText="Displays the distribution of statuses across all executions of this method"
             sx={sx}
+            testId="method-status-share"
         />
     );
 };

@@ -36,7 +36,7 @@ import io.testerra.report.test.pages.report.sideBarPages.ReportDashBoardPage;
 import io.testerra.report.test.pages.report.sideBarPages.ReportTestsPage;
 import io.testerra.report.test.pages.utils.TestData;
 
-public class ReportDetailsTabTest extends AbstractReportTest {
+public class MethodDetailsTabTest extends AbstractReportTest {
 
     @Test(dataProviderClass = TestDataProvider.class, dataProvider = "dataProviderForPreTestMethodsWithFailureAspect")
     public void testT01_checkFailureAspectContainsCorrectStatus(TestData data) {
@@ -50,8 +50,8 @@ public class ReportDetailsTabTest extends AbstractReportTest {
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
 
         TestStep.begin("Check whether the displayed test state corresponds to each method");
-        reportTestsPage = reportTestsPage.selectTestStatus(status);
         reportTestsPage = reportTestsPage.clickConfigurationMethodsSwitch();
+        reportTestsPage = reportTestsPage.search(method);
 
         ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(method, status);
         reportDetailsTab.assertPageIsValid();
@@ -70,7 +70,7 @@ public class ReportDetailsTabTest extends AbstractReportTest {
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
 
         TestStep.begin("Select passed status and check target tab for non-failure-aspects methods");
-        reportTestsPage = reportTestsPage.selectTestStatus(Status.PASSED);
+        reportTestsPage = reportTestsPage.search(methodName);
 
         ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(methodName);
         reportDetailsTab.assertTestMethodContainsCorrectFailureAspect(expectedFailureAspect);
@@ -122,7 +122,8 @@ public class ReportDetailsTabTest extends AbstractReportTest {
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
 
         TestStep.begin("Check for each failed test method whether it contains a valid failure aspect");
-        reportTestsPage.selectTestStatus(Status.SKIPPED);
+//        reportTestsPage = reportTestsPage.selectTestStatus(Status.SKIPPED);
+        reportTestsPage = reportTestsPage.search(method);
 
         ReportDetailsTab reportMethodPage = reportTestsPage.navigateToDetailsTab(method);
         reportMethodPage.assertSkippedTestContainsCorrespondingFailureAspect();
@@ -135,13 +136,14 @@ public class ReportDetailsTabTest extends AbstractReportTest {
                 + "is not clickable at point";
 
         TestStep.begin("navigate to dashboard page.");
-        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnAdditionalReport(WEB_DRIVER_MANAGER.getWebDriver());
+        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnExtendedReport(WEB_DRIVER_MANAGER.getWebDriver());
 
         TestStep.begin("navigate to tests page.");
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
 
         TestStep.begin("verify html text is not rendered");
         reportTestsPage = reportTestsPage.selectTestStatus(Status.FAILED);
+        reportTestsPage = reportTestsPage.search(method);
         final ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(method);
 
         final String failureAspect = reportDetailsTab.getFailureAspect().waitFor().text().getActual();
@@ -159,13 +161,14 @@ public class ReportDetailsTabTest extends AbstractReportTest {
         final String method = "test_failInInnerClass";
 
         TestStep.begin("navigate to dashboard page.");
-        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnAdditionalReport(WEB_DRIVER_MANAGER.getWebDriver());
+        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnExtendedReport(WEB_DRIVER_MANAGER.getWebDriver());
 
         TestStep.begin("navigate to tests page.");
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
 
         TestStep.begin("verify page is complete");
         reportTestsPage = reportTestsPage.selectTestStatus(Status.FAILED);
+        reportTestsPage = reportTestsPage.search(method);
         final ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(method);
 
         reportDetailsTab.assertPageIsValid();

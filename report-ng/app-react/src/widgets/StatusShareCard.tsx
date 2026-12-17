@@ -17,9 +17,10 @@ interface StatusShareCardProps {
     statusData: StatusShareData[];
     tooltipText: string;
     sx?: SxProps<Theme>;
+    testId?: string;
 }
 
-const StatusShareCard = ({statusData, tooltipText, sx}: StatusShareCardProps) => {
+const StatusShareCard = ({statusData, tooltipText, sx, testId}: StatusShareCardProps) => {
     const chartOption = useMemo((): EChartsOption => ({
         grid: {
             top: 0,
@@ -99,6 +100,7 @@ const StatusShareCard = ({statusData, tooltipText, sx}: StatusShareCardProps) =>
     return (
         <ReportCard
             label="Status share"
+            testId={testId}
             tooltipText={tooltipText}
             sxCard={sx}
             content={statusData.length > 0 ? (

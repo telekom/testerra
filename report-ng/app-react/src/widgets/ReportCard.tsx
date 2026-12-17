@@ -34,6 +34,7 @@ export interface ReportCardProps {
     sxHeader?: SxProps<Theme>;
     sxContent?: SxProps<Theme>;
     testId?: string;
+    headerTestId?: string;
     tooltipText?: string;
 }
 
@@ -53,6 +54,7 @@ const ReportCard = ({
                         sxHeader,
                         sxContent,
                         testId,
+                        headerTestId,
                         tooltipText
                     }: ReportCardProps) => {
     const sections = [
@@ -81,7 +83,7 @@ const ReportCard = ({
               ]}>
             {label && (
                 <>
-                    <CardContent sx={[
+                    <CardContent data-testid={headerTestId} sx={[
                         ...cardContentStyles({pt: 1, pb: 1}),
                         ...cardContentStyles(sxHeader),
                     ]}>

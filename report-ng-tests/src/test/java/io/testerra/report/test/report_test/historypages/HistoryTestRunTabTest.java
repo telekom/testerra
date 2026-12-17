@@ -24,20 +24,26 @@ package io.testerra.report.test.report_test.historypages;
 import eu.tsystems.mms.tic.testframework.report.model.steps.TestStep;
 import io.testerra.report.test.AbstractReportTest;
 import io.testerra.report.test.pages.ReportSidebarPageType;
+import io.testerra.report.test.pages.report.historyPages.AbstractReportHistoryPage;
 import io.testerra.report.test.pages.report.historyPages.ReportTestRunTab;
 import io.testerra.report.test.pages.report.methodReport.ReportMethodHistoryTab;
 import io.testerra.report.test.pages.report.sideBarPages.ReportDashBoardPage;
 import org.testng.annotations.Test;
 
-public class ReportHistoryTestRunTabTest extends AbstractReportTest {
+public class HistoryTestRunTabTest extends AbstractReportTest {
 
-    @Test
-    public void testT01_testHistoryChartLayout() {
+    private ReportTestRunTab gotoTestRunTab() {
         TestStep.begin("Navigate to dashboard page.");
         ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnHistoryReport(WEB_DRIVER_MANAGER.getWebDriver());
 
         TestStep.begin("Navigate to history page.");
-        ReportTestRunTab reportHistoryTestRunTab = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.HISTORY, ReportTestRunTab.class);
+        AbstractReportHistoryPage historyPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.HISTORY, AbstractReportHistoryPage.class);
+        return historyPage.navigateToTestRunTab();
+    }
+
+    @Test
+    public void testT01_testHistoryChartLayout() {
+        ReportTestRunTab reportHistoryTestRunTab = gotoTestRunTab();
 
         TestStep.begin("Check if the layout of the history chart is correct.");
         reportHistoryTestRunTab.assertHistoryChartMatchesScreenshot(1.0);
@@ -46,12 +52,7 @@ public class ReportHistoryTestRunTabTest extends AbstractReportTest {
     @Test
     public void testT02_topFlakyTests() {
         String flakyTestName = "test_highFlakiness";
-
-        TestStep.begin("Navigate to dashboard page.");
-        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnHistoryReport(WEB_DRIVER_MANAGER.getWebDriver());
-
-        TestStep.begin("Navigate to history page.");
-        ReportTestRunTab reportHistoryTestRunTab = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.HISTORY, ReportTestRunTab.class);
+        ReportTestRunTab reportHistoryTestRunTab = gotoTestRunTab();
 
         TestStep.begin("Check the top flaky test.");
         String topFlakyTest = reportHistoryTestRunTab.getOrderListOfTopFlakyTests().get(0);
@@ -64,13 +65,9 @@ public class ReportHistoryTestRunTabTest extends AbstractReportTest {
 
     @Test
     public void testT03_historyStatistics() {
-        TestStep.begin("Navigate to dashboard page.");
-        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnHistoryReport(WEB_DRIVER_MANAGER.getWebDriver());
-
-        TestStep.begin("Navigate to history page.");
-        ReportTestRunTab reportHistoryTestRunTab = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.HISTORY, ReportTestRunTab.class);
+        ReportTestRunTab reportHistoryTestRunTab = gotoTestRunTab();
 
         TestStep.begin("Check history statistics.");
-        reportHistoryTestRunTab.checkStatistics("Total runs", "10");
+        reportHistoryTestRunTab.checkStatistics("Total runs", "11");
     }
 }

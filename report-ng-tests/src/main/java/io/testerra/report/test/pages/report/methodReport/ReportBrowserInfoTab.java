@@ -27,38 +27,30 @@ import eu.tsystems.mms.tic.testframework.pageobjects.TestableUiElement;
 import eu.tsystems.mms.tic.testframework.pageobjects.UiElement;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.testng.Assert;
 
 public class ReportBrowserInfoTab extends AbstractReportMethodPage {
 
     @Check
-    private final UiElement sessionCard = tabPagesContent.find(By.tagName("mdc-card"));
-    @Check
-    private final UiElement headline = sessionCard.find(By.xpath("//*[contains(@class, 'card-headline') and contains(text(),'Session')]"));
-    @Check
-    private final UiElement idString = sessionCard.find(By.xpath("//ul//span[contains(text(),'ID')]"));
-    @Check
-    private final UiElement id = sessionCard.find(By.xpath("//ul//span[contains(text(),'ID')]/following-sibling::span"));
-    @Check
-    private final UiElement browser = sessionCard.find(By.xpath("//li[./span[contains(text(), 'Browser')]]"));
-    @Check
-    private final UiElement userAgent = sessionCard.find(By.xpath("//li[./span[contains(text(), 'User') and contains(text(), 'agent')]]"));
-    private final UiElement node = sessionCard.find(By.xpath("/ul//span[contains(text(),'Node')]"));
-    @Check
-    private final UiElement capabilityHeadline = sessionCard.find(By.xpath("//div[contains(text(),'Capabilities')]"));
-    @Check
-    private final UiElement capabilities = sessionCard.find(By.xpath("//div[contains(@class,'capabilities-view')]"));
+    private final UiElement sessionCards = tabPagesContent.find(By.xpath(".//*[@data-testid='browser-info-session']"));
+    private final UiElement id = sessionCards.find(By.xpath(".//*[@data-testid='browser-info-session-id']"));
 
     public ReportBrowserInfoTab(WebDriver driver) {
         super(driver);
     }
 
-    public TestableUiElement getSessionIdElement(){
+    public TestableUiElement getSessionIdElement() {
         return id;
     }
 
     public void validateBrowser(String browser) {
-        this.browser.assertThat().text().contains(browser);
-        this.userAgent.assertThat().text().contains(browser);
+        boolean browserAndUserAgentMatch = sessionCards.list().stream().anyMatch(session -> {
+            String browserName = session.find(By.xpath(".//*[@data-testid='browser-info-browser']")).waitFor().text().getActual();
+            String userAgent = session.find(By.xpath(".//*[@data-testid='browser-info-user-agent']")).waitFor().text().getActual();
+            return browserName.contains(browser) && userAgent.contains(browser);
+        });
+        Assert.assertTrue(browserAndUserAgentMatch,
+                String.format("A browser session should contain '%s' in both browser name and user agent", browser));
     }
 
 

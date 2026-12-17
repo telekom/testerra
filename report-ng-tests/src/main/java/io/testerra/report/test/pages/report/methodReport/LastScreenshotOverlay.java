@@ -10,11 +10,11 @@ import org.openqa.selenium.WebDriver;
 public class LastScreenshotOverlay extends Page {
 
     @Check
-    private final UiElement overlayContainer = find(By.xpath("//mdc-dialog"));
+    private final UiElement overlayContainer = find(By.xpath("//*[@data-testid='screenshot-modal']"));
     @Check
-    private final UiElement screenshotPathElement = overlayContainer.find(By.xpath("//li[./span[text()='PageSource']]/a"));
+    private final UiElement screenshotImage = overlayContainer.find(By.xpath(".//*[@data-testid='screenshot-modal-image']"));
 
-    private final UiElement nextScreenshotButton = overlayContainer.find(By.xpath("//button[@icon='keyboard_arrow_right']"));
+    private final UiElement nextScreenshotButton = overlayContainer.find(By.xpath(".//*[@data-testid='screenshot-modal-next']"));
 
     public LastScreenshotOverlay(WebDriver webDriver) {
         super(webDriver);
@@ -26,7 +26,7 @@ public class LastScreenshotOverlay extends Page {
     }
 
     public String getPathToScreenshot() {
-        return screenshotPathElement.expect().text().getActual();
+        return screenshotImage.expect().attribute("src").getActual();
     }
 
     public void assertSingleScreenshot() {

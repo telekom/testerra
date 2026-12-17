@@ -59,6 +59,7 @@ export default function TabNavigation({ tabs, withTopPadding = true }: TabNaviga
                     {tabs.map((tab) => (
                         <Tab
                             key={tab.label}
+                            data-testid={`tab-${getTabBaseRoute(tab.route)}`}
                             label={tab.count !== undefined ? `${tab.label} (${tab.count})` : tab.label}
                             icon={tab.icon}
                             iconPosition="start"

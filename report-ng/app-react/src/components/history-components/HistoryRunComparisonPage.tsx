@@ -52,6 +52,7 @@ const HistoryRunComparisonPage = () => {
                         label="Compare latest run with"
                         value={selectedRun.historyIndex}
                         onChange={setSelectedHistoryIndex}
+                        testId="run-comparison-select"
                         menuItems={availableRuns.map(run => ({
                             value: run.historyIndex,
                             label: `Run ${run.historyIndex} (${formatDate(run.historyAggregate.executionContext?.contextValues?.startTime, "long")})`,
@@ -62,12 +63,14 @@ const HistoryRunComparisonPage = () => {
                 <Grid size={{xs: 12, lg: 6}}>
                     <RunCompareStatisticsCard
                         label="Selected run"
+                        testId="run-compare-selected-run"
                         runStatistics={selectedRun}
                     />
                 </Grid>
                 <Grid size={{xs: 12, lg: 6}}>
                     <RunCompareStatisticsCard
                         label="Latest run"
+                        testId="run-compare-latest-run"
                         runStatistics={currentRun}
                     />
                 </Grid>

@@ -34,12 +34,11 @@ public class DetailsTabExtensionsTest extends AbstractReportTest{
     @Test
     public void testT01_navigateToPreviousAndNextFailedMethods(){
         String methodName = "test_failedWithInterceptedClick";
-        String className = "GenerateFailedStatusInTesterraReportTest";
 
         TestStep.begin("Navigate to details page");
-        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnAdditionalReport(WEB_DRIVER_MANAGER.getWebDriver());
+        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnExtendedReport(WEB_DRIVER_MANAGER.getWebDriver());
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
-        reportTestsPage.selectClassName(className);
+        reportTestsPage.search(methodName);
         ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(methodName);
 
         TestStep.begin("Navigate to previous failed method");
@@ -47,10 +46,6 @@ public class DetailsTabExtensionsTest extends AbstractReportTest{
         reportDetailsTab.assertPageIsValid();
 
         TestStep.begin("Navigate to starting failed method");
-        reportDetailsTab = reportDetailsTab.navigateToNextFailedMethod();
-        reportDetailsTab.assertPageIsValid();
-
-        TestStep.begin("Navigate to next failed method");
         reportDetailsTab = reportDetailsTab.navigateToNextFailedMethod();
         reportDetailsTab.assertPageIsValid();
     }

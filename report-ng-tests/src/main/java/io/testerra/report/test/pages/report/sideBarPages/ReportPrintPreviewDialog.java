@@ -8,17 +8,15 @@ import org.openqa.selenium.WebDriver;
 
 public class ReportPrintPreviewDialog extends AbstractReportPage {
     @Check
-    private final UiElement iFrame = find(By.xpath("//mdc-dialog//mdc-layout-grid-cell//iframe"));
+    private final UiElement printDialog = find(By.xpath("//*[@data-testid = 'print-dialog']"));
     @Check
-    private final UiElement iFrameTitle = iFrame.find(By.xpath("//mdc-top-app-bar//mdc-top-app-bar-title"));
+    private final UiElement dialogTitle = printDialog.find(By.xpath(".//*[@data-testid = 'print-dialog-title']"));
 
     public ReportPrintPreviewDialog(WebDriver driver) {
         super(driver);
     }
 
-    public void checkIFrameTitle(){
-        throw new RuntimeException("Implement me");
-//        String titleText = title.expect().text().getActual();
-//        iFrameTitle.expect().text().isContaining(titleText);
+    public void assertPreviewTitle() {
+        dialogTitle.expect().text().contains("Print Preview").is(true);
     }
 }

@@ -384,6 +384,14 @@ const ThreadsPage = () => {
         return !seriesData.some(entry => matchesActiveFilters(entry.value));
     }, [preparedTimeline.options, activeFilters, matchesActiveFilters]);
 
+    // The chart is rendered on a canvas, so the highlighted method names are exposed as data attribute for E2E tests.
+    const highlightedMethodNames = useMemo((): string[] => {
+        if (!activeFilters.isActive) return [];
+        const seriesData = (preparedTimeline.options?.series as CustomSeriesOption[])?.[0]?.data as TimelineEntry[] | undefined;
+        if (!seriesData) return [];
+        return [...new Set(seriesData.filter(entry => matchesActiveFilters(entry.value)).map(entry => entry.value[3]))];
+    }, [preparedTimeline.options, activeFilters, matchesActiveFilters]);
+
     // Zooms the chart to the time range of the filtered entries.
     // Opacity changes are handled separately in chartOptions (immutable, reactive),
     // so this function only handles the zoom dispatching
@@ -445,25 +453,29 @@ const ThreadsPage = () => {
             <Stack spacing={2}>
                 <Grid container spacing={2}>
                     <Grid size={2}>
-                        <StatusSelectInput label="Status"
-                                           selectedStatuses={filters.status ?? []}
-                                           onChange={(newStatuses) => setFilter("status", newStatuses)}
-                                           menuItems={statusMenuItems}/>
+                        <Box data-testid="threads-status-filter">
+                            <StatusSelectInput label="Status"
+                                               selectedStatuses={filters.status ?? []}
+                                               onChange={(newStatuses) => setFilter("status", newStatuses)}
+                                               menuItems={statusMenuItems}/>
+                        </Box>
                     </Grid>
 
                     <Grid size={3}>
-                        <MultiSelectInput label="Class"
-                                          values={filters.class ?? []}
-                                          onChange={(newClasses) => setFilter("class", newClasses)}
-                                          menuItems={classMenuItems}
-                                          renderValue={(selected: string[]) => {
-                                              if (!selected?.length) return "";
-                                              if (selected.length === 1) return "1 class selected";
-                                              return `${selected.length} classes selected`;
-                                          }}/>
+                        <Box data-testid="threads-class-filter">
+                            <MultiSelectInput label="Class"
+                                              values={filters.class ?? []}
+                                              onChange={(newClasses) => setFilter("class", newClasses)}
+                                              menuItems={classMenuItems}
+                                              renderValue={(selected: string[]) => {
+                                                  if (!selected?.length) return "";
+                                                  if (selected.length === 1) return "1 class selected";
+                                                  return `${selected.length} classes selected`;
+                                              }}/>
+                        </Box>
                     </Grid>
 
-                    <Grid size="grow">
+                    <Grid size="grow" data-testid="threads-method-filter">
                         <Autocomplete
                             multiple
                             disableCloseOnSelect
@@ -503,14 +515,18 @@ const ThreadsPage = () => {
                     <Grid size={12}>
                         <ReportCard
                             label=""
+                            testId="threads-chart-card"
                             content={
                                 <>
                                     {chartOptions ? (
-                                        <Echart ref={chartRef} option={chartOptions}
-                                                onEvents={{click: handleChartClick}}
-                                                notMerge={true}
-                                                autoResize={true} height={preparedTimeline.cardHeight}
-                                                onChartReady={dispatchZoom}/>
+                                        <Box data-testid="threads-chart"
+                                             data-highlighted-methods={JSON.stringify(highlightedMethodNames)}>
+                                            <Echart ref={chartRef} option={chartOptions}
+                                                    onEvents={{click: handleChartClick}}
+                                                    notMerge={true}
+                                                    autoResize={true} height={preparedTimeline.cardHeight}
+                                                    onChartReady={dispatchZoom}/>
+                                        </Box>
                                     ) : (
                                         <Box sx={{p: 2, textAlign: 'center', color: 'text.secondary'}}>
                                             Loading chart data...

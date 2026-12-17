@@ -62,33 +62,39 @@ const TestsPage = () => {
                 columns={12}
             >
                 <Grid size={2}>
-                    <StatusSelectInput label="Status" selectedStatuses={selectedStatuses}
-                                       onChange={(newStatuses) => setFilter("status", newStatuses)}
-                                       menuItems={statusMenuItems}/>
+                    <Box data-testid="tests-status-filter">
+                        <StatusSelectInput label="Status" selectedStatuses={selectedStatuses}
+                                           onChange={(newStatuses) => setFilter("status", newStatuses)}
+                                           menuItems={statusMenuItems}/>
+                    </Box>
                 </Grid>
                 <Grid size={3}>
-                    <MultiSelectInput label="Class"
-                                      values={selectedClasses}
-                                      onChange={(newClasses) => setFilter("class", newClasses)}
-                                      menuItems={classMenuItems}
-                                      renderValue={(selected: string[]) => {
-                                          if (!selected?.length) return "";
-                                          if (selected.length === 1) return "1 class selected";
-                                          return `${selected.length} classes selected`;
-                                      }}/>
+                    <Box data-testid="tests-class-filter">
+                        <MultiSelectInput label="Class"
+                                          values={selectedClasses}
+                                          onChange={(newClasses) => setFilter("class", newClasses)}
+                                          menuItems={classMenuItems}
+                                          renderValue={(selected: string[]) => {
+                                              if (!selected?.length) return "";
+                                              if (selected.length === 1) return "1 class selected";
+                                              return `${selected.length} classes selected`;
+                                          }}/>
+                    </Box>
                 </Grid>
                 <Grid size={5}>
-                    <SearchInput
-                        currentTexts={filters.customText ?? []}
-                        onConfirm={(newTexts) => {
-                            setFilter("customText", newTexts);
-                            setSearchText("");
-                        }}
-                        onSearchTextChange={setSearchText}
-                    />
+                    <Box data-testid="tests-search-filter">
+                        <SearchInput
+                            currentTexts={filters.customText ?? []}
+                            onConfirm={(newTexts) => {
+                                setFilter("customText", newTexts);
+                                setSearchText("");
+                            }}
+                            onSearchTextChange={setSearchText}
+                        />
+                    </Box>
                 </Grid>
                 <Grid size={2} sx={{alignContent: "center"}}>
-                    <Stack direction="row" sx={{alignItems: "center"}}>
+                    <Stack direction="row" sx={{alignItems: "center"}} data-testid="tests-configuration-switch">
                         <Switch checked={configurationMethodsChecked}
                                 onChange={handleConfigurationMethodsChecked}/>
                         <Typography variant="body2">Show configuration methods</Typography>

@@ -101,6 +101,7 @@ const HistoryTestClassesPage = () => {
                         <Grid size={{xs: 12, sm: 6, lg: 3}}>
                             <SelectInput
                                 label="Class"
+                                testId="classes-history-class-select"
                                 value={classFilterValue}
                                 onChange={selectClass}
                                 menuItems={classMenuItems}
@@ -109,6 +110,7 @@ const HistoryTestClassesPage = () => {
                         <Grid size={{xs: 12, sm: 6, lg: 2}}>
                             <SelectInput
                                 label="Status"
+                                testId="classes-history-status-select"
                                 value={statusFilterValue}
                                 onChange={value => updateFilters(selectedClass, value)}
                                 menuItems={statusMenuItems}

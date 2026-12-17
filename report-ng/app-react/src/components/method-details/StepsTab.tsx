@@ -40,7 +40,7 @@ const StepsTab = () => {
 
     return (
         <Stack spacing={2}>
-            <StepsGraphCard methodDetail={methodDetail} sx={theme.mixins.cardHeight(3)}/>
+            <StepsGraphCard methodDetail={methodDetail} sx={theme.mixins.cardHeight(2)}/>
             <StepsViewCard methodDetail={methodDetail}/>
         </Stack>
     );

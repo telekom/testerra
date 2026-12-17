@@ -108,7 +108,7 @@ const StepsGraphCard = ({methodDetail, sx}: StepsGraphCardProps) => {
                     },
                     {
                         type: "circle" as const,
-                        shape: {cx: x + DOT_SIZE / 2, cy: start[1], r: DOT_SIZE / 2},
+                        shape: {cx: x + DOT_SIZE / 2 + 2, cy: start[1], r: DOT_SIZE / 2},
                         style: {fill: dotColor},
                     },
                     {

@@ -84,19 +84,15 @@ const CommonDetailsCard = ({methodDetails, sx, previousDetail, nextDetail}: Comm
                         {methodDetails.failsAnnotation && (
                             <Stack data-testid="method-details-fails" direction="row" spacing={1} sx={theme.custom.generalDetails.failsStack}>
                                 <StatusChip status={ResultStatusType.FAILED_EXPECTED} label="@Fails"/>
-                                {methodDetails.methodContext.resultStatus == ResultStatusType.FAILED_EXPECTED && (
-                                    <>
-                                        {methodDetails.failsAnnotation.description && (
-                                            <Typography
-                                                variant="body2">{methodDetails.failsAnnotation.description}</Typography>
-                                        )}
-                                        {methodDetails.failsAnnotation.ticketString && (
-                                            <Typography variant="body2">
-                                                Ticket: {methodDetails.failsAnnotation.ticketString}
-                                            </Typography>
-                                        )}
-                                    </>
-                                )}
+                                    {methodDetails.failsAnnotation.description && (
+                                        <Typography
+                                            variant="body2">{methodDetails.failsAnnotation.description}</Typography>
+                                    )}
+                                    {methodDetails.failsAnnotation.ticketString && (
+                                        <Typography variant="body2">
+                                            Ticket: {methodDetails.failsAnnotation.ticketString}
+                                        </Typography>
+                                    )}
                                 {methodDetails.methodContext.resultStatus !== ResultStatusType.FAILED_EXPECTED && methodDetails.failsAnnotation.validator && (
                                     <Stack spacing={0}>
                                         <Typography variant="body2">Your conditions for Expected fails were not

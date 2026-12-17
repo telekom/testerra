@@ -192,145 +192,163 @@ const StepsViewCard = ({methodDetail}: StepsViewCardProps) => {
 
     return (
         <>
-            <ReportCard label={null} sxContent={{py: 2}} content={
-            <Box data-testid="steps-tab" sx={theme.custom.steps.listContainer}>
-                <Stack
-                    sx={theme.custom.steps.timelineContainer}
-                >
-                    {groupedSteps.map((testStep, stepIndex) => {
-                        const stepNumber = stepIndex + 1;
-                        return (
-                            <Box
-                                key={`step-${stepIndex}`}
-                                data-testid="steps-step"
-                                sx={theme.custom.steps.stepContainer}
-                            >
-                                <Typography
-                                    variant="h5"
-                                    id={`step${stepNumber}`}
-                                    sx={theme.custom.steps.stepNumber}
-                                >
-                                    {stepNumber} {testStep.name}
-                                </Typography>
-                                {(testStep.actions ?? []).map((action, actionIndex) => (
+            <ReportCard
+                label={null}
+                sxContent={{py: 2}}
+                content={
+                    <Box data-testid="steps-tab"
+                         sx={theme.custom.steps.listContainer}>
+                        <Stack
+                            sx={theme.custom.steps.timelineContainer}
+                        >
+                            {groupedSteps.map((testStep, stepIndex) => {
+                                const stepNumber = stepIndex + 1;
+                                return (
                                     <Box
-                                        key={`step-${stepIndex}-action-${actionIndex}`}
-                                        data-testid="steps-action"
-                                        sx={theme.custom.steps.actionContainer}
+                                        key={`step-${stepIndex}`}
+                                        data-testid="steps-step"
+                                        sx={theme.custom.steps.stepContainer}
                                     >
                                         <Typography
-                                            variant="body1"
-                                            sx={theme.custom.steps.actionLabel}
+                                            variant="h5"
+                                            id={`step${stepNumber}`}
+                                            sx={theme.custom.steps.stepNumber}
                                         >
-                                            {stepNumber}.{actionIndex + 1} {action.name}
-                                            <br/>
-                                            <Typography
-                                                component="span"
-                                                variant="body2"
-                                                color="text.secondary"
-                                                title={formatDate(action.timestamp, "long")}
-                                            >
-                                                {formatDate(action.timestamp, "long")}
-                                            </Typography>
+                                            {stepNumber} {testStep.name}
                                         </Typography>
-                                        <Stack
-                                            sx={theme.custom.steps.actionGroupContainer}
-                                            spacing={3}
-                                        >
-                                            {(action.groups ?? []).map((group, groupIndex) => (
-                                                <Box
-                                                    key={`step-${stepIndex}-action-${actionIndex}-group-${groupIndex}`}
-                                                    sx={theme.custom.steps.actionGroupItem}
+                                        {(testStep.actions ?? []).map((action, actionIndex) => (
+                                            <Box
+                                                key={`step-${stepIndex}-action-${actionIndex}`}
+                                                data-testid="steps-action"
+                                                sx={theme.custom.steps.actionContainer}
+                                            >
+                                                <Typography
+                                                    variant="body1"
+                                                    sx={theme.custom.steps.actionLabel}
                                                 >
-                                                    {group.errorContexts.map((errorContext, errorContextIndex) => (
-                                                        <Accordion
-                                                            key={`error-${stepIndex}-${actionIndex}-${groupIndex}-${errorContextIndex}`}
-                                                            disableGutters
-                                                            data-testid="steps-error-context"
-                                                            sx={theme.custom.steps.errorContextAccordion}
+                                                    {stepNumber}.{actionIndex + 1} {action.name}
+                                                    <br/>
+                                                    <Typography
+                                                        component="span"
+                                                        variant="body2"
+                                                        color="text.secondary"
+                                                        title={formatDate(action.timestamp, "long")}
+                                                    >
+                                                        {formatDate(action.timestamp, "long")}
+                                                    </Typography>
+                                                </Typography>
+                                                <Stack
+                                                    sx={theme.custom.steps.actionGroupContainer}
+                                                    spacing={3}
+                                                >
+                                                    {(action.groups ?? []).map((group, groupIndex) => (
+                                                        <Box
+                                                            key={`step-${stepIndex}-action-${actionIndex}-group-${groupIndex}`}
+                                                            sx={theme.custom.steps.actionGroupItem}
                                                         >
-                                                            <AccordionSummary
-                                                                              data-testid="steps-error-context-title"
-                                                                              expandIcon={<ExpandMoreIcon/>}
-                                                                              sx={theme.custom.steps.errorContextAccordionSummary(StatusService.getColor(errorContext.optional ? ResultStatusType.SKIPPED : ResultStatusType.FAILED))}>
-                                                                <Typography variant="body2"
+                                                            {group.errorContexts.map((errorContext, errorContextIndex) => (
+                                                                <Accordion
+                                                                    key={`error-${stepIndex}-${actionIndex}-${groupIndex}-${errorContextIndex}`}
+                                                                    disableGutters
+                                                                    data-testid="steps-error-context"
+                                                                    sx={theme.custom.steps.errorContextAccordion}
+                                                                >
+                                                                    <AccordionSummary
+                                                                        data-testid="steps-error-context-title"
+                                                                        expandIcon={
+                                                                            <ExpandMoreIcon/>}
+                                                                        sx={theme.custom.steps.errorContextAccordionSummary(StatusService.getColor(errorContext.optional ? ResultStatusType.SKIPPED : ResultStatusType.FAILED))}>
+                                                                        <Typography
+                                                                            variant="body2"
                                                                             sx={{overflowWrap: "anywhere"}}>
-                                                                    {getErrorContextTitle(errorContext)}
-                                                                </Typography>
-                                                            </AccordionSummary>
-                                                            <AccordionDetails sx={{p: 0}}>
-                                                                {errorContext.scriptSource ? (
-                                                                    <Box
-                                                                        sx={theme.custom.steps.errorContextCodeView}
-                                                                    >
-                                                                        <CodeView source={errorContext.scriptSource}/>
-                                                                    </Box>
-                                                                ) : (
-                                                                    <Typography variant="body2" color="text.secondary">
-                                                                        No script source available.
-                                                                    </Typography>
-                                                                )}
-                                                            </AccordionDetails>
-                                                        </Accordion>
-                                                    ))}
+                                                                            {getErrorContextTitle(errorContext)}
+                                                                        </Typography>
+                                                                    </AccordionSummary>
+                                                                    <AccordionDetails
+                                                                        sx={{p: 0}}>
+                                                                        {errorContext.scriptSource ? (
+                                                                            <Box
+                                                                                sx={theme.custom.steps.errorContextCodeView}
+                                                                            >
+                                                                                <CodeView
+                                                                                    source={errorContext.scriptSource}/>
+                                                                            </Box>
+                                                                        ) : (
+                                                                            <Typography
+                                                                                variant="body2"
+                                                                                color="text.secondary">
+                                                                                No
+                                                                                script
+                                                                                source
+                                                                                available.
+                                                                            </Typography>
+                                                                        )}
+                                                                    </AccordionDetails>
+                                                                </Accordion>
+                                                            ))}
 
-                                                    {group.screenshotIds.length > 0 && (
-                                                        <Stack direction="row" spacing={3} useFlexGap sx={{flexWrap: "wrap"}}>
-                                                            {group.screenshotIds.map((screenshotId) => (
-                                                                <Card
-                                                                    key={`screenshot-${stepIndex}-${actionIndex}-${groupIndex}-${screenshotId}`}
-                                                                    variant="outlined"
-                                                                    sx={theme.custom.steps.screenshotCard}
-                                                                >
-                                                                    <LazyImage
-                                                                        fileId={screenshotId}
-                                                                        onClick={(file) => {
-                                                                            if (file.id) {
-                                                                                setSelectedScreenshotId(file.id);
-                                                                                setIsScreenshotModalOpen(true);
-                                                                            }
-                                                                        }}
-                                                                        style={theme.custom.steps.screenshotImage}
+                                                            {group.screenshotIds.length > 0 && (
+                                                                <Stack
+                                                                    direction="row"
+                                                                    spacing={3}
+                                                                    useFlexGap
+                                                                    sx={{flexWrap: "wrap"}}>
+                                                                    {group.screenshotIds.map((screenshotId) => (
+                                                                        <Card
+                                                                            key={`screenshot-${stepIndex}-${actionIndex}-${groupIndex}-${screenshotId}`}
+                                                                            variant="outlined"
+                                                                            sx={theme.custom.steps.screenshotCard}
+                                                                        >
+                                                                            <LazyImage
+                                                                                fileId={screenshotId}
+                                                                                onClick={(file) => {
+                                                                                    if (file.id) {
+                                                                                        setSelectedScreenshotId(file.id);
+                                                                                        setIsScreenshotModalOpen(true);
+                                                                                    }
+                                                                                }}
+                                                                                style={theme.custom.steps.screenshotImage}
+                                                                            />
+                                                                        </Card>
+                                                                    ))}
+                                                                </Stack>
+                                                            )}
+
+                                                            {group.logMessages.length > 0 && (
+                                                                <Box
+                                                                    sx={theme.custom.steps.logContainer}>
+                                                                    <LogConsole
+                                                                        logs={toLogEntries(group.logMessages)}
+                                                                        isInStepsList={true}
                                                                     />
-                                                                </Card>
-                                                            ))}
-                                                        </Stack>
-                                                    )}
+                                                                </Box>
+                                                            )}
 
-                                                    {group.logMessages.length > 0 && (
-                                                        <Box sx={theme.custom.steps.logContainer}>
-                                                            <LogConsole
-                                                                logs={toLogEntries(group.logMessages)}
-                                                                isInStepsList={true}
-                                                            />
+                                                            {group.clickPathEvents.length > 0 && (
+                                                                <Box>
+                                                                    {group.clickPathEvents.map((clickPathEvent, clickPathEventIndex) => (
+                                                                        <Typography
+                                                                            key={`click-${stepIndex}-${actionIndex}-${groupIndex}-${clickPathEventIndex}`}
+                                                                            variant="body2"
+                                                                            color="text.secondary"
+                                                                            sx={theme.custom.steps.clickPathText}
+                                                                        >
+                                                                            {clickPathEvent.type ?? "Event"}: {clickPathEvent.subject ?? "-"}
+                                                                        </Typography>
+                                                                    ))}
+                                                                </Box>
+                                                            )}
                                                         </Box>
-                                                    )}
-
-                                                    {group.clickPathEvents.length > 0 && (
-                                                        <Box>
-                                                            {group.clickPathEvents.map((clickPathEvent, clickPathEventIndex) => (
-                                                                <Typography
-                                                                    key={`click-${stepIndex}-${actionIndex}-${groupIndex}-${clickPathEventIndex}`}
-                                                                    variant="body2"
-                                                                    color="text.secondary"
-                                                                    sx={theme.custom.steps.clickPathText}
-                                                                >
-                                                                    {clickPathEvent.type ?? "Event"}: {clickPathEvent.subject ?? "-"}
-                                                                </Typography>
-                                                            ))}
-                                                        </Box>
-                                                    )}
-                                                </Box>
-                                            ))}
-                                        </Stack>
+                                                    ))}
+                                                </Stack>
+                                            </Box>
+                                        ))}
                                     </Box>
-                                ))}
-                            </Box>
-                        );
-                    })}
-                </Stack>
-            </Box>
-            }/>
+                                );
+                            })}
+                        </Stack>
+                    </Box>
+                }/>
 
             <ScreenshotModal
                 open={isScreenshotModalOpen}

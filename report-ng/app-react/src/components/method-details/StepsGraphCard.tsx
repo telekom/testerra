@@ -65,7 +65,9 @@ const StepsGraphCard = ({methodDetail, sx}: StepsGraphCardProps) => {
         const origin = timeline.start;
         const hoverColor = reportTheme.palette.lightGrey.light;
         // Very short steps get a minimum display width, so the time axis is stretched piecewise (not exactly proportional to time)
-        const minDisplayDuration = (timeline.end - origin) * MIN_STEP_SHARE;
+        const minDisplayDuration = timeline.end > origin
+            ? (timeline.end - origin) * MIN_STEP_SHARE
+            : 1;
         let displayPosition = 0;
         const data = timeline.entries.map(entry => {
             const displayStart = displayPosition;

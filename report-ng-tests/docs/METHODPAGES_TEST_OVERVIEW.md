@@ -13,10 +13,10 @@ Only `GeneralReport` is currently available for migration validation. Extended a
 | `MethodDetailsTabTest` | `testT06_failedTestWithHtmlInFailureAspect` | Check HTML is shown as text and appears in the stacktrace. | ExtendedReport | ⏳ |
 | `MethodDetailsTabTest` | `testT07_failedTestInInnerClass` | Check the details of a failure in an inner class. | ExtendedReport | ⏳ |
 | `MethodBrowserInfoTabTest` | `testT01_checkDisplayedBrowserInfoGotContent` | Check browser name and user agent content. | GeneralReport | ✅ |
-| `ReportMethodHistoryTabTest` | `testT01_methodHistoryChartLayout` | Check method history chart layout (reference image regenerated from React UI). | HistoryReport | ✅ |
-| `ReportMethodHistoryTabTest` | `testT02_failureAspectsChartLayout` | Check history failure-aspects chart layout (reference image regenerated from React UI). | HistoryReport | ✅ |
-| `ReportMethodHistoryTabTest` | `testT03_statusShareChartLayout` | Check history status-share chart layout (reference image regenerated from React UI). | HistoryReport | ✅ |
-| `ReportMethodHistoryTabTest` | `testT04_checkMethodHistoryStatistics` | Check method history statistics (total runs is 11 in React demo data). | HistoryReport | ✅ |
+| `MethodHistoryTabTest` | `testT01_methodHistoryChartLayout` | Check method history chart layout (reference image regenerated from React UI). | HistoryReport | ✅ |
+| `MethodHistoryTabTest` | `testT02_failureAspectsChartLayout` | Check history failure-aspects chart layout (reference image regenerated from React UI). | HistoryReport | ✅ |
+| `MethodHistoryTabTest` | `testT03_statusShareChartLayout` | Check history status-share chart layout (reference image regenerated from React UI). | HistoryReport | ✅ |
+| `MethodHistoryTabTest` | `testT04_checkMethodHistoryStatistics` | Check method history statistics (total runs is 11 in React demo data). | HistoryReport | ✅ |
 | `MethodPageTest` | `testT01_methodOverviewIsCorrectForStepsType` | Check method overview and thread highlighting for steps. | GeneralReport | ✅ |
 | `MethodPageTest` | `testT01_methodOverviewIsCorrectForDetailsType` | Check method overview and thread highlighting for details. | GeneralReport | ✅ |
 | `MethodPageTest` | `testT02_checkDurationFormat` | Check method duration format. | GeneralReport | ✅ |
@@ -27,7 +27,7 @@ Only `GeneralReport` is currently available for migration validation. Extended a
 | `MethodStepsTabTest` | `testT02_checkTestStepsContainFailureAspectMessage` | Check failure-aspect messages in steps. | GeneralReport | ✅ |
 | `MethodStepsTabTest` | `testT03_assertCollectorsAreListedInTestSteps` | Check assertion collector entries in steps. | GeneralReport | ✅ |
 | `MethodStepsTabTest` | `testT04_repairedTestsArePassedButContainFailsAnnotation` | Check the `@Fails` annotation for a repaired test. | GeneralReport | ✅ |
-| `ReportVideoTabTest` | `testT01_checkDisplayedVideoGotContent` | Check video content. | ExtendedReport | ✅ |
+| `VideoTabTest` | `testT01_checkDisplayedVideoGotContent` | Check video content. | ExtendedReport | ✅ |
 
 `AbstractReportMethodPage` has React readiness checks and a React `@Fails` assertion;
 its other legacy method-page interactions and the remaining tabs still require migration.

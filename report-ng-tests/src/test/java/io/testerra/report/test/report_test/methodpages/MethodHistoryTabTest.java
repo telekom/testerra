@@ -30,7 +30,7 @@ import io.testerra.report.test.pages.report.sideBarPages.ReportDashBoardPage;
 import io.testerra.report.test.pages.report.sideBarPages.ReportTestsPage;
 import org.testng.annotations.Test;
 
-public class ReportMethodHistoryTabTest extends AbstractReportTest {
+public class MethodHistoryTabTest extends AbstractReportTest {
 
     @Test
     public void testT01_methodHistoryChartLayout() {

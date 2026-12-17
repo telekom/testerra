@@ -33,7 +33,7 @@ import io.testerra.report.test.pages.report.sideBarPages.ReportDashBoardPage;
 import io.testerra.report.test.pages.report.sideBarPages.ReportTestsPage;
 import org.testng.annotations.Test;
 
-public class ReportVideoTabTest extends AbstractReportTest {
+public class VideoTabTest extends AbstractReportTest {
 
     @Test
     public void testT01_checkDisplayedVideoGotContent() {

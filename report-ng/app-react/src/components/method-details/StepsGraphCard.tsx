@@ -42,6 +42,7 @@ interface StepsGraphCardProps {
 const BAR_HEIGHT = 30;
 const MIN_BAR_WIDTH = 4;
 const BAR_GAP = 8;
+const BAR_GAP_TO_X = 4;
 const BAR_BORDER_WIDTH = 2;
 const DOT_SIZE = 10;
 const MIN_STEP_SHARE = 0.04;
@@ -92,7 +93,8 @@ const StepsGraphCard = ({methodDetail, sx}: StepsGraphCardProps) => {
             const end = api.coord([api.value(1), 0]);
             const x = start[0];
             const width = Math.max(end[0] - BAR_GAP - x, MIN_BAR_WIDTH);
-            const y = start[1] - BAR_HEIGHT / 2;
+            // Bars sit directly on the x axis (y = 0 is the bottom of the grid)
+            const y = start[1] - BAR_HEIGHT - BAR_GAP_TO_X;
             const entry = timeline.entries[params.dataIndex];
             const name = entry ? `${entry.stepNumber} ${entry.name}` : "";
             // The dot marks the step start and sits inside the bar, the label follows after it
@@ -110,7 +112,7 @@ const StepsGraphCard = ({methodDetail, sx}: StepsGraphCardProps) => {
                     },
                     {
                         type: "circle" as const,
-                        shape: {cx: x + DOT_SIZE / 2 + 2, cy: start[1], r: DOT_SIZE / 2},
+                        shape: {cx: x + DOT_SIZE / 2 + 2, cy: y + BAR_HEIGHT / 2, r: DOT_SIZE / 2},
                         style: {fill: dotColor},
                     },
                     {
@@ -175,14 +177,14 @@ const StepsGraphCard = ({methodDetail, sx}: StepsGraphCardProps) => {
                 min: 0,
                 max: displayTotal,
                 axisLine: {show: false},
-                axisTick: {show: false},
+                axisTick: {show: true},
                 axisLabel: {
                     formatter: (value: number) => formatDuration(Math.round(displayToDuration(value))),
                     alignMaxLabel: "right",
                 },
                 splitLine: {show: false},
             },
-            yAxis: {type: "value", min: -1, max: 1, show: false},
+            yAxis: {type: "value", min: 0, max: 1, show: false},
             series: [
                 {
                     type: "custom",

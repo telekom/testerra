@@ -53,24 +53,32 @@ export const buildStepsTimeline = (
         .map(action => action.timestamp ?? 0)
         .reduce((max, timestamp) => Math.max(max, timestamp), 0);
 
-    const starts: number[] = [];
-    steps.forEach((step, index) => {
+    const knownStarts = steps.map((step, index) => {
         const firstTimestamp = (step.actions ?? [])
             .map(action => action.timestamp ?? 0)
             .find(timestamp => timestamp > 0);
-        const fallback = index === 0 ? methodStart : starts[index - 1];
-        const start = firstTimestamp ?? fallback;
-        if (start === undefined) {
-            return;
-        }
-        starts.push(Math.max(start, starts[index - 1] ?? 0));
+        return firstTimestamp ?? (index === 0 ? methodStart : undefined);
     });
-    if (starts.length !== steps.length) {
+    const lastKnownStart = knownStarts.reduce<number>((max, start) => Math.max(max, start ?? 0), 0);
+    if (lastKnownStart === 0) {
         return undefined;
     }
 
+    const timelineEnd = Math.max(methodEnd ?? lastActionTimestamp, lastActionTimestamp, lastKnownStart);
+
+    // Steps without any timestamped action are zero-length and begin where the next step begins,
+    // so the time is attributed to the preceding step that actually did something.
+    const starts: number[] = new Array(steps.length);
+    let nextStart = timelineEnd;
+    for (let index = steps.length - 1; index >= 0; index--) {
+        nextStart = knownStarts[index] ?? nextStart;
+        starts[index] = nextStart;
+    }
+    starts.forEach((start, index) => {
+        starts[index] = Math.max(start, starts[index - 1] ?? 0);
+    });
+
     const timelineStart = starts[0];
-    const timelineEnd = Math.max(methodEnd ?? lastActionTimestamp, lastActionTimestamp, starts[starts.length - 1]);
 
     const entries = steps.map((step, index) => {
         const start = starts[index];

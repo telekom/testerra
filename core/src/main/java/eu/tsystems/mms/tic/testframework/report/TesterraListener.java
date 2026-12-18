@@ -350,6 +350,8 @@ public class TesterraListener implements
             methodContext = optionalMethodContext.get();
         }
 
+        methodContext.getTestStep(TestStep.TEARDOWN);
+
         AbstractMethodEvent event = new MethodEndEvent()
                 .setTestResult(testResult)
                 .setInvokedMethod(invokedMethod)
@@ -358,8 +360,6 @@ public class TesterraListener implements
                 .setMethodContext(methodContext);
 
         Testerra.getEventBus().post(event);
-
-        methodContext.getTestStep(TestStep.TEARDOWN);
     }
 
     @Override

@@ -159,16 +159,7 @@ public class ReportTestsPage extends AbstractReportPage {
         getColumnWithoutHead(TestsTableEntry.STATUS)
                 .stream()
                 .map(uiElement -> uiElement.expect().text().getActual())
-                .forEach(i -> assertMethodStatusContainsText(status.title, i));
-    }
-
-    private void assertMethodStatusContainsText(String expectedText, String actual) {
-//        if (expectedText.equals("Passed")) {
-//            Assert.assertTrue(actual.equals(expectedText) || actual.equals("Repaired") || actual.equals("Recovered"),
-//                    "Test states 'Passed','Repaired' and 'Recovered' are accepted test states when state 'passed' is selected.");
-//        } else {
-            Assert.assertEquals(actual, expectedText, "There should be only test methods with selected state displayed.");
-//        }
+                .forEach(expected -> Assert.assertEquals(status.title, expected, "There should be only test methods with selected state displayed."));
     }
 
     public void assertConfigurationMethodsAreDisplayed() {

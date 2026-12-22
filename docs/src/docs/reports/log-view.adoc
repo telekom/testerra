@@ -3,4 +3,6 @@
 The Log View shows all log information that were recorded during test execution.
 It allows to filter by message log level and to search log messages according to a given search term or keyword.
 
-image::report-ng-12.png[align="center", alt="Log View"]
+Log messages belonging to a test method are directly linked to the test method.
+
+image::report-ng-logs-view.png[align="center", alt="Log View"]

@@ -4,7 +4,7 @@ In case of many failures it is important to be able to find out the most severe 
 
 For this the Failure Aspect View was designed.
 
-image::report-ng-11.png[align="center", alt="Failure Aspect View"]
+image::report-ng-failure-aspects.png[align="center", alt="Failure Aspect View"]
 
 It comes with a filter as well and shows the most occurred problems on the top with the number of tests that they caused to fail.
 

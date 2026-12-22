@@ -14,6 +14,8 @@ Navigation:
 Filter:
 
 * Use the status filter to focus on all test cases with the selected status.
+* Use the class filter to filter for all selected classes
 * Use the method input field to zoom in on a specific test case.
+* Values from multiple filters are combined with *AND*.
 
 image::report-ng-threads-view.png[align="center", alt="Threads View"]

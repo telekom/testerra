@@ -4,21 +4,21 @@
 
 When <<#_collected_assertions, Collected assertions>> are used and some of its assertions fail the test is not aborted, but it will be marked as failure in `Report-NG`:
 
-image::report-ng-22.png[align="center", alt="Failed collected assertions"]
-image::report-ng-collected-assertions-01.png[align="center", alt="Assert Collector Details"]
+image::report-ng-test-assert-collector01.png[align="center", alt="Failed collected assertions"]
+image::report-ng-test-assert-collector02.png[align="center", alt="Assert Collector Details"]
 
 The failures are marked in the step view:
 
-image::report-ng-20.png[align="center", alt="Assert Collector Steps"]
+image::report-ng-test-assert-collector03.png[align="center", alt="Assert Collector Steps"]
 
 
 == Optional assertions
 
 When <<#_optional_assertions, Optional assertions>> fail, the test will also be fully executed and will be marked as passed.
 
-image::report-ng-21.png[align="center", alt="Optional Assert Pass"]
-image::report-ng-17.png[align="center", alt="Optional Assert Details"]
+image::report-ng-test-optional-assert01.png[align="center", alt="Optional Assert Pass"]
+image::report-ng-test-optional-assert02.png[align="center", alt="Optional Assert Details"]
 
 The failed optional asserts will be displayed as warnings:
 
-image::report-ng-18.png[align="center", alt="Optional Assert Steps"]
+image::report-ng-test-optional-assert03.png[align="center", alt="Optional Assert Steps"]

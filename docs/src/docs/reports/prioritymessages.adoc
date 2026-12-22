@@ -10,9 +10,6 @@ public class MyTestClass extends TesterraTest implements Loggable {
 
     @Test
     public void preTest08_priorityMessagesTest(){
-        WebDriver driver = WEB_DRIVER_MANAGER.getWebDriver();
-        visitTestPage(driver, testPage);
-
         log().info("It is gonna be ok in method.", Loggable.prompt);
 
         // some test activities ...
@@ -38,9 +35,6 @@ In this case `new Thread()` is used to log information outside the current test 
 ----
     @Test()
     public void preTest09_priorityMessagesGlobalContentTest() {
-        WebDriver driver = WEB_DRIVER_MANAGER.getWebDriver();
-        visitTestPage(driver, testPage);
-
         new Thread(() -> log().info("It is gonna be ok on dashboard.", Loggable.prompt)).start();
 
         new Thread(() -> log().warn("Warn me on dashboard!", Loggable.prompt)).start();

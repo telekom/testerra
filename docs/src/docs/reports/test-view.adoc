@@ -1,0 +1,16 @@
+= Test View
+
+The report provides a list of all executed tests that can be filtered according to the status, the class or the name of the test.
+
+image::report-ng-test-view01.png[align="left",alt="Test view"]
+
+If you want to include the setup and configuration methods in this list you must activate the switch on the right side:
+
+image::report-ng-test-view02.png[align="left",alt="Test view with configuration methods"]
+
+Filter for status, classes or search for keywords. The filter follows these rules:
+
+* Values within one filter are combined with *OR*. For example, selecting `PASSED` and `FAILED` for the status filter means `PASSED OR FAILED`.
+* Values from multiple filters are combined with *AND*. For example, selecting `PASSED` as the status and `MyTestclass` as the test class means `PASSED AND MyTestclass`.
+
+image::report-ng-test-view03.png[align="left",alt="Test view with filter"]

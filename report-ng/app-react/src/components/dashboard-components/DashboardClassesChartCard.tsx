@@ -179,7 +179,11 @@ const DashboardClassesChartCard: React.FC<DashboardClassesChartProps> = ({execSt
         const status = statuses[params.seriesIndex];
         if (!classStatistics || status === undefined) return;
 
-        const statusKey = StatusService.get(status).key;
+        // the "Passed" bar also counts recovered and repaired, which the tests view filters separately
+        const statusKey = StatusService.getGroup(status)
+            .filter(groupedStatus => classStatistics.getStatusCount(groupedStatus) > 0)
+            .map(groupedStatus => StatusService.get(groupedStatus).key)
+            .join("~");
         const className = classNameConverter(classStatistics.classIdentifier, ClassName.simpleName);
 
         navigate({

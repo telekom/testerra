@@ -1,2 +1,1 @@
-// Platform badge with link
-:platform_badge: image:PLATFORM-blue.svg[link="index.html#_opensource_and_platform"]
+// Placeholder for further attributes and definitions

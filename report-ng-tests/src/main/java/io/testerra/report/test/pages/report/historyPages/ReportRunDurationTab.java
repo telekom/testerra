@@ -23,7 +23,8 @@ package io.testerra.report.test.pages.report.historyPages;
 
 import eu.tsystems.mms.tic.testframework.pageobjects.Check;
 import eu.tsystems.mms.tic.testframework.pageobjects.UiElement;
-import io.testerra.report.test.pages.report.methodReport.ReportMethodHistoryTab;
+import eu.tsystems.mms.tic.testframework.pageobjects.UiElementList;
+import io.testerra.report.test.pages.report.methodReport.ReportDetailsTab;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -32,13 +33,13 @@ import java.util.stream.Collectors;
 
 public class ReportRunDurationTab extends AbstractReportHistoryPage {
     @Check
-    private final UiElement durationHistoryChart = pageContent.find(By.xpath(".//echart[.//canvas]"));
+    private final UiElement durationChartCard = pageContent.find(cardboxLocator.with("duration-chart"));
     @Check
-    protected final UiElement topLongestRunsCard = pageContent.find(By.xpath(".//mdc-card[.//div[text()='Longest runs']]"));
-    private final UiElement topLongestRunsLabel = topLongestRunsCard.find(By.xpath("/mdc-list//mdc-list-item"));
+    private final UiElement longestRunsCard = pageContent.find(cardboxLocator.with("duration-longest-runs"));
+    private final UiElementList<UiElement> longestRuns = longestRunsCard.find(By.xpath(".//*[@data-testid='duration-longest-run']")).list();
     @Check
-    protected final UiElement topLongestTestsCard = pageContent.find(By.xpath(".//mdc-card[.//div[text()='Longest methods']]"));
-    private final UiElement topLongestTestsLink = topLongestTestsCard.find(By.xpath("/mdc-list//mdc-list-item"));
+    private final UiElement longestMethodsCard = pageContent.find(cardboxLocator.with("duration-longest-methods"));
+    private final UiElementList<UiElement> longestMethods = longestMethodsCard.find(By.xpath(".//*[@data-testid='duration-longest-method']")).list();
 
     /**
      * Constructor for existing sessions.
@@ -50,21 +51,19 @@ public class ReportRunDurationTab extends AbstractReportHistoryPage {
     }
 
     public List<String> getOrderListOfLongestRuns() {
-        return topLongestRunsLabel.list()
-                .stream()
+        return longestRuns.stream()
                 .map(uiElement -> uiElement.expect().text().getActual())
                 .collect(Collectors.toList());
     }
 
     public List<String> getOrderListOfLongestTests() {
-        return topLongestTestsLink.list()
-                .stream()
+        return longestMethods.stream()
                 .map(uiElement -> uiElement.expect().text().getActual())
                 .collect(Collectors.toList());
     }
 
-    public ReportMethodHistoryTab clickOnLongestTest() {
-        topLongestTestsLink.list().first().click();
-        return createPage(ReportMethodHistoryTab.class);
+    public ReportDetailsTab clickOnLongestTest() {
+        longestMethods.first().click();
+        return createPage(ReportDetailsTab.class);
     }
 }

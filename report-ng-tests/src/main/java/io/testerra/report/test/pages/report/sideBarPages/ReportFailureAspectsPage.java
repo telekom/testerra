@@ -25,6 +25,7 @@ package io.testerra.report.test.pages.report.sideBarPages;
 import eu.tsystems.mms.tic.testframework.pageobjects.Check;
 import eu.tsystems.mms.tic.testframework.pageobjects.PreparedLocator;
 import eu.tsystems.mms.tic.testframework.pageobjects.UiElement;
+import eu.tsystems.mms.tic.testframework.pageobjects.UiElementList;
 import eu.tsystems.mms.tic.testframework.report.Status;
 import io.testerra.report.test.pages.AbstractReportPage;
 import io.testerra.report.test.pages.utils.FailureAspectType;
@@ -32,7 +33,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
@@ -40,32 +40,37 @@ import java.util.stream.Collectors;
 public class ReportFailureAspectsPage extends AbstractReportPage {
 
     @Check
-    private final UiElement testTypeSelect = pageContent.find(By.xpath("//mdc-select[@label='Type']"));
+    private final UiElement typeSelect = pageContent.find(By.xpath(".//*[@data-testid = 'failure-type']//*[@role = 'combobox']"));
 
     @Check
-    private final UiElement testInputSearch = pageContent.find(By.xpath("//label[@label='Search']//input"));
+    private final UiElement inputSearch = pageContent.find(By.xpath("//div[@data-testid = 'failure-text']//input"));
 
     @Check
-    private final UiElement testShowExpectedFailsButton = pageContent.find(By.xpath("//button[@role='switch']"));
+    private final UiElement showExpectedFailsButton = pageContent.find(By.xpath("//span[@data-testid = 'failure-expected-switch']"));
 
     @Check
-    private final UiElement failureAspectsTable = pageContent.find(By.xpath("//tbody[@ref='content']"));
+    private final UiElement failureAspectsTable = pageContent.find(By.xpath("//div[@data-testid = 'failure-aspects-list']"));
+    private final PreparedLocator cell = LOCATE.prepare(".//div[@data-testid = '%s']");
 
 
     // failureAspect can contain apostrophes
-    PreparedLocator subFailureAspectRow = LOCATE.prepare(".//tr[.//td[contains(.,\"%s\") and contains(., \"%s\")]]");
+    private final PreparedLocator subFailureAspectRow = LOCATE.prepare(".//div[@data-testid = 'row'][.//div[@data-testid = 'failure'][contains(.,\"%s\") and contains(., \"%s\")]]");
+    private final PreparedLocator statusChip = LOCATE.prepare(".//div[@data-testid = 'status']//div[contains(@class, 'MuiChip-root')][substring-after(normalize-space(.), ' ') = '%s']");
 
-    public enum FailureAspectsTableEntry {
-        RANK(0), FAILURE_ASPECT(1), STATUS(2);
+    public enum FailureAspectsColumn {
+        RANK("rank"),
+        FAILURE_ASPECT("failure"),
+        TYPE("type"),
+        STATUS("status");
 
-        private final int value;
+        private final String id;
 
-        FailureAspectsTableEntry(final int value) {
-            this.value = value;
+        FailureAspectsColumn(final String id) {
+            this.id = id;
         }
 
-        public int index() {
-            return this.value;
+        public String id() {
+            return this.id;
         }
     }
 
@@ -78,17 +83,61 @@ public class ReportFailureAspectsPage extends AbstractReportPage {
         super(driver);
     }
 
-    public List<UiElement> getColumns(final FailureAspectsTableEntry entry) {
-        return getColumns(entry.index());
+    public ReportFailureAspectsPage search(String s) {
+        inputSearch.clear();
+        inputSearch.type(s);
+        return createPage(ReportFailureAspectsPage.class);
     }
 
-    private List<UiElement> getColumns(int column) {
-        List<UiElement> returnList = new ArrayList<>();
-        for (UiElement tableRows : failureAspectsTable.find(By.xpath("//tr")).list()) {
-            List<UiElement> tableColumns = tableRows.find(By.xpath("//td")).list().stream().collect(Collectors.toList());
-            returnList.add(tableColumns.get(column));
+    public ReportFailureAspectsPage selectFailureAspect(FailureAspectType failureAspectType) {
+        return selectDropBoxElement(this.typeSelect, failureAspectType.value(), ReportFailureAspectsPage.class);
+    }
+
+    public ReportFailureAspectsPage clickShowExpectedFailedButton() {
+        showExpectedFailsButton.click();
+        return createPage(ReportFailureAspectsPage.class);
+    }
+
+    public ReportTestsPage clickStateLink(String observedFailureAspect, Status expectedState) {
+        final UiElement failureAspectInRow = searchAndFindFailureAspectRow(observedFailureAspect);
+
+        final UiElement statusInRow = failureAspectInRow.find(statusChip.with(expectedState.title));
+        statusInRow.click();
+        return createPage(ReportTestsPage.class);
+    }
+
+    public int getAmountOfFailureAspects() {
+        final String headerText = failureAspectsTable.find(By.xpath("./preceding-sibling::*[@role = 'row']//*[@role = 'columnheader'][starts-with(normalize-space(.), 'Failure Aspect')]"))
+                .expect().text().getActual();
+        return Integer.parseInt(headerText.replaceAll("\\D+", ""));
+    }
+
+    public ReportTestsPage clickFailureAspectLink(final String failureAspect) {
+        final String[] splitFailure = splitFailureAspect(failureAspect);
+        final UiElement failureAspectInRow = searchAndFindFailureAspectRow(failureAspect);
+
+        UiElement link = failureAspectInRow.find(By.xpath(".//a[contains(., '" + splitFailure[0] + "')]"));
+        link.click();
+
+        return createPage(ReportTestsPage.class);
+    }
+
+    public void assertFailureAspectTypeIsFilteredCorrectly(FailureAspectType failureAspectType) {
+        switch (failureAspectType) {
+            case MAJOR:
+                assertStatusColumnContainsFailedStates(true);
+                break;
+            case MINOR:
+                assertStatusColumnContainsFailedStates(false);
+                break;
+            default:
+                Assert.fail("Invalid method call! " + failureAspectType + " is not a failure aspect type!");
+                break;
         }
-        return returnList;
+    }
+
+    private UiElementList<UiElement> getColumns(final FailureAspectsColumn entry) {
+        return failureAspectsTable.find(this.cell.with(entry.id())).list();
     }
 
     /**
@@ -96,35 +145,25 @@ public class ReportFailureAspectsPage extends AbstractReportPage {
      *
      * @return boolean
      */
-    public boolean getContainsFailedStateExistenceInEachRow() {
-        final List<UiElement> tableRows = failureAspectsTable.find(By.xpath("./tr")).list().stream().collect(Collectors.toList());
-        boolean statusContainsFailed = false;
-
-        for (final UiElement row : tableRows) {
-            statusContainsFailed = false;
-
-            final List<UiElement> statusEntriesInTable = row.find(By.xpath(".//td[4]/div")).list().stream().collect(Collectors.toList());
-            for (final UiElement statusColumn : statusEntriesInTable) {
-                final String foundStatusInTable = statusColumn.expect().text().getActual();
-                if (!foundStatusInTable.contains(Status.FAILED_EXPECTED.title) && foundStatusInTable.contains(Status.FAILED.title)) {
-                    statusContainsFailed = true;
-                }
-            }
-            // reached end of all found status in row: quit loop of row, if no FAILED was found
-            if (!statusContainsFailed) break;
-        }
-        return statusContainsFailed;
+    public boolean checkFailureStatusInRows(final Status status) {
+        final UiElementList<UiElement> tableRows = this.getRows();
+        return tableRows.stream()
+                .allMatch(row -> row.find(By.xpath(".//div[@data-testid = 'status']"))
+                        .waitFor()
+                        .text()
+                        .getActual()
+                        .contains(status.title));
     }
 
     public List<String> getOrderListOfTopFailureAspects() {
-        return getColumns(FailureAspectsTableEntry.FAILURE_ASPECT)
+        return getColumns(FailureAspectsColumn.FAILURE_ASPECT)
                 .stream()
                 .map(uiElement -> uiElement.expect().text().getActual())
                 .collect(Collectors.toList());
     }
 
     public void assertRankColumnDescends() {
-        final List<UiElement> columns = getColumns(FailureAspectsTableEntry.RANK);
+        final UiElementList<UiElement> columns = getColumns(FailureAspectsColumn.RANK);
         int expectedRankNumber = 1;
 
         for (UiElement column : columns) {
@@ -134,7 +173,7 @@ public class ReportFailureAspectsPage extends AbstractReportPage {
     }
 
     public void assertFailureAspectsColumnContainsCorrectAspects(String filter) {
-        getColumns(FailureAspectsTableEntry.FAILURE_ASPECT)
+        getColumns(FailureAspectsColumn.FAILURE_ASPECT)
                 .stream()
                 .map(uiElement -> uiElement.expect().text().getActual())
                 .map(String::toUpperCase)
@@ -142,61 +181,52 @@ public class ReportFailureAspectsPage extends AbstractReportPage {
                         String.format("All listed aspects should match the given filter.[Actual: %s] [Expected: %s]", i, filter)));
     }
 
-    public void assertStatusColumnContainsMajorStates() {
-        Assert.assertTrue(getContainsFailedStateExistenceInEachRow(), "There should be failed states in every row!");
-    }
-
-    public void assertStatusColumnContainsMinorStates() {
-        Assert.assertFalse(getContainsFailedStateExistenceInEachRow(), "There should not be any failed states in a row!");
-    }
-
-    public ReportFailureAspectsPage search(String s) {
-        testInputSearch.clear();
-        testInputSearch.type(s);
-        return createPage(ReportFailureAspectsPage.class);
-    }
-
-    public ReportFailureAspectsPage clickShowExpectedFailedButton() {
-        testShowExpectedFailsButton.click();
-        return createPage(ReportFailureAspectsPage.class);
-    }
-
-    public ReportTestsPage clickStateLink(String observedFailureAspect, Status expectedState) {
-        // Failure aspects are based on error type and error message. For locate it in Report frontend we have split the failure aspect
-        String[] splittedFailure = observedFailureAspect.split(":");
-        final UiElement failureAspectInRow = failureAspectsTable.find(subFailureAspectRow.with(splittedFailure[0], splittedFailure[1]));
-
-        final UiElement statusInRow = failureAspectInRow.find(By.xpath("//a[contains(@href, 'status') and contains(., '" + expectedState.title + "')]"));
-        statusInRow.click();
-        return createPage(ReportTestsPage.class);
-    }
-
-    public ReportTestsPage clickFailureAspectLink(final String failureAspect) {
-        // Failure aspects are based on error type and error message. For locate it in Report frontend we have split the failure aspect
-        String[] splittedFailure = failureAspect.split(":");
-        final UiElement failureAspectInRow = failureAspectsTable.find(subFailureAspectRow.with(splittedFailure[0], splittedFailure[1]));
-
-        UiElement link = failureAspectInRow.find(By.xpath("//a[contains(., '" + splittedFailure[0] + "')]"));
-        link.click();
-
-        return createPage(ReportTestsPage.class);
-    }
-
-    public void assertFailureAspectTypeIsFilteredCorrectly(FailureAspectType failureAspectType) {
-        switch (failureAspectType) {
-            case MAJOR:
-                assertStatusColumnContainsMajorStates();
-                break;
-            case MINOR:
-                assertStatusColumnContainsMinorStates();
-                break;
-            default:
-                Assert.fail("Invalid method call! " + failureAspectType + " is not a failure aspect type!");
-                break;
+    private void assertStatusColumnContainsFailedStates(final boolean expected) {
+        final boolean hasFailedStateInEachRow = hasFailedStateInEachRow();
+        if (expected) {
+            Assert.assertTrue(hasFailedStateInEachRow, "There should be failed states in every row!");
+        } else {
+            Assert.assertFalse(hasFailedStateInEachRow, "There should not be any failed states in a row!");
         }
     }
 
-    public ReportFailureAspectsPage selectFailureAspect(FailureAspectType failureAspectType) {
-        return selectDropBoxElement(this.testTypeSelect, failureAspectType.value(), ReportFailureAspectsPage.class);
+    private UiElementList<UiElement> getRows() {
+        return this.failureAspectsTable.find(By.xpath(".//div[@data-testid = 'row']")).list();
+    }
+
+    private boolean hasFailedStateInEachRow() {
+        for (final UiElement row : this.getRows()) {
+            boolean statusContainsFailed = false;
+
+            for (final UiElement statusColumn : row.find(By.xpath(".//div[@data-testid = 'status']//div[contains(@class, 'MuiChip-root')]")).list()) {
+                final String foundStatusInTable = statusColumn.expect().text().getActual();
+                if (!foundStatusInTable.contains(Status.FAILED_EXPECTED.title) && foundStatusInTable.contains(Status.FAILED.title)) {
+                    statusContainsFailed = true;
+                }
+            }
+
+            if (!statusContainsFailed) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * The list is virtualized, so the row is only rendered reliably when the list is narrowed down by the search.
+     */
+    private UiElement searchAndFindFailureAspectRow(final String failureAspect) {
+        final String[] splitFailure = splitFailureAspect(failureAspect);
+        return search(splitFailure[1].trim()).findFailureAspectRow(splitFailure);
+    }
+
+    private UiElement findFailureAspectRow(final String[] splitFailure) {
+        return failureAspectsTable.find(subFailureAspectRow.with(splitFailure[0], splitFailure[1]));
+    }
+
+    private String[] splitFailureAspect(final String failureAspect) {
+        String[] splitFailure = failureAspect.split(":", 2);
+        Assert.assertEquals(splitFailure.length, 2, "Failure aspect must contain error type and message separated by ':'.");
+        return splitFailure;
     }
 }

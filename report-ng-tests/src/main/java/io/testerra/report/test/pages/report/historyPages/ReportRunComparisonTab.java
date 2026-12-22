@@ -24,22 +24,28 @@ package io.testerra.report.test.pages.report.historyPages;
 import eu.tsystems.mms.tic.testframework.pageobjects.Check;
 import eu.tsystems.mms.tic.testframework.pageobjects.PreparedLocator;
 import eu.tsystems.mms.tic.testframework.pageobjects.UiElement;
-import io.testerra.report.test.pages.report.methodReport.ReportMethodHistoryTab;
+import io.testerra.report.test.pages.report.methodReport.ReportDetailsTab;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.testng.Assert;
+
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class ReportRunComparisonTab extends AbstractReportHistoryPage {
-    @Check
-    private final UiElement testExecutionSelect = pageContent.find(By.xpath(".//mdc-select[@label = 'Compare latest run with']"));
-    @Check
-    protected final UiElement runOverviewCardOfPreviousRun = pageContent.find(By.xpath("(//run-overview-card)[1]"));
-    @Check
-    private final UiElement runOverviewCardOfCurrentRun = pageContent.find(By.xpath("(//run-overview-card)[2]"));
+    private static final Pattern RUN_INDEX_PATTERN = Pattern.compile("Run (\\d+) ");
 
-    PreparedLocator preparedMethodLinkLocator = LOCATE.prepare("//a[contains(@route-href, 'method') and text()='%s']");
-    PreparedLocator preparedClassLinkLocator = LOCATE.prepare("//a[contains(@route-href, 'class') and text()='%s']");
-    private final UiElement tableHead = pageContent.find(By.xpath(".//thead"));
+    @Check
+    private final UiElement runSelect = pageContent.find(By.xpath(".//*[@data-testid='run-comparison-select']"));
+    @Check
+    private final UiElement selectedRunCard = pageContent.find(cardboxLocator.with("run-compare-selected-run"));
+    @Check
+    private final UiElement latestRunCard = pageContent.find(cardboxLocator.with("run-compare-latest-run"));
+    @Check
+    private final UiElement methodsCard = pageContent.find(cardboxLocator.with("run-compare-methods"));
+
+    private final PreparedLocator statisticsLocator = LOCATE.prepare(".//*[@data-testid='run-compare-stat' and @data-stat-name='%s']");
+    private final PreparedLocator methodLinkLocator = LOCATE.prepare(".//*[@data-testid='run-compare-method-link' and normalize-space(.)='%s']");
+    private final PreparedLocator classLinkLocator = LOCATE.prepare(".//a[contains(@href, 'class') and normalize-space(.)='%s']");
 
     /**
      * Constructor for existing sessions.
@@ -50,100 +56,44 @@ public class ReportRunComparisonTab extends AbstractReportHistoryPage {
         super(driver);
     }
 
-    public enum ComparisonTableEntry {
-        PREVIOUS_STATUS(0), CURRENT_STATUS(1), CLASS(2), METHOD(3);
-
-        private final int value;
-
-        ComparisonTableEntry(final int value) {
-            this.value = value;
-        }
-
-        public int index() {
-            return this.value;
-        }
+    public int getSelectedHistoryIndex() {
+        final Matcher matcher = RUN_INDEX_PATTERN.matcher(runSelect.expect().text().getActual());
+        return matcher.find() ? Integer.parseInt(matcher.group(1)) : 0;
     }
 
-    private UiElement getHeaderRow(ComparisonTableEntry tableEntry) {
-
-        String headerRowLocator = ".//tr";
-
-        switch (tableEntry) {
-            case PREVIOUS_STATUS:
-                headerRowLocator = "(//th[contains(text(),'Status')])[1]";
-                break;
-            case CURRENT_STATUS:
-                headerRowLocator = "(//th[contains(text(),'Status')])[2]";
-                break;
-            case CLASS:
-                headerRowLocator = "//th//div[contains(text(),'Class')]";
-                break;
-            case METHOD:
-                headerRowLocator = "//th//div[contains(text(),'Method')]";
-                break;
-        }
-
-        return tableHead.find(By.xpath(headerRowLocator));
+    public void assertSelectedRunStatistics(String statisticsName, String value) {
+        assertStatistics(selectedRunCard, statisticsName, value);
     }
 
-    public void assertPreviousStatusColumnHeadlineContainsCorrectHistoryIndex(int historyIndex) {
-        //get table head of previous status column
-        final UiElement headerRowClass = getHeaderRow(ComparisonTableEntry.PREVIOUS_STATUS);
-        String tableHeadPreviousStatusColumn = headerRowClass.expect().text().getActual();
-
-        //compare
-        Assert.assertEquals(tableHeadPreviousStatusColumn, String.format("Status (Run %d)", historyIndex), "Headline should contain correct history index!");
+    public void assertLatestRunStatistics(String statisticsName, String value) {
+        assertStatistics(latestRunCard, statisticsName, value);
     }
 
-    public void assertCurrentStatusColumnHeadlineContainsCorrectHistoryIndex(int historyIndex) {
-        //get table head of current status column
-        final UiElement headerRowClass = getHeaderRow(ComparisonTableEntry.CURRENT_STATUS);
-        String tableHeadCurrentStatusColumn = headerRowClass.expect().text().getActual();
-
-        //compare
-        Assert.assertEquals(tableHeadCurrentStatusColumn, String.format("Status (Run %d)", historyIndex), "Headline should contain correct history index!");
+    public void assertSelectedRunStatusColumnHeadline(int historyIndex) {
+        assertStatusColumnHeadline("run-compare-selected-status-header", historyIndex);
     }
 
-    private By getXpathToStatistics(String statisticsName) {
-        final String xPathToStatisticsItemTemplate = ".//mdc-list-item[.//span[text()='%s']]";
-        return By.xpath(String.format(xPathToStatisticsItemTemplate, statisticsName));
+    public void assertLatestRunStatusColumnHeadline(int historyIndex) {
+        assertStatusColumnHeadline("run-compare-latest-status-header", historyIndex);
     }
 
-    public void checkStatisticsOfCurrentRun(String statisticsName, String value) {
-        final UiElement statisticsElement = runOverviewCardOfCurrentRun.find((getXpathToStatistics(statisticsName)));
-        statisticsElement.expect().text().contains(value).is(true);
-    }
-
-    public void checkStatisticsOfPreviousRun(String statisticsName, String value) {
-        final UiElement statisticsElement = runOverviewCardOfPreviousRun.find((getXpathToStatistics(statisticsName)));
-        statisticsElement.expect().text().contains(value).is(true);
-    }
-
-    public String getTextOfExecutionSelect() {
-        return testExecutionSelect.expect().text().getActual();
+    public ReportDetailsTab clickOnMethodInTable(String methodName) {
+        methodsCard.find(methodLinkLocator.with(methodName)).click();
+        return createPage(ReportDetailsTab.class);
     }
 
     public ReportTestClassesTab clickOnClassInTable(String className) {
-        UiElement subElement = pageContent.find(this.preparedClassLinkLocator.with(className));
-        subElement.click();
+        methodsCard.find(classLinkLocator.with(className)).click();
         return createPage(ReportTestClassesTab.class);
     }
 
-    public ReportMethodHistoryTab clickOnMethodInTable(String methodName) {
-        UiElement subElement = pageContent.find(this.preparedMethodLinkLocator.with(methodName));
-        subElement.click();
-        return createPage(ReportMethodHistoryTab.class);
+    private void assertStatistics(UiElement card, String statisticsName, String value) {
+        card.find(statisticsLocator.with(statisticsName)).expect().text().contains(value).is(true,
+                String.format("Statistics '%s' should contain '%s'.", statisticsName, value));
     }
 
-    public int getSelectedHistoryIndex() {
-        String input = getTextOfExecutionSelect();
-        int historyIndex = 0;
-        java.util.regex.Pattern pattern = java.util.regex.Pattern.compile("Run (\\d+) ");
-        java.util.regex.Matcher matcher = pattern.matcher(input);
-
-        if (matcher.find()) {
-            historyIndex = Integer.parseInt(matcher.group(1));
-        }
-        return historyIndex;
+    private void assertStatusColumnHeadline(String testId, int historyIndex) {
+        methodsCard.find(By.xpath(String.format(".//*[@data-testid='%s']", testId)))
+                .expect().text().is(String.format("Status (Run %d)", historyIndex), "Headline should contain correct history index!");
     }
 }

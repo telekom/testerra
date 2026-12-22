@@ -23,6 +23,8 @@ package io.testerra.report.test.pages.report.historyPages;
 
 import eu.tsystems.mms.tic.testframework.pageobjects.Check;
 import eu.tsystems.mms.tic.testframework.pageobjects.UiElement;
+import eu.tsystems.mms.tic.testframework.pageobjects.UiElementList;
+import eu.tsystems.mms.tic.testframework.pageobjects.PreparedLocator;
 import io.testerra.report.test.pages.report.methodReport.ReportMethodHistoryTab;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -32,19 +34,18 @@ import java.util.stream.Collectors;
 
 public class ReportTestRunTab extends AbstractReportHistoryPage {
     @Check
-    private final UiElement testHistoryChart = pageContent.find(By.xpath(".//test-history-chart//echart[.//canvas]"));
+    private final UiElement testHistoryCard = pageContent.find(cardboxLocator.with("history-test-runs-chart"));
     @Check
-    private final UiElement testStatusSelect = pageContent.find(By.xpath(".//mdc-select[@label = 'Status']"));
+    protected final UiElement historyStatisticsCard = pageContent.find(cardboxLocator.with("history-statistics"));
     @Check
-    protected final UiElement historyStatisticsCard = pageContent.find(By.xpath(".//history-statistics-card"));
+    private final UiElement statusShareCard = pageContent.find(cardboxLocator.with("history-status-share"));
     @Check
-    private final UiElement statusShareChart = pageContent.find(By.xpath(".//status-share-chart//echart[.//canvas]"));
+    protected final UiElement topFlakyTestsCard = pageContent.find(cardboxLocator.with("history-top-flaky"));
+    private final UiElementList<UiElement> topFlakyTests = topFlakyTestsCard.find(By.xpath(".//*[@data-testid='history-top-flaky-item']")).list();
     @Check
-    protected final UiElement topFlakyTestsCard = pageContent.find(By.xpath(".//mdc-card[.//div[text()='Top 3 flaky tests']]"));
-    private final UiElement topFlakyTestsLink = topFlakyTestsCard.find(By.xpath("/mdc-list//mdc-list-item"));
-    @Check
-    protected final UiElement topFailingTestsCard = pageContent.find(By.xpath(".//mdc-card[.//div[text()='Top 3 failing tests']]"));
-    private final UiElement topFailingTestsLink = topFailingTestsCard.find(By.xpath("/mdc-list//mdc-list-item"));
+    protected final UiElement topFailingTestsCard = pageContent.find(cardboxLocator.with("history-top-failing"));
+    private final UiElementList<UiElement> topFailingTests = topFailingTestsCard.find(By.xpath(".//*[@data-testid='history-top-failing-item']")).list();
+    private final PreparedLocator statisticsLocator = LOCATE.prepare(".//*[@data-testid='history-stat' and @data-stat-name='%s']");
 
     /**
      * Constructor for existing sessions.
@@ -55,36 +56,28 @@ public class ReportTestRunTab extends AbstractReportHistoryPage {
         super(driver);
     }
 
-    private By getXpathToStatistics(String statisticsName) {
-        final String xPathToStatisticsItemTemplate = ".//mdc-list-item[.//span[text()='%s']]";
-        return By.xpath(String.format(xPathToStatisticsItemTemplate, statisticsName));
-    }
-
     public void assertHistoryChartMatchesScreenshot(double pixelDistance) {
-        this.testHistoryChart.expect().screenshot().pixelDistance("test_history_chart").isLowerThan(pixelDistance);
+        this.testHistoryCard.expect().screenshot().pixelDistance("test_history_chart").isLowerThan(pixelDistance);
     }
 
     public List<String> getOrderListOfTopFlakyTests() {
-        return topFlakyTestsLink.list()
-                .stream()
+        return topFlakyTests.stream()
                 .map(uiElement -> uiElement.expect().text().getActual())
                 .collect(Collectors.toList());
     }
 
     public List<String> getOrderListOfTopFailingTests() {
-        return topFailingTestsLink.list()
-                .stream()
+        return topFailingTests.stream()
                 .map(uiElement -> uiElement.expect().text().getActual())
                 .collect(Collectors.toList());
     }
 
     public void checkStatistics(String statisticsName, String value) {
-        final UiElement statisticsElement = historyStatisticsCard.find((getXpathToStatistics(statisticsName)));
-        statisticsElement.expect().text().contains(value).is(true);
+        historyStatisticsCard.find(statisticsLocator.with(statisticsName)).expect().text().contains(value).is(true);
     }
 
     public ReportMethodHistoryTab clickOnTopFlakyTest() {
-        topFlakyTestsLink.list().first().click();
+        topFlakyTests.first().click();
         return createPage(ReportMethodHistoryTab.class);
     }
 }

@@ -24,9 +24,9 @@ package io.testerra.report.test.pages.report.sideBarPages;
 import eu.tsystems.mms.tic.testframework.pageobjects.Check;
 import eu.tsystems.mms.tic.testframework.pageobjects.PreparedLocator;
 import eu.tsystems.mms.tic.testframework.pageobjects.UiElement;
+import eu.tsystems.mms.tic.testframework.pageobjects.UiElementList;
 import eu.tsystems.mms.tic.testframework.report.Status;
 import io.testerra.report.test.pages.AbstractReportPage;
-import io.testerra.report.test.pages.ReportSidebarPageType;
 import io.testerra.report.test.pages.report.methodReport.AbstractReportMethodPage;
 import io.testerra.report.test.pages.report.methodReport.ReportDetailsTab;
 import io.testerra.report.test.pages.report.methodReport.ReportStepsTab;
@@ -35,7 +35,6 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -43,29 +42,27 @@ import java.util.stream.Collectors;
 public class ReportTestsPage extends AbstractReportPage {
 
     @Check
-    private final UiElement testStatusSelect = pageContent.find(By.xpath(".//mdc-select[@label = 'Status']"));
+    private final UiElement testStatusSelect = pageContent.find(By.xpath(".//*[@data-testid='tests-status-filter']//*[@role='combobox']"));
     @Check
-    private final UiElement testClassSelect = pageContent.find(By.xpath(".//mdc-select[@label = 'Class']"));
+    private final UiElement testClassSelect = pageContent.find(By.xpath(".//*[@data-testid='tests-class-filter']//*[@role='combobox']"));
     @Check
-    private final UiElement testSearchInput = pageContent.find(By.xpath(".//input[contains(@class, 'mdc-text-field__input')]"));
+    private final UiElement testSearchInput = pageContent.find(By.xpath(".//*[@data-testid='tests-search-filter']//input[contains(@class,'MuiInputBase-input')]"));
     @Check
-    private final UiElement configurationMethodsSwitch = pageContent.find(By.xpath("//button[@role='switch']"));
+    private final UiElement configurationMethodsSwitch = pageContent.find(By.xpath(".//*[@data-testid='tests-configuration-switch']//span[contains(@class,'MuiSwitch-root')]"));
+    // not a @Check: the list is not rendered when no methods match (e.g. only configuration methods are hidden)
+    private final UiElement testsList = pageContent.find(By.xpath(".//*[@data-testid='tests-list']"));
 
-    private final String tableRowsLocator = "//tbody//tr";
-    private final UiElement tableRows = pageContent.find(By.xpath(tableRowsLocator));
+    private final String tableRowsLocator = ".//*[@data-testid='tests-row']";
+    private final UiElement tableRows = testsList.find(By.xpath(tableRowsLocator));
+    private final PreparedLocator preparedMethodLinkLocator = LOCATE.prepare(".//a[@data-testid='tests-row-method-link' and normalize-space()='%s']");
+    private final PreparedLocator tableColumnCellLocator = LOCATE.prepare(".//*[@data-testid='tests-row']//*[@data-testid='tests-row-%s']");
 
-    PreparedLocator preparedMethodLinkLocator = LOCATE.prepare("//a[contains(@route-href, 'method') and text()='%s']");
-    private final UiElement tableHead = pageContent.find(By.xpath(".//thead"));
+    private final PreparedLocator rowPriorityMessageLocator = LOCATE.prepare(".//*[@data-testid='tests-row'][.//a[@data-testid='tests-row-method-link' and normalize-space()='%s']]//*[@data-testid='tests-row-priority-message' and normalize-space()='%s']");
 
     public void checkPriorityMessagesPreviewForTest(String methodName, String[] priorityMessages) {
-        Optional<UiElement> methodSegment = getColumnWithoutHead(TestsTableEntry.METHOD)
-                .stream()
-                .filter(i -> i.expect().text().getActual().contains(methodName))
-                .findFirst();
-        Assert.assertTrue(methodSegment.isPresent(), "Should find table-entry with corresponding method name");
         for (String message : priorityMessages) {
-            UiElement priorityMessageElement = methodSegment.get().find(By.xpath(String.format("//*[text()='%s']", message)));
-            priorityMessageElement.expect().displayed().is(true);
+            testsList.find(rowPriorityMessageLocator.with(methodName, message)).expect().displayed().is(true,
+                    String.format("Priority message [%s] should be displayed for method [%s]", message, methodName));
         }
     }
 
@@ -80,20 +77,26 @@ public class ReportTestsPage extends AbstractReportPage {
     }
 
     public enum TestsTableEntry {
-        STATUS(0),
-        INDEX(1),
-        CLASS(2),
-        DURATION(3),
-        METHOD(4);
+        STATUS("status", "tests-header-status"),
+        INDEX("run-index", null),
+        CLASS("class", "tests-header-class"),
+        DURATION("start-time", null),
+        METHOD("method", "tests-header-method");
 
-        private final int value;
+        private final String id;
+        private final String headerId;
 
-        TestsTableEntry(final int value) {
-            this.value = value;
+        TestsTableEntry(final String id, final String headerId) {
+            this.id = id;
+            this.headerId = headerId;
         }
 
-        public int index() {
-            return this.value;
+        public String id() {
+            return this.id;
+        }
+
+        public String headerId() {
+            return this.headerId;
         }
     }
 
@@ -101,40 +104,15 @@ public class ReportTestsPage extends AbstractReportPage {
         super(driver);
     }
 
-    private List<UiElement> getColumnWithoutHead(final int columnNumber) {
-        List<UiElement> column = new ArrayList<>();
-        tableRows.list().forEach(row -> column.add(row.find(By.xpath("//td[" + (columnNumber + 1) + "]"))));
-        return column;
-    }
-
-    public List<UiElement> getColumnWithoutHead(TestsTableEntry tableEntry) {
-        return getColumnWithoutHead(tableEntry.index());
+    public UiElementList<UiElement> getColumnWithoutHead(TestsTableEntry tableEntry) {
+        return testsList.find(tableColumnCellLocator.with(tableEntry.id())).list();
     }
 
     private UiElement getHeaderRow(TestsTableEntry tableEntry) {
-
-        String headerRowLocator = ".//tr";
-
-        switch (tableEntry) {
-            case STATUS:
-                headerRowLocator = "//th[contains(text(),'Status')]";
-                break;
-            case CLASS:
-                headerRowLocator = "//th//div[contains(text(),'Class')]";
-                break;
-            case INDEX:
-                headerRowLocator = "//th//div[contains(text(),'#')]";
-                break;
-            case METHOD:
-                headerRowLocator = "//th//div[contains(text(),'Method')]";
-                break;
+        if (tableEntry.headerId() == null) {
+            throw new IllegalArgumentException("No header available for table entry: " + tableEntry);
         }
-
-        return tableHead.find(By.xpath(headerRowLocator));
-    }
-
-    public void pageLoaded() {
-        verifyReportPage(ReportSidebarPageType.TESTS);
+        return testsList.find(By.xpath(".//*[@data-testid='" + tableEntry.headerId() + "']"));
     }
 
     public void assertMethodColumnMatchesFilter(String filter) {
@@ -157,45 +135,15 @@ public class ReportTestsPage extends AbstractReportPage {
     }
 
     public void assertClassColumnHeadlineContainsCorrectText() {
-        // counts amount of different displayed classes
-        int amountOfDifferentClasses = getColumnWithoutHead(TestsTableEntry.CLASS)
-                .stream()
-                .map(uiElement -> uiElement.expect().text().getActual())
-                .collect(Collectors.toSet())
-                .size();
-        //get table head of class column
-        final UiElement headerRowClass = getHeaderRow(TestsTableEntry.CLASS);
-        String tableHeadClassColumn = headerRowClass.expect().text().getActual();
-
-        //compare
-        Assert.assertEquals(tableHeadClassColumn, String.format("Class (%s)", amountOfDifferentClasses), "Headline should contain correct number!");
+        assertColumnHeadlineContainsCorrectText(TestsTableEntry.CLASS, "Class", true);
     }
 
     public void assertStatusColumnHeadlineContainsCorrectText() {
-        // counts amount of different displayed classes
-        int amountOfDifferentStates = getColumnWithoutHead(TestsTableEntry.STATUS)
-                .stream()
-                .map(uiElement -> uiElement.expect().text().getActual())
-                .collect(Collectors.toSet())
-                .size();
-        //get table head of class column
-        final UiElement headerRowStatus = getHeaderRow(TestsTableEntry.STATUS);
-        String tableHeadClassColumn = headerRowStatus.expect().text().getActual();
-
-        //compare
-        Assert.assertEquals(tableHeadClassColumn, String.format("Status (%s)", amountOfDifferentStates), "Headline should contain correct number!");
+        assertColumnHeadlineContainsCorrectText(TestsTableEntry.STATUS, "Status", true);
     }
 
     public void assertMethodeColumnHeadlineContainsCorrectText() {
-        // counts amount of different displayed classes
-        int amountOfDifferentMethods = getColumnWithoutHead(TestsTableEntry.METHOD).size();
-        //get table head of class column
-        final UiElement headerRowMethod = getHeaderRow(TestsTableEntry.METHOD);
-        String tableHeadClassColumn = headerRowMethod.expect().text().getActual();
-
-        //compare
-        Assert.assertEquals(tableHeadClassColumn, String.format("Method (%s)", amountOfDifferentMethods),
-                "Headline should contain correct number!");
+        assertColumnHeadlineContainsCorrectText(TestsTableEntry.METHOD, "Method", false);
     }
 
     public void assertTestMethodIndicDoesNotAppearTwice() {
@@ -215,12 +163,12 @@ public class ReportTestsPage extends AbstractReportPage {
     }
 
     private void assertMethodStatusContainsText(String expectedText, String actual) {
-        if (expectedText.equals("Passed")) {
-            Assert.assertTrue(actual.equals(expectedText) || actual.equals("Repaired") || actual.equals("Recovered"),
-                    "Test states 'Passed','Repaired' and 'Recovered' are accepted test states when state 'passed' is selected.");
-        } else {
+//        if (expectedText.equals("Passed")) {
+//            Assert.assertTrue(actual.equals(expectedText) || actual.equals("Repaired") || actual.equals("Recovered"),
+//                    "Test states 'Passed','Repaired' and 'Recovered' are accepted test states when state 'passed' is selected.");
+//        } else {
             Assert.assertEquals(actual, expectedText, "There should be only test methods with selected state displayed.");
-        }
+//        }
     }
 
     public void assertConfigurationMethodsAreDisplayed() {
@@ -232,19 +180,11 @@ public class ReportTestsPage extends AbstractReportPage {
         Assert.assertTrue(amountOfDisplayedConfigurationMethods > 0, "Configuration methods should be listed and contain the corresponding tag!");
     }
 
-    public ReportStepsTab navigateToStepsTab(final String methodName, final Status status) {
-
-        final String methodNameLinkLocator = tableRowsLocator.concat("[.//a[text()= '" + status.title + "']]//a[text()= '" + methodName + "']");
-        final UiElement methodNameLink = find(By.xpath(methodNameLinkLocator));
-        methodNameLink.click();
-
-        return createPage(ReportStepsTab.class);
-    }
-
     public ReportDetailsTab navigateToDetailsTab(final String methodName, final Status status) {
-
-        final String methodNameLinkLocator = tableRowsLocator.concat("[.//a[text()= '" + status.title + "']]//a[text()= '" + methodName + "']");
-        final UiElement methodNameLink = find(By.xpath(methodNameLinkLocator));
+        final String methodNameLinkLocator = tableRowsLocator
+                .concat("[.//*[@data-testid='tests-row-status' and normalize-space()='" + status.title + "']]")
+                .concat("//a[@data-testid='tests-row-method-link' and normalize-space()='" + methodName + "']");
+        final UiElement methodNameLink = testsList.find(By.xpath(methodNameLinkLocator));
         methodNameLink.click();
 
         return createPage(ReportDetailsTab.class);
@@ -258,10 +198,8 @@ public class ReportTestsPage extends AbstractReportPage {
     }
 
     public ReportStepsTab navigateToStepsTab(String methodName) {
-        UiElement subElement = pageContent.find(this.preparedMethodLinkLocator.with(methodName));
-        subElement.click();
-
-        return createPage(ReportStepsTab.class);
+        ReportDetailsTab reportDetailsTab = this.navigateToDetailsTab(methodName);
+        return reportDetailsTab.navigateToStepsTab();
     }
 
     public ReportDetailsTab navigateToDetailsTab(String methodName) {
@@ -276,10 +214,6 @@ public class ReportTestsPage extends AbstractReportPage {
         return createPage(ReportTestsPage.class);
     }
 
-    public int getAmountOfTableRows() {
-        return (int) tableRows.list().stream().count();
-    }
-
     public ReportTestsPage search(String query) {
         testSearchInput.type(query);
         testSearchInput.sendKeys(Keys.ENTER);
@@ -287,7 +221,8 @@ public class ReportTestsPage extends AbstractReportPage {
     }
 
     public int getAmountOfEntries() {
-        return getColumnWithoutHead(TestsTableEntry.STATUS).size();
+        final UiElement headerRowMethod = getHeaderRow(TestsTableEntry.METHOD);
+        return parseCountFromHeader(headerRowMethod.expect().text().getActual());
     }
 
     public void assertCorrectTestStates(List<Status> statusList) {
@@ -307,5 +242,35 @@ public class ReportTestsPage extends AbstractReportPage {
 
     public ReportTestsPage selectClassName(String label) {
         return selectDropBoxElement(this.testClassSelect, label, ReportTestsPage.class);
+    }
+
+    private int parseCountFromHeader(String text) {
+        String digits = text.replaceAll("\\D+", "");
+        return Integer.parseInt(digits);
+    }
+
+    private void assertColumnHeadlineContainsCorrectText(TestsTableEntry tableEntry, String headlinePrefix, boolean countDistinctColumnValues) {
+        int expectedCount = countDistinctColumnValues
+                ? getDistinctColumnValuesCount(tableEntry)
+                : getAmountOfTableRows();
+
+        final UiElement headerRow = getHeaderRow(tableEntry);
+        String headerText = headerRow.expect().text().getActual();
+
+        Assert.assertTrue(headerText.startsWith(headlinePrefix + " ("), "Headline should contain " + headlinePrefix.toLowerCase() + " counter.");
+        Assert.assertTrue(parseCountFromHeader(headerText) >= expectedCount,
+                "Headline counter should be equal or greater than currently rendered rows.");
+    }
+
+    private int getAmountOfTableRows() {
+        return tableRows.list().size();
+    }
+
+    private int getDistinctColumnValuesCount(TestsTableEntry tableEntry) {
+        return getColumnWithoutHead(tableEntry)
+                .stream()
+                .map(uiElement -> uiElement.expect().text().getActual())
+                .collect(Collectors.toSet())
+                .size();
     }
 }

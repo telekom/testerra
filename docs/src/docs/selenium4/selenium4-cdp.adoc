@@ -186,7 +186,7 @@ public class ChromeDevToolsTests extends TesterraTest implements
 .'Broken' page resources
 [source, java]
 ----
-import org.openqa.selenium.devtools.v152.log.model.LogEntry;
+import org.openqa.selenium.devtools.v159.log.model.LogEntry;
 ...
 
 public class ChromeDevToolsTests extends TesterraTest implements
@@ -227,9 +227,9 @@ public class ChromeDevToolsTests extends TesterraTest implements
 
 [source, java]
 ----
-import org.openqa.selenium.devtools.v152.network.Network;
-import org.openqa.selenium.devtools.v152.network.model.RequestWillBeSent;
-import org.openqa.selenium.devtools.v152.network.model.ResponseReceived;
+import org.openqa.selenium.devtools.v159.network.Network;
+import org.openqa.selenium.devtools.v159.network.model.RequestWillBeSent;
+import org.openqa.selenium.devtools.v159.network.model.ResponseReceived;
 ...
 
 public class ChromeDevToolsTests extends TesterraTest implements

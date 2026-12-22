@@ -1,6 +1,6 @@
 package io.testerra.report.test;
 
-import eu.tsystems.mms.tic.testframework.common.DefaultPropertyManager;
+import eu.tsystems.mms.tic.testframework.common.PropertyManagerProvider;
 import eu.tsystems.mms.tic.testframework.report.Status;
 import io.testerra.report.test.pages.ReportSidebarPageType;
 import io.testerra.report.test.pages.pretest.NonExistingPage;
@@ -15,9 +15,12 @@ import io.testerra.report.test.pages.utils.LogLevel;
 import io.testerra.report.test.pages.utils.TestData;
 import org.testng.annotations.DataProvider;
 
-public class TestDataProvider {
+import java.util.List;
+import java.util.Map;
 
-    @DataProvider(parallel = true)
+public class TestDataProvider implements PropertyManagerProvider {
+
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForDifferentTestMethodForEachStatus() {
         return new Object[][]{
                 {"test_Passed"},
@@ -29,7 +32,7 @@ public class TestDataProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForTestStates() {
         return new Object[][]{
                 {Status.PASSED},
@@ -42,7 +45,7 @@ public class TestDataProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForDashBoardTestStates() {
         return new Object[][]{
                 {Status.PASSED},
@@ -52,17 +55,38 @@ public class TestDataProvider {
         };
     }
 
-    @DataProvider(parallel = true)
-    public static Object[][] dataProviderForDifferentTestStatesWithAmounts() {
+    @DataProvider(parallel = false)
+    public static Object[][] dataProviderStatusClasses() {
         return new Object[][]{
-                {5, Status.FAILED},
-                {4, Status.FAILED_EXPECTED},
-                {4, Status.SKIPPED},
-                {5, Status.PASSED}
+                {Status.PASSED, List.of(
+                        Map.of("name", "GenerateExpectedFailedStatusInTesterraReportTest", "value", 2),
+                        Map.of("name", "GenerateScreenshotsInTesterraReportTest", "value", 1),
+                        Map.of("name", "GeneratePassedStatusInTesterraReportTest", "value", 2))},
+                {Status.FAILED, List.of(
+                        Map.of("name", "GenerateFailedStatusInTesterraReportTest", "value", 3),
+                        Map.of("name", "GenerateScreenshotsInTesterraReportTest", "value", 1),
+                        Map.of("name", "GenerateSkippedStatusInTesterraReportTest", "value", 1))},
+                {Status.FAILED_EXPECTED, List.of(
+                        Map.of("name", "GenerateExpectedFailedStatusInTesterraReportTest", "value", 4))},
+                {Status.SKIPPED, List.of(
+                        Map.of("name", "GenerateSkippedStatusInTesterraReportTest", "value", 3),
+                        Map.of("name", "GenerateSkippedStatusViaBeforeMethodInTesterraReportTest", "value", 1))}
         };
     }
 
-    @DataProvider(parallel = true)
+
+    @DataProvider(parallel = false)
+    public static Object[][] dataProviderForDifferentTestStatesWithAmounts() {
+        return new Object[][]{
+                {Status.PASSED, 5, "1 Repaired"},
+                {Status.PASSED, 5, "1 Recovered"},
+                {Status.FAILED, 5, "1 Retried"},
+                {Status.FAILED_EXPECTED, 4, null},
+                {Status.SKIPPED, 4, null},
+        };
+    }
+
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForDifferentTestClasses() {
         return new Object[][]{
                 {"GeneratePassedStatusInTesterraReportTest"},
@@ -74,7 +98,7 @@ public class TestDataProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForFailureAspects() {
         return new Object[][]{
                 {"AssertionError"},
@@ -85,14 +109,14 @@ public class TestDataProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForLogLevel() {
         return new Object[][]{
                 {LogLevel.INFO}, {LogLevel.WARN}, {LogLevel.ERROR}
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForFailureAspectsTypes() {
         return new Object[][]{
                 {FailureAspectType.MAJOR},
@@ -100,7 +124,7 @@ public class TestDataProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForTestsWithoutFailureAspect() {
         return new Object[][]{
                 {"test_Passed"},
@@ -119,7 +143,7 @@ public class TestDataProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForPreTestMethodsWithStatusExpectedFailed() {
         return new Object[][]{
                 {new TestData("test_expectedFailedAssertCollector", "ASSERT.fail(\"failed1\");", "ASSERT.fail(\"failed2\");")},
@@ -128,7 +152,7 @@ public class TestDataProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForPreTestMethodsWithScreenshot() {
         return new Object[][]{
                 {"test_takeScreenshotOnExclusiveSession_fails"},
@@ -136,7 +160,7 @@ public class TestDataProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForPreTestMethodsWithStatusSkipped() {
         return new Object[][]{
                 {"test_SkippedNoStatus"},
@@ -146,7 +170,7 @@ public class TestDataProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForNavigationBetweenDifferentPages() {
         return new Object[][]{
                 {ReportSidebarPageType.TESTS, ReportTestsPage.class},
@@ -156,17 +180,16 @@ public class TestDataProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderFailureCorridorBounds() {
-        new DefaultPropertyManager().loadProperties("report-ng-tests/src/test/resources/test.properties");
         return new Object[][]{
-                {"High", new DefaultPropertyManager().getLongProperty("tt.failure.corridor.allowed.failed.tests.high"), 3},
-                {"Mid", new DefaultPropertyManager().getLongProperty("tt.failure.corridor.allowed.failed.tests.mid"), 2},
-                {"Low", new DefaultPropertyManager().getLongProperty("tt.failure.corridor.allowed.failed.tests.low"), 0}
+                {"High", PROPERTY_MANAGER.getLongProperty("tt.failure.corridor.allowed.failed.tests.high"), 3},
+                {"Mid", PROPERTY_MANAGER.getLongProperty("tt.failure.corridor.allowed.failed.tests.mid"), 2},
+                {"Low", PROPERTY_MANAGER.getLongProperty("tt.failure.corridor.allowed.failed.tests.low"), 0}
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForPreTestMethods_Classes_States() {
         return new Object[][]{
                 //passed
@@ -186,7 +209,7 @@ public class TestDataProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForPreTestMethods_Classes_States_ForStepsType() {
         return new Object[][]{
                 //passed
@@ -198,7 +221,7 @@ public class TestDataProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForPreTestMethods_Classes_States_ForDetailsType() {
         return new Object[][]{
                 // skipped
@@ -212,7 +235,7 @@ public class TestDataProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForFailureAspectsWithCorrespondingStates() {
         return new Object[][]{
                 {new TestData("AssertionError: Creating TestStatus 'Failed'", new Status[]{Status.FAILED, Status.FAILED})},
@@ -230,7 +253,7 @@ public class TestDataProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForFailureAspectsWithCorrespondingMethodNames() {
         return new Object[][]{
                 {"AssertionError: 'Failed' on reached Page.", Status.FAILED, "test_Failed_WithScreenShot"},
@@ -239,7 +262,7 @@ public class TestDataProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] failureAspectsWithMultipleStatus() {
         return new Object[][]{
                 {new TestData("AssertionError: Creating TestStatus 'Failed'", new Status[]{Status.FAILED, Status.FAILED})},
@@ -250,7 +273,7 @@ public class TestDataProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForPreTestMethodsWithFailureAspects() {
         return new Object[][]{
                 {new TestData("test_SkippedNoStatus", "SkipException: Test Skipped.")},
@@ -260,7 +283,7 @@ public class TestDataProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderForPreTestMethodsWithFailureAspect() {
         return new Object[][]{
                 // skipped
@@ -272,13 +295,13 @@ public class TestDataProvider {
                 // retried
                 {new TestData("test_PassedAfterRetry", Status.RETRIED)},
                 // failed data provider method
-                {new TestData( "dataProviderWithError", Status.FAILED)},
+                {new TestData("dataProviderWithError", Status.FAILED)},
                 // failed before method
                 {new TestData("beforeMethodFailing", Status.FAILED)}
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderMultipleScreenShotTests() {
         return new Object[][]{
                 {"test_takeScreenshotOnErrorWithMultipleActiveSessionsError", "GenerateScreenshotsInTesterraReportTest", ReportDetailsTab.class},
@@ -289,7 +312,7 @@ public class TestDataProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderSingleScreenShotTests() {
         return new Object[][]{
                 {"test_takeScreenshotOnExclusiveSession_fails", "GenerateScreenshotsInTesterraReportTest", ReportDetailsTab.class},
@@ -297,7 +320,7 @@ public class TestDataProvider {
         };
     }
 
-    @DataProvider(parallel = true)
+    @DataProvider(parallel = false)
     public static Object[][] dataProviderValidatorTest() {
         return new Object[][]{
                 // Failed Expected

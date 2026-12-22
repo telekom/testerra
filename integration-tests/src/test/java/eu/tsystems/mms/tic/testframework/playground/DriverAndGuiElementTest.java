@@ -41,6 +41,7 @@ import org.openqa.selenium.firefox.FirefoxProfile;
 import org.openqa.selenium.logging.LogType;
 import org.openqa.selenium.logging.LoggingPreferences;
 import org.openqa.selenium.remote.DesiredCapabilities;
+import org.openqa.selenium.webextension.HasWebExtensions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -132,13 +133,9 @@ public class DriverAndGuiElementTest extends AbstractTestSitesTest implements Ui
 //        File firefoxExtensionFile = new File(Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("testfiles/simple_translate-2.8.1.xpi")).getFile());
         File firefoxExtensionFile = new File(Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("testfiles/i_dont_care_about_cookies-3.4.6.xpi")).getFile());
 
-        WEB_DRIVER_MANAGER.setUserAgentConfig(Browsers.firefox, (FirefoxConfig) options -> {
-            FirefoxProfile profile = new FirefoxProfile();
-            profile.addExtension(firefoxExtensionFile);
-            options.setProfile(profile);
-        });
-
         WebDriver driver = getWebDriver();
+        ((HasWebExtensions) driver).installWebExtension(firefoxExtensionFile.getPath());
+
     }
 
     @Test
@@ -177,5 +174,15 @@ public class DriverAndGuiElementTest extends AbstractTestSitesTest implements Ui
         UiElement uiElement = finder.find(By.xpath("//div[@class='body-container']//section[@class='page_modules_page__3KcU-']//div[@id='PHX_home_r1c1']//p"));
         uiElement.screenshotToReport();
 
+    }
+
+    @Test
+    public void testsimpleUiElementWithSubject() {
+        WebDriver driver = getWebDriver();
+
+        UiElementFinder uiElementFinder = UI_ELEMENT_FINDER_FACTORY.create(driver);
+        UiElement element = uiElementFinder.find(By.id("1"));
+        element.assertThat().displayed().is(true);
+        element.assertThat().displayed().is(true, "MyCustomElement");
     }
 }

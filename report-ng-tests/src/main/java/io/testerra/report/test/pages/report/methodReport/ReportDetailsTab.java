@@ -22,39 +22,33 @@
 
 package io.testerra.report.test.pages.report.methodReport;
 
-import eu.tsystems.mms.tic.testframework.internal.asserts.StringAssertion;
 import eu.tsystems.mms.tic.testframework.pageobjects.Check;
 import eu.tsystems.mms.tic.testframework.pageobjects.PreparedLocator;
 import eu.tsystems.mms.tic.testframework.pageobjects.TestableUiElement;
 import eu.tsystems.mms.tic.testframework.pageobjects.UiElement;
-import eu.tsystems.mms.tic.testframework.report.Status;
 import io.testerra.report.test.pages.utils.RegExUtils;
-import org.apache.commons.lang3.StringUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.testng.Assert;
 
 import java.util.List;
-import java.util.Locale;
 import java.util.stream.Collectors;
 
 public class ReportDetailsTab extends AbstractReportMethodPage {
+//    @Check
+    private final UiElement failureAspects = pageContent.find(By.xpath(".//*[@data-testid='error-details-card']"));
+    private final PreparedLocator failureAspectLocator = LOCATE.prepare(".//*[@data-testid='error-details-card' and contains(.//*[@data-testid='error-details-title'], '%s')]");
     @Check
-    private final UiElement pageContent = find(By.xpath("//router-view[contains(@class,'au-target')]"));
-    @Check
-    private final UiElement testFailureAspect = pageContent.find(By.xpath("//div[contains(@class,'p1') and contains(@class,'status')]"));
-    PreparedLocator failureAspectLocator = LOCATE.prepare("//div[contains(@class,'p1') and contains(@class,'status') %s]");
-    //TODO: mandatory?
-    private final UiElement testOriginCard = pageContent.find(By.xpath("//div[./div[contains(text(), 'Origin')]]"));
-    @Check
-    private final UiElement testStacktraceCard = pageContent.find(By.xpath("//div[./div[contains(text(), 'Stacktrace')]]"));
+    private final UiElement methodStatus = testMethodCard.find(By.xpath(".//*[@data-testid='method-details-status']/*"));
 
-    private final String failureAspectCodeLineXPath = "//div[contains(@class,'line') and contains(@class,'error')]/span[@class='au-target']";
-    private final UiElement layoutComparison = find(By.xpath("//layout-comparison"));
-    PreparedLocator imgTitleLocator = LOCATE.prepare("//img[contains(@title,'%s')]");
+    private final UiElement previousFailedMethod = testMethodCard.find(By.xpath(".//*[@data-testid='method-details-previous-failed']"));
+    private final UiElement nextFailedMethod = testMethodCard.find(By.xpath(".//*[@data-testid='method-details-next-failed']"));
+
+    private final String failureAspectCodeLineXPath = ".//*[@data-testid='error-details-origin']//*[@data-testid='code-view-line' and @data-marked='true']";
+    private final PreparedLocator comparisonImageLocator = LOCATE.prepare(".//*[@data-testid='layout-comparison-%s']//img");
 
     // Root element of every overly component
-    private final UiElement dialogRoot = find(By.xpath("//div[@class = 'mdc-dialog__container']"));
+    private final UiElement dialogRoot = find(By.xpath("//*[@data-testid='comparison-dialog']"));
 
     public ReportDetailsTab(WebDriver driver) {
         super(driver);
@@ -69,35 +63,26 @@ public class ReportDetailsTab extends AbstractReportMethodPage {
         return this.getFailureAspectElement(assertMessage);
     }
 
-    public TestableUiElement getComparisonImgElement(String assertMessage, String type) {
-        PreparedLocator imgLocator = LOCATE.prepare("//layout-comparison//img[contains(@title, '%s')]");
-        return this.getFailureAspectElement(assertMessage).find(imgLocator.with(type));
+    public TestableUiElement getComparisonImgElement(String assertMessage, ScreenshotType type) {
+        return this.getFailureAspectElement(assertMessage).find(comparisonImageLocator.with(type.name().toLowerCase()));
     }
 
     private UiElement getFailureAspectElement(final String assertMessage) {
-        String messagePart = String.format("and .//span[contains(text(), '%s')]", assertMessage);
-        if (StringUtils.isNotEmpty(assertMessage)) {
-            return this.pageContent.find(failureAspectLocator.with(messagePart));
-        } else {
-            return this.pageContent.find(failureAspectLocator.with(""));
-        }
+        return assertMessage.isEmpty() ? failureAspects : pageContent.find(failureAspectLocator.with(assertMessage));
     }
 
     public void assertFailureAspectsCorrespondsToCorrectStatus(final String expectedStatusTitle) {
-        String expectedStatusTitleFormatted = expectedStatusTitle.toLowerCase();
-
-        if (expectedStatusTitleFormatted.equals(Status.FAILED_EXPECTED.title.toLowerCase(Locale.ROOT)))
-            expectedStatusTitleFormatted = "failed-expected";
-
-        final StringAssertion attributeClass = testFailureAspect.expect().attribute("class");
-        attributeClass.contains(expectedStatusTitleFormatted).is(true,
-                String.format("Failure Aspect status [%s] should correspond to method state [%s]",
-                        attributeClass.getActual(),
-                        expectedStatusTitleFormatted));
+        methodStatus.expect().text().is(expectedStatusTitle, "Method status should match the selected status");
+        String statusColor = methodStatus.expect().css("background-color").getActual();
+        failureAspects.list().forEach(card -> {
+            UiElement header = card.find(By.xpath(".//*[@data-testid='error-details-header']"));
+            Assert.assertEquals(header.expect().css("background-color").getActual(), statusColor,
+                    "Failure aspect header color should correspond to the method status");
+        });
     }
 
     public void assertTestMethodContainsCorrectFailureAspect(final String... expectedFailureAspects) {
-        final List<String> actualFailureAspects = testOriginCard.list()
+        final List<String> actualFailureAspects = failureAspects.list()
                 .stream()
                 .map(uiElement -> uiElement.find(By.xpath(failureAspectCodeLineXPath)))
                 .map(uiElement -> uiElement.waitFor().text().getActual())
@@ -112,70 +97,79 @@ public class ReportDetailsTab extends AbstractReportMethodPage {
     }
 
     public void assertSkippedTestContainsCorrespondingFailureAspect() {
-        boolean skippedTestContainsCorrespondingFailureAspect = skippedTestDependsOnFailedMethod() || skippedTestContainsSkipException() || skippedTestFailsInBeforeMethod() || skippedTestFailsInDataProvider();
+        boolean skippedTestContainsCorrespondingFailureAspect =
+                skippedTestDependsOnFailedMethod()
+                        || skippedTestContainsSkipException()
+                        || skippedTestFailsInBeforeMethod()
+                        || skippedTestFailsInDataProvider();
         //at least one condition should be true
         Assert.assertTrue(skippedTestContainsCorrespondingFailureAspect, "One skipped condition should correspond to skipped test!");
     }
 
     private boolean skippedTestContainsSkipException() {
-        UiElement failureAspectCodeLine = testOriginCard.find(By.xpath(failureAspectCodeLineXPath));
-        if (failureAspectCodeLine.waitFor().displayed(true))
-            return failureAspectCodeLine.expect().text().getActual().contains("SkipException");
-        return false;
+        return markedOriginContains("SkipException");
     }
 
     private boolean skippedTestFailsInDataProvider() {
-        //check whether code contains '@DataProvider'
-        UiElement dataProviderCode = testOriginCard.find(By.xpath("//div[contains(@class,'line')]//span[contains(text(),'@DataProvider')]"));
-        return dataProviderCode.waitFor().displayed(true);
+        return originContains("@DataProvider");
     }
 
     private boolean skippedTestFailsInBeforeMethod() {
-        //check whether code contains '@BeforeMethod()'
-        UiElement beforeMethodCode = testOriginCard.find(By.xpath("//div[contains(@class,'line')]//span[contains(text(),'@BeforeMethod(')]"));
-        return beforeMethodCode.waitFor().displayed(true);
+        return originContains("@BeforeMethod(");
     }
 
     private boolean skippedTestDependsOnFailedMethod() {
-        String failureAspect = testFailureAspect.expect().text().getActual();
+        String failureAspect = getFailureAspect().expect().text().getActual();
         String expectedContainedText = "depends on not successfully finished methods";
         return failureAspect.contains(expectedContainedText);
     }
 
-    public void assertPageIsValid() {
-        expandStacktrace();
-        assertStacktraceIsDisplayed();
-        assertContainsCodeLines();
-        assertFailLureLineIsMarked();
+    private boolean originContains(String text) {
+        return failureAspects.list().stream()
+                .anyMatch(card -> card.find(By.xpath(".//*[@data-testid='error-details-origin']")).expect().text().getActual().contains(text));
     }
 
-    private void expandStacktrace() {
-        UiElement expander = testStacktraceCard.find(By.xpath("//mdc-expandable"));
+    private boolean markedOriginContains(String text) {
+        return failureAspects.list().stream()
+                .anyMatch(card -> card.find(By.xpath(failureAspectCodeLineXPath)).list().stream()
+                        .anyMatch(line -> line.expect().text().getActual().contains(text)));
+    }
+
+    public void assertPageIsValid() {
+        ReportDetailsTab expanded = expandStacktrace();
+        expanded.assertStacktraceIsDisplayed();
+        expanded.assertContainsCodeLines();
+        expanded.assertFailureLineIsMarked();
+    }
+
+    private ReportDetailsTab expandStacktrace() {
+        UiElement expander = failureAspects.find(By.xpath(".//*[@data-testid='error-details-stacktrace-expand']"));
         expander.expect().displayed().is(true);
         expander.click();
+        return createPage(ReportDetailsTab.class);
     }
 
     private void assertStacktraceIsDisplayed() {
-        UiElement stacktrace = testStacktraceCard.find(By.xpath("//mdc-expandable//div[@class='code-view']"));
+        UiElement stacktrace = failureAspects.find(By.xpath(".//*[@data-testid='error-details-stacktrace']//*[@data-testid='code-view-line']"));
         stacktrace.expect().displayed().is(true);
         Assert.assertTrue(stacktrace.list().size() > 0, "There should be some line of stack trace displayed!");
     }
 
     private void assertContainsCodeLines() {
-        UiElement failureOrigin = testOriginCard.find(By.xpath("//div[@class='code-view']"));
+        UiElement failureOrigin = failureAspects.find(By.xpath(".//*[@data-testid='error-details-origin']//*[@data-testid='code-view-line']"));
         failureOrigin.expect().displayed().is(true);
         Assert.assertTrue(failureOrigin.list().size() > 0, "There should be some line of code displayed!");
     }
 
-    private void assertFailLureLineIsMarked() {
-        UiElement markedFailureCodeLine = testOriginCard.find(By.xpath("//div[@class='code-view']//div[contains(@class,'error')]"));
+    private void assertFailureLineIsMarked() {
+        UiElement markedFailureCodeLine = failureAspects.find(By.xpath(failureAspectCodeLineXPath));
         markedFailureCodeLine.expect().displayed().is(true);
     }
 
     public void assertStacktraceContainsExpectedFailureAspects(String... expectedFailureAspects) {
-        final List<String> actualFailureAspects = testStacktraceCard.list()
+        final List<String> actualFailureAspects = failureAspects.list()
                 .stream()
-                .map(uiElement -> uiElement.waitFor().text().getActual())
+                .map(uiElement -> uiElement.find(By.xpath(".//*[@data-testid='error-details-stacktrace']")).waitFor().text().getActual())
                 .collect(Collectors.toList());
 
         for (String failureAspect : expectedFailureAspects) {
@@ -192,30 +186,37 @@ public class ReportDetailsTab extends AbstractReportMethodPage {
     }
 
     public void assertFailsAnnotationMessage(String expectedTicketString) {
-        UiElement failsAnnotationSegment = find(By.xpath("//div[./span[contains(text(),'@Fails')]]"));
+        UiElement failsAnnotationSegment = testMethodCard.find(By.xpath(".//*[@data-testid='method-details-fails']"));
         failsAnnotationSegment.expect().text().contains(expectedTicketString).is(true);
     }
 
     public ReportDetailsTab navigateToPreviousFailedMethod() {
-        UiElement previousFailedMethod = find(By.xpath("//div[./span[text()='Previous failed method']]"));
-        previousFailedMethod.find(By.xpath("//a")).click();
-
+        this.previousFailedMethod.click();
         return createPage(ReportDetailsTab.class);
+//        return navigateToFailedMethod("method-details-previous-failed");
     }
 
     public ReportDetailsTab navigateToNextFailedMethod() {
-        UiElement previousFailedMethod = find(By.xpath("//div[./span[text()='Next failed method']]"));
-        previousFailedMethod.find(By.xpath("//a")).click();
-
+        this.nextFailedMethod.click();
         return createPage(ReportDetailsTab.class);
+//        return navigateToFailedMethod("method-details-next-failed");
     }
 
+//    private ReportDetailsTab navigateToFailedMethod(final String linkTestId) {
+//        final UiElement failedMethodLink = testMethodCard.find(By.xpath(".//*[@data-testid='" + linkTestId + "']"));
+//        // the link may be hidden below the sticky toolbar after a route change
+//        failedMethodLink.findWebElement(webElement -> ((JavascriptExecutor) failedMethodLink.getWebDriver())
+//                .executeScript("arguments[0].scrollIntoView({block: 'center'});", webElement));
+//        failedMethodLink.click();
+//        return createPage(ReportDetailsTab.class);
+//    }
+
     public boolean hasFailureAspectAScreenshotComparison(String failureMessage) {
-        return this.getFailureAspectElement(failureMessage).find(By.xpath("//layout-comparison")).waitFor().present(true);
+        return this.getFailureAspectElement(failureMessage).find(By.xpath(".//*[@data-testid='layout-comparison']")).waitFor().present(true);
     }
 
     public ComparisonDialogOverlay openComparisonDialogByClickingOnScreenShot(final ScreenshotType screenshotType) {
-        UiElement image = layoutComparison.find(imgTitleLocator.with(screenshotType.toString()));
+        UiElement image = failureAspects.find(comparisonImageLocator.with(screenshotType.name().toLowerCase()));
         image.click();
         return createComponent(ComparisonDialogOverlay.class, this.dialogRoot);
     }

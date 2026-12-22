@@ -41,9 +41,9 @@ public class ValidatorTest extends AbstractReportTest {
                                                               final String[] failureAspects,
                                                               final Status status) {
         TestStep.begin("Navigate to details page");
-        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnAdditionalReport(WEB_DRIVER_MANAGER.getWebDriver());
+        ReportDashBoardPage reportDashBoardPage = this.gotoDashBoardOnExtendedReport(WEB_DRIVER_MANAGER.getWebDriver());
         ReportTestsPage reportTestsPage = reportDashBoardPage.gotoToReportPage(ReportSidebarPageType.TESTS, ReportTestsPage.class);
-        reportTestsPage.selectClassName(className);
+        reportTestsPage.search(methodName);
         ReportDetailsTab reportDetailsTab = reportTestsPage.navigateToDetailsTab(methodName);
 
         TestStep.begin("Check details tab contains correct failure aspects");

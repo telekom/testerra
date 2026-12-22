@@ -27,17 +27,20 @@ import eu.tsystems.mms.tic.testframework.report.Status;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
+import java.util.Arrays;
+import java.util.List;
+
 public class ReportTestClassesTab extends AbstractReportHistoryPage {
     @Check
-    private final UiElement testClassSelect = pageContent.find(By.xpath(".//mdc-select[@label = 'Class']"));
+    private final UiElement testClassSelect = pageContent.find(By.xpath(".//*[@data-testid='classes-history-class-select']"));
     @Check
-    private final UiElement testStatusSelect = pageContent.find(By.xpath(".//mdc-select[@label = 'Status']"));
+    private final UiElement testStatusSelect = pageContent.find(By.xpath(".//*[@data-testid='classes-history-status-select']"));
     @Check
-    private final UiElement classesHistoryCard = pageContent.find(By.xpath(".//mdc-card[contains(@class, 'classes-history-card')]"));
+    private final UiElement classesHistoryCard = pageContent.find(cardboxLocator.with("classes-history-card"));
     @Check
-    private final UiElement cardHeadline = classesHistoryCard.find(By.xpath(".//div[contains(@class, 'card-headline')]"));
+    private final UiElement cardHeadline = classesHistoryCard.find(By.xpath(".//*[@data-testid='classes-history-headline']"));
     @Check
-    private final UiElement classesHistoryChart = classesHistoryCard.find(By.xpath(".//echart[.//canvas]"));
+    private final UiElement classesHistoryChart = classesHistoryCard.find(By.xpath(".//*[@data-testid='classes-history-chart']"));
 
     /**
      * Constructor for existing sessions.
@@ -48,17 +51,25 @@ public class ReportTestClassesTab extends AbstractReportHistoryPage {
         super(driver);
     }
 
-    public void assertClassesHistoryChartMatchesScreenshot(double pixelDistance, String referenceImageName) {
-        this.classesHistoryChart.expect().screenshot().pixelDistance(referenceImageName).isLowerThan(pixelDistance);
+    public int getRowCount() {
+        return Integer.parseInt(classesHistoryChart.expect().attribute("data-row-count").getActual());
     }
 
-    public void assertSelectedClass(String className) {
-        testClassSelect.expect().text().contains(className).is(true);
-        assertCardHeadlineContainsText(className);
+    public List<String> getRowNames() {
+        String names = classesHistoryChart.expect().attribute("data-row-names").getActual();
+        return names.isEmpty() ? List.of() : Arrays.asList(names.split("\\|"));
     }
 
-    public void assertCardHeadlineContainsText(String text) {
-        cardHeadline.expect().text().contains(text).is(true);
+    public String getSelectedClassName() {
+        return classesHistoryChart.expect().attribute("data-selected-class").getActual();
+    }
+
+    public String getSelectedStatusName() {
+        return classesHistoryChart.expect().attribute("data-selected-status").getActual();
+    }
+
+    public String getCardHeadline() {
+        return cardHeadline.expect().text().getActual();
     }
 
     public ReportTestClassesTab selectClassName(String label) {

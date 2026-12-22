@@ -7,34 +7,45 @@ In case you would like to have some log messages displayed on a prominent place 
 [source,java]
 ----
 public class MyTestClass extends TesterraTest implements Loggable {
- 
+
     @Test
-    public void testT01_PriorityMessages() {
+    public void preTest08_priorityMessagesTest(){
+        WebDriver driver = WEB_DRIVER_MANAGER.getWebDriver();
+        visitTestPage(driver, testPage);
 
-    	log().info("It's gonna be ok.", Loggable.prompt);
-
-    	// some test activities ...
-        log().warn("Warn me!", Loggable.prompt);
+        log().info("It is gonna be ok in method.", Loggable.prompt);
 
         // some test activities ...
-        log().error("Tell me more!", Loggable.prompt);
+        log().warn("Warn me in method!", Loggable.prompt);
+
+        // some test activities ...
+        log().error("Tell me more in method!", Loggable.prompt);
     }
 }
 ----
 
 As a result the information, warnings and errors are visible on the priority message panel in the center of the test detail page:
 
-image::report-ng-03.png[align="center", alt="Priority Messages"]
+image::report-ng-test-details-prio-messages.png[align="center", alt="Priority Messages"]
 
 == For global context
 
-Priority messages can also be used to enrich the dashboard with test run specific information (e.g. the environment it was executed in. In this case log the priority message as following:
+Priority messages can also be used to enrich the dashboard with test run specific information (e.g. the environment it was executed in.
+
+In this case `new Thread()` is used to log information outside the current test thread.
 
 [source,java]
 ----
-    @Test(groups = "LOGS")
-    public void test_promptOutSideMethodContext() {
-        new Thread(() -> log().info("Prompt outside method context", Loggable.prompt)).start();
+    @Test()
+    public void preTest09_priorityMessagesGlobalContentTest() {
+        WebDriver driver = WEB_DRIVER_MANAGER.getWebDriver();
+        visitTestPage(driver, testPage);
+
+        new Thread(() -> log().info("It is gonna be ok on dashboard.", Loggable.prompt)).start();
+
+        new Thread(() -> log().warn("Warn me on dashboard!", Loggable.prompt)).start();
+
+        new Thread(() -> log().error("Tell me more on dashboard!", Loggable.prompt)).start();
     }
 ----
 

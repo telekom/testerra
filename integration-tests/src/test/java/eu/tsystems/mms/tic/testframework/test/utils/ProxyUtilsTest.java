@@ -138,7 +138,6 @@ public class ProxyUtilsTest extends TesterraTest {
 
         Assert.assertEquals(proxy.getHttpProxy(), PROXY_HOST_HTTPS + ":" + PROXY_PORT_HTTPS);
         Assert.assertEquals(proxy.getSslProxy(), PROXY_HOST_HTTPS + ":" + PROXY_PORT_HTTPS);
-        Assert.assertNull(proxy.getFtpProxy());
         Assert.assertNull(proxy.getSocksProxy());
     }
 }

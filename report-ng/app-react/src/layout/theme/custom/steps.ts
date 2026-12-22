@@ -58,6 +58,8 @@ export const steps: ReportThemeStepsStyles = {
         textAlign: "right",
         width: "30%",
         overflowWrap: "break-word",
+        // Keeps the heading visible below the fixed app header when scrolled to
+        scrollMarginTop: "80px",
     },
     actionLabel: {
         textAlign: "right",

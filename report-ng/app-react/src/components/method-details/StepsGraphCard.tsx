@@ -20,7 +20,8 @@
  */
 
 import {useMemo} from "react";
-import {alpha, Box, Stack, Typography, useTheme} from "@mui/material";
+import {useNavigate, useParams} from "react-router-dom";
+import {alpha, Stack, Typography, useTheme} from "@mui/material";
 import type {SxProps, Theme} from "@mui/material/styles";
 import type {EChartsOption} from "echarts-for-react";
 import type {CustomSeriesRenderItem, TooltipComponentFormatterCallbackParams} from "echarts";
@@ -52,6 +53,18 @@ const MIN_TEXT_WIDTH = 15;
 const StepsGraphCard = ({methodDetail, sx}: StepsGraphCardProps) => {
     const theme = useTheme();
     const dotColor = theme.custom.chart.blue.main;
+    const navigate = useNavigate();
+    const {methodId} = useParams();
+
+    // echarts-for-react does not unbind replaced handlers, so onEvents must not change between renders
+    const onEvents = useMemo(() => ({
+        // There is one bar per step, in step order
+        click: ({dataIndex}: { dataIndex: number }) => {
+            const path = `/method/${methodId}/steps/${dataIndex + 1}`;
+            // Clicking the current step again must not add a duplicate history entry
+            navigate(path, {replace: window.location.hash.split("?")[0] === `#${path}`});
+        },
+    }), [navigate, methodId]);
 
     const timeline = useMemo(() => buildStepsTimeline(
         methodDetail.methodContext.testSteps ?? [],
@@ -191,7 +204,6 @@ const StepsGraphCard = ({methodDetail, sx}: StepsGraphCardProps) => {
                     renderItem,
                     data,
                     encode: {x: [0, 1], y: 2},
-                    cursor: "default",
                 },
             ],
         };
@@ -203,10 +215,7 @@ const StepsGraphCard = ({methodDetail, sx}: StepsGraphCardProps) => {
             testId="steps-graph-card"
             sxCard={sx}
             content={option ? (
-                // zrender sets the pointer cursor on hovered shapes, custom series elements offer no option to change it
-                <Box sx={{flex: 1, minHeight: 0, display: "flex", flexDirection: "column", "& *": {cursor: "default !important"}}}>
-                    <Echart option={option} notMerge autoResize/>
-                </Box>
+                <Echart key={methodId} option={option} onEvents={onEvents} notMerge autoResize/>
             ) : (
                 <Stack sx={{height: "100%", alignItems: "center", justifyContent: "center"}}>
                     <Typography>No step timing available</Typography>

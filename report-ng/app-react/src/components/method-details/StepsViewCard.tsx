@@ -19,8 +19,8 @@
  * under the License.
  */
 
-import {useMemo, useState} from "react";
-import {useParams} from "react-router-dom";
+import {useEffect, useMemo, useState} from "react";
+import {useLocation, useNavigationType, useParams} from "react-router-dom";
 import {Accordion, AccordionDetails, AccordionSummary, Box, Card, Stack, Typography, useTheme} from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import {
@@ -163,6 +163,7 @@ interface StepsViewCardProps {
 const StepsViewCard = ({methodDetail}: StepsViewCardProps) => {
     const {executionMngr} = useReportData();
     const {stepId} = useParams();
+    const {key: locationKey} = useLocation();
     const theme = useTheme();
     const [isScreenshotModalOpen, setIsScreenshotModalOpen] = useState(false);
     const [selectedScreenshotId, setSelectedScreenshotId] = useState<string | undefined>(undefined);
@@ -188,7 +189,16 @@ const StepsViewCard = ({methodDetail}: StepsViewCardProps) => {
             .filter((id): id is string => Boolean(id)) ?? []
     ), [methodDetail]);
 
-    useScrollToElementById(stepId ? `step${stepId}` : undefined, groupedSteps.length);
+    // The location key changes on every navigation, so clicking the same step again scrolls again
+    useScrollToElementById(stepId ? `step${stepId}` : undefined, locationKey);
+
+    // Browser back to the URL without a step returns to the graph at the top of the page
+    const navigationType = useNavigationType();
+    useEffect(() => {
+        if (!stepId && navigationType === "POP") {
+            document.querySelector("main")?.scrollTo(0, 0);
+        }
+    }, [stepId, navigationType]);
 
     return (
         <>

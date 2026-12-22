@@ -28,7 +28,10 @@ export const useScrollToElementById = (elementId?: string | null, readyKey?: unk
         }
 
         const timeoutId = window.setTimeout(() => {
-            document.getElementById(elementId)?.scrollIntoView();
+            const element = document.getElementById(elementId);
+            element?.scrollIntoView();
+            // Moves keyboard and screen reader users along; no-op for elements without tabindex
+            element?.focus({preventScroll: true});
         }, 0);
 
         return () => window.clearTimeout(timeoutId);

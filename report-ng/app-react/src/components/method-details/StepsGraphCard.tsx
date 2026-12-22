@@ -20,8 +20,9 @@
  */
 
 import {useMemo} from "react";
-import {useNavigate, useParams} from "react-router-dom";
-import {alpha, Stack, Typography, useTheme} from "@mui/material";
+import {Link as RouterLink, useNavigate, useParams} from "react-router-dom";
+import {alpha, Box, Link, Stack, Typography, useTheme} from "@mui/material";
+import {visuallyHidden} from "@mui/utils";
 import type {SxProps, Theme} from "@mui/material/styles";
 import type {EChartsOption} from "echarts-for-react";
 import type {CustomSeriesRenderItem, TooltipComponentFormatterCallbackParams} from "echarts";
@@ -215,7 +216,30 @@ const StepsGraphCard = ({methodDetail, sx}: StepsGraphCardProps) => {
             testId="steps-graph-card"
             sxCard={sx}
             content={option ? (
-                <Echart key={methodId} option={option} onEvents={onEvents} notMerge autoResize/>
+                <Box sx={{flex: 1, minHeight: 0, display: "flex", flexDirection: "column", position: "relative"}}>
+                    <Echart key={methodId} option={option} onEvents={onEvents} notMerge autoResize/>
+                    {/* The canvas is not accessible: these links are its equivalent and show up on keyboard focus */}
+                    <Box
+                        component="nav"
+                        aria-label="Step timings"
+                        data-testid="steps-graph-links"
+                        sx={{
+                            "&:not(:focus-within)": visuallyHidden,
+                            "&:focus-within": {position: "absolute", inset: 0, overflow: "auto", bgcolor: "background.paper"},
+                        }}
+                    >
+                        <ol>
+                            {timeline?.entries.map(entry => (
+                                <li key={entry.stepNumber}>
+                                    <Link component={RouterLink} to={`/method/${methodId}/steps/${entry.stepNumber}`}>
+                                        {entry.stepNumber} {entry.name}: duration {formatDuration(entry.duration)},
+                                        started {formatDate(entry.start, "long")}, ended {formatDate(entry.end, "long")}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ol>
+                    </Box>
+                </Box>
             ) : (
                 <Stack sx={{height: "100%", alignItems: "center", justifyContent: "center"}}>
                     <Typography>No step timing available</Typography>

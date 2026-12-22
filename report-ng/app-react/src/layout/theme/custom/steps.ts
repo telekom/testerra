@@ -60,6 +60,8 @@ export const steps: ReportThemeStepsStyles = {
         overflowWrap: "break-word",
         // Keeps the heading visible below the fixed app header when scrolled to
         scrollMarginTop: "80px",
+        // Only focused programmatically after scrolling, it is not an interactive control
+        "&:focus": {outline: "none"},
     },
     actionLabel: {
         textAlign: "right",

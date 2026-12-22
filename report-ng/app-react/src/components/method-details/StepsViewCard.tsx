@@ -222,6 +222,7 @@ const StepsViewCard = ({methodDetail}: StepsViewCardProps) => {
                                         <Typography
                                             variant="h5"
                                             id={`step${stepNumber}`}
+                                            tabIndex={-1}
                                             sx={theme.custom.steps.stepNumber}
                                         >
                                             {stepNumber} {testStep.name}

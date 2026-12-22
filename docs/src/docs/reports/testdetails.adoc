@@ -11,7 +11,7 @@ Below this section different tab panes provide more information:
 * Error Details - a tab pane that is present when the test failed which shows the type (aspect) of the failure, the lines of test code causing it and a stack trace (only visible in case of an error)
 * Steps - a tab pane which lists all test steps of the test execution in detail, which is further described  <<#_test_steps, here>>.
 * Sessions - a tab pane which shows the web driver sessions with its capabilities when a web driver session was active (only visible in case of browser test)
-* Dependencies - a tab pane that shows the dependencies of this test case in case there are any (only visible in case of existing TestNG configuration methods)
+* Dependencies - a tab pane that shows the dependencies of this test case (only visible when related methods or explicit test dependencies are recorded)
 * Method History – a tab showing previous runs the method, along with additional statistics (only visible in case of existing report history)
 
 == Browser Info tab pane
